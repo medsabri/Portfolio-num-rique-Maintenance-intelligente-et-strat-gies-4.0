@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 1 · Généralités sur la maintenance industrielle | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Définition normalisée, évolution historique, types d’interventions et indicateurs de base : le socle commun du portfolio.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg flip" style="--img:url(../img/h1.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">1</div>
+      <div class="wrap"><p class="eyebrow">Section 1 sur 9</p><h1>Généralités sur la maintenance industrielle</h1><p class="summary">Définition normalisée, évolution historique, types d’interventions et indicateurs de base : le socle commun du portfolio.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Wassim Farhat</div><div><b>Contribution</b>Aziz Mansour</div><div><b>Livrables</b>Texte, frise, tableau comparatif, vidéo</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      
+<article class="prose">
+<h2 id="definition">Définition et historique</h2>
+<p>Aucune installation industrielle ne fonctionne indéfiniment sans intervention : les pièces s'usent, les lubrifiants vieillissent, les réglages dérivent. La maintenance est la fonction qui s'oppose à cette dégradation afin que les équipements restent disponibles, sûrs et économiquement performants. Cette première section pose le vocabulaire, les repères historiques et les notions de base sur lesquels s'appuieront les sections suivantes (maintenance 4.0, Lean, prédictif, PHM, énergie).</p>
+
+<h3>1.1 Définition selon la norme NF EN 13306</h3>
+<p>La norme NF EN 13306, qui fixe la terminologie de la maintenance [4], définit la maintenance comme l'ensemble de toutes les actions techniques, administratives et de management, durant le cycle de vie d'un bien, destinées à le maintenir ou à le rétablir dans un état dans lequel il peut accomplir la fonction requise. Trois idées structurent cette définition :</p>
+<ul>
+<li><b>Un champ large :</b> la maintenance ne se limite pas à la réparation ; elle inclut la planification, la documentation, la gestion des pièces et le management.</li>
+<li><b>Tout le cycle de vie :</b> de la conception (maintenabilité) jusqu'au démantèlement du bien.</li>
+<li><b>Un objectif fonctionnel :</b> conserver ou rendre au bien son aptitude à remplir la fonction requise.</li>
+</ul>
+<p>Les objectifs de la fonction maintenance se déclinent en cinq enjeux : disponibilité des équipements, sécurité des personnes et des installations, maîtrise des coûts (arrêts, pièces, main-d'œuvre), qualité de la production et respect de l'environnement, y compris la sobriété énergétique que traitera la Section 6.</p>
+
+<h3>1.2 Évolution des pratiques : du dépannage à la donnée</h3>
+<p>Les pratiques de maintenance ont évolué en suivant celles de l'industrie : chaque étape ajoute une capacité d'anticipation. La frise ci-dessous résume les grandes périodes ; les repères sont issus de la littérature de référence [1], [2], [5].</p>
+<figure>
+<div class="frame"><img src="assets/img/section-1-generalites/Figure_1_Frise_chronologique_maintenance.png" alt="Frise chronologique de l'évolution de la maintenance industrielle"></div>
+<figcaption><span class="cap-label">Figure 1</span>Frise chronologique de l'évolution de la maintenance industrielle.</figcaption>
+</figure>
+<p>On retient trois ruptures. La première, après la Seconde Guerre mondiale, fait passer de la réparation subie au préventif planifié. La deuxième, dans les années 1970-1980, introduit les approches méthodiques de fiabilité : la TPM japonaise implique les opérateurs dans l'entretien de leurs machines, et la RCM, née dans l'aviation civile américaine [5], choisit les tâches selon les conséquences des défaillances. La troisième, depuis les années 2010, repose sur la donnée : capteurs, connectivité et algorithmes permettent de suivre l'état réel des équipements et d'estimer leur durée de vie restante (Sections 2, 4 et 5).</p>
+
+<h2 id="types">2. Types de maintenance</h2>
+<p>La norme NF EN 13306 [4] distingue deux grandes familles selon que l'intervention a lieu avant ou après la défaillance. Le schéma ci-dessous reprend cette classification.</p>
+<figure>
+<div class="frame"><img src="assets/img/section-1-generalites/Figure_2_Classification_types_maintenance.png" alt="Classification des types de maintenance selon NF EN 13306"></div>
+<figcaption><span class="cap-label">Figure 2</span>Classification des types de maintenance (d'après NF EN 13306 [4]).</figcaption>
+</figure>
+
+<h3>2.1 Maintenance corrective</h3>
+<p>Elle est exécutée après détection d'une panne pour remettre le bien en état d'accomplir sa fonction. On distingue la <b>maintenance palliative</b>, qui assure provisoirement tout ou partie de la fonction (c'est le dépannage), et la <b>maintenance curative</b>, qui rétablit durablement l'état spécifié (c'est la réparation). Elle reste adaptée aux équipements peu critiques, peu coûteux ou redondants, mais elle subit l'aléa : l'arrêt est imprévu et ses conséquences sur la production et la sécurité peuvent être lourdes.</p>
+
+<h3>2.2 Maintenance préventive</h3>
+<p>Elle est exécutée dans l'intention de réduire la probabilité de défaillance ou la dégradation du fonctionnement d'un bien. Elle prend deux formes :</p>
+<ul>
+<li><b>Systématique :</b> déclenchée selon un échéancier fixé en temps, en nombre de cycles ou en unités d'usage (vidange toutes les 2 000 h, par exemple), sans contrôle préalable de l'état du bien.</li>
+<li><b>Conditionnelle :</b> déclenchée par la surveillance de paramètres significatifs de l'état du bien (vibrations, température, pression, analyse d'huile). L'intervention n'a lieu que lorsque la mesure dépasse un seuil.</li>
+</ul>
+<p>La maintenance prévisionnelle, souvent appelée prédictive, est une maintenance conditionnelle qui extrapole l'évolution des paramètres pour prévoir à quel moment la défaillance surviendra [2], [4]. Elle est le socle de la Section 4, et son prolongement, le pronostic de durée de vie résiduelle (RUL), fait l'objet de la Section 5.</p>
+
+<h3>2.3 Niveaux de maintenance</h3>
+<p>En complément du type, le fascicule FD X 60-000 [6] classe les opérations en cinq niveaux selon leur complexité et les compétences requises. Cette hiérarchie sert à répartir le travail entre l'exploitant, le service maintenance et les prestataires externes.</p>
+<figure class="table-figure"><div class="table-wrap"><table>
+<thead><tr><th>Niveau</th><th>Nature des opérations</th><th>Intervenant type</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Réglages simples, sans démontage ni outillage spécifique.</td><td>Exploitant de la machine</td></tr>
+<tr><td>2</td><td>Dépannage par échange standard d'éléments accessibles ; opérations préventives mineures.</td><td>Technicien habilité</td></tr>
+<tr><td>3</td><td>Identification et diagnostic de pannes ; réparations par échange de composants fonctionnels.</td><td>Technicien spécialisé</td></tr>
+<tr><td>4</td><td>Travaux importants de maintenance corrective ou préventive, réglages généraux.</td><td>Équipe spécialisée, atelier de maintenance</td></tr>
+<tr><td>5</td><td>Rénovation, reconstruction ou réparations importantes nécessitant des moyens industriels.</td><td>Constructeur ou atelier central</td></tr>
+</tbody></table></div><figcaption><span class="cap-label">Tableau 2</span>Les cinq niveaux de maintenance (d'après FD X 60-000 [6]).</figcaption></figure>
+
+<h3>2.4 Tableau comparatif</h3>
+<figure class="table-figure"><div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Déclencheur</th><th>Avantages</th><th>Limites</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td><b>Corrective</b></td><td>Après la panne constatée.</td><td>Aucun coût de préparation ; pas de remplacement prématuré.</td><td>Arrêt imprévu, risques de sécurité, dégâts secondaires, délais de pièces.</td><td>Lampe d'éclairage, équipement redondant ou à faible enjeu.</td></tr>
+<tr><td><b>Préventive systématique</b></td><td>Échéancier fixé (temps, cycles, heures de marche).</td><td>Planification facile ; réduit les pannes liées à l'usure.</td><td>Pièces parfois changées alors qu'elles sont encore saines ; ne couvre pas les pannes aléatoires.</td><td>Changement de courroie tous les 10 000 km ; vidange à périodicité fixe.</td></tr>
+<tr><td><b>Préventive conditionnelle</b></td><td>Seuil franchi par un paramètre surveillé.</td><td>Intervient au bon moment ; limite les démontages inutiles.</td><td>Nécessite capteurs, mesures régulières et personnel formé.</td><td>Alarme à un seuil de vibration ou de température sur un moteur.</td></tr>
+<tr><td><b>Prévisionnelle (prédictive)</b></td><td>Extrapolation de la tendance de dégradation.</td><td>Anticipe la date de défaillance ; planifie arrêts et pièces ; meilleure disponibilité.</td><td>Investissement en instrumentation et en analyse de données ; modèles à valider.</td><td>Prévision de la date de remplacement d'un roulement à partir des spectres vibratoires.</td></tr>
+</tbody></table></div><figcaption><span class="cap-label">Tableau 1</span>Comparaison des principaux types de maintenance.</figcaption></figure>
+
+<h2 id="normes">3. Normes et standards</h2>
+<p>Un vocabulaire commun et un cadre de management partagé évitent les ambiguïtés entre services, entreprises et pays. Quatre références structurent le domaine :</p>
+<figure class="table-figure"><div class="table-wrap"><table>
+<thead><tr><th>Référence</th><th>Objet</th><th>Intérêt pour le portfolio</th></tr></thead>
+<tbody>
+<tr><td><b>NF EN 13306</b></td><td>Terminologie de la maintenance (définitions des types, des états du bien, des actions).</td><td>Base du vocabulaire utilisé dans tout le portfolio [4].</td></tr>
+<tr><td><b>FD X 60-000</b></td><td>Fonction maintenance : organisation, niveaux de maintenance, démarche de qualité.</td><td>Cadre AFNOR pour structurer le service maintenance [6].</td></tr>
+<tr><td><b>NF EN 15341</b></td><td>Indicateurs clés de performance de la maintenance (économiques, techniques, organisationnels).</td><td>Fonde les tableaux de bord présentés en Section 2 [8].</td></tr>
+<tr><td><b>ISO 55000</b></td><td>Gestion d'actifs : vue d'ensemble, principes et terminologie (la série comprend aussi ISO 55001 pour les exigences et ISO 55002 pour les lignes directrices).</td><td>Replace la maintenance dans la gestion de la valeur des actifs sur tout leur cycle de vie [7].</td></tr>
+</tbody></table></div><figcaption><span class="cap-label">Tableau 3</span>Principales références normatives.</figcaption></figure>
+<p>La série ISO 55000 ne traite pas directement de maintenance : elle propose un système de management des actifs fondé sur quatre principes — valeur, alignement sur les objectifs de l'organisation, leadership et assurance (maîtrise des résultats). La maintenance en est un levier opérationnel majeur, car c'est elle qui préserve la valeur des équipements dans le temps. Les normes AFNOR apportent pour leur part le langage (NF EN 13306) et les méthodes d'organisation (FD X 60-000) utilisés dans l'industrie francophone.</p>
+<p><b>Note :</b> la série ISO 55000 a été révisée ; l'édition de 2014 est citée dans le plan du projet, et une édition 2024 de l'ISO 55000 existe. L'édition à citer doit être confirmée dans la bibliographie finale (Annexe C).</p>
+
+<h2 id="indicateurs">4. Notions de base</h2>
+<p>Pour piloter la maintenance, il faut quantifier le comportement des équipements. Quatre notions reviennent constamment : la fiabilité, la maintenabilité, la disponibilité et la criticité des défaillances.</p>
+<h3>4.1 Fiabilité, maintenabilité et disponibilité</h3>
+<p>La norme NF EN 13306 [4] définit ces aptitudes de la façon suivante :</p>
+<figure class="table-figure"><div class="table-wrap"><table>
+<thead><tr><th>Notion</th><th>Définition (reformulée)</th><th>Idée clé</th><th>Indicateur</th></tr></thead>
+<tbody>
+<tr><td><b>Fiabilité</b></td><td>Aptitude d'un bien à accomplir une fonction requise, dans des conditions données, pendant un intervalle de temps donné.</td><td>Éviter la panne</td><td>MTBF</td></tr>
+<tr><td><b>Maintenabilité</b></td><td>Aptitude d'un bien à être maintenu ou rétabli dans un état où il peut accomplir sa fonction, avec des moyens et des procédures prescrits.</td><td>Réparer vite</td><td>MTTR</td></tr>
+<tr><td><b>Disponibilité</b></td><td>Aptitude d'un bien à être en état d'accomplir une fonction requise à un instant donné ou durant un intervalle de temps donné.</td><td>Être prêt quand on en a besoin</td><td>A</td></tr>
+</tbody></table></div><figcaption><span class="cap-label">Tableau 4</span>Aptitudes caractérisant un bien.</figcaption></figure>
+<p>MTBF (<i>Mean Time Between Failures</i>) est le temps moyen de bon fonctionnement entre deux défaillances consécutives d'un bien réparable ; MTTR (<i>Mean Time To Repair</i>) est la durée moyenne de réparation, de la détection de la panne à la remise en service. Ils se calculent sur une période d'observation :</p>
+<div class="formula">MTBF = temps total de bon fonctionnement ÷ nombre de pannes<br>MTTR = temps total d'arrêt pour réparation ÷ nombre de pannes</div>
+<p>Si l'on suppose un taux de défaillance constant λ (phase de maturité ci-dessous), la fiabilité suit une loi exponentielle. La maintenabilité se modélise de façon analogue avec un taux de réparation μ. La disponibilité intrinsèque rapproche les deux notions [2] :</p>
+<div class="formula">λ = 1 / MTBF &nbsp;&nbsp; R(t) = e<sup>−λt</sup> &nbsp;&nbsp; μ = 1 / MTTR<br><br>A = MTBF ÷ (MTBF + MTTR)</div>
+<div class="callout example"><b>Exemple d'application</b><p>Un compresseur est observé pendant 2 040 h. Il subit 5 pannes ; les réparations cumulent 40 h d'arrêt, donc le temps de bon fonctionnement est de 2 040 − 40 = 2 000 h.</p>
+<ul><li>MTBF = 2 000 ÷ 5 = <b>400 h</b> et MTTR = 40 ÷ 5 = <b>8 h</b>.</li><li>Disponibilité A = 400 ÷ (400 + 8) = <b>98,04 %</b>.</li><li>Avec λ = 1/400 = 2,5×10<sup>−3</sup> h<sup>−1</sup>, la probabilité de fonctionner 100 h sans panne est R(100) = e<sup>−0,25</sup> ≈ <b>77,9 %</b>.</li></ul>
+<p>Lecture : réduire le MTTR de 8 h à 4 h fait passer A à 400 ÷ 404 ≈ 99,01 %, un gain obtenu sans toucher à la fiabilité.</p></div>
+
+<h3>4.2 Évolution du taux de défaillance : la courbe en baignoire</h3>
+<p>Pour un équipement réparable, le taux de défaillance suit souvent trois phases [2] : des défauts de jeunesse (taux décroissant, liés au montage ou à la fabrication), une période de vie utile (taux à peu près constant, pannes aléatoires) puis une phase d'usure (taux croissant). Cette allure, dite « courbe en baignoire », justifie le choix de la stratégie : le préventif systématique est pertinent en fin de vie, alors que la surveillance conditionnelle convient à la phase de maturité.</p>
+<figure>
+<div class="frame"><img src="assets/img/section-1-generalites/Figure_3_Courbe_en_baignoire.png" alt="Courbe en baignoire montrant le taux de défaillance selon les phases de vie"></div>
+<figcaption><span class="cap-label">Figure 3</span>Courbe en baignoire (allure schématique).</figcaption>
+</figure>
+
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Courbe en baignoire : décomposition en trois phases</p><div class="chart-wrap"><canvas data-chart="c1-baignoire" role="img" aria-label="Courbes du taux de défaillance en fonction du temps : jeunesse, vie utile, usure et total"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Courbe en baignoire tracée à partir de trois composantes (défauts de jeunesse, pannes aléatoires, usure). Allure schématique, sans données mesurées.</figcaption></figure>
+<h3>4.3 Introduction à l'AMDEC</h3>
+<p>L'AMDEC (Analyse des Modes de Défaillance, de leurs Effets et de leur Criticité) est une méthode d'analyse prévisionnelle de la fiabilité [3]. Pour chaque composant d'un équipement, elle répertorie les modes de défaillance possibles, leurs causes et leurs effets, puis hiérarchise les risques grâce à un indice de criticité.</p>
+<div class="formula">C = F × G × D</div>
+<p>F est la fréquence d'apparition, G la gravité des conséquences et D la probabilité de non-détection (chaque critère étant noté sur une échelle, ici de 1 à 5). Plus C est élevé, plus l'action corrective ou préventive est prioritaire ; le seuil d'action est fixé par l'équipe.</p>
+<figure class="table-figure"><div class="table-wrap"><table>
+<thead><tr><th>Élément</th><th>Mode de défaillance</th><th>Effet</th><th>F</th><th>G</th><th>D</th><th>C</th><th>Action proposée</th></tr></thead>
+<tbody>
+<tr><td>Roulement du moteur</td><td>Usure du roulement</td><td>Vibrations, arrêt de la pompe</td><td>4</td><td>3</td><td>2</td><td>24</td><td>Analyse vibratoire mensuelle</td></tr>
+<tr><td>Garniture mécanique</td><td>Dégradation de la garniture</td><td>Fuite de produit</td><td>3</td><td>2</td><td>2</td><td>12</td><td>Inspection visuelle périodique</td></tr>
+<tr><td>Bobinage du moteur</td><td>Encrassement, surchauffe</td><td>Coupure et arrêt de la ligne</td><td>2</td><td>4</td><td>4</td><td>32</td><td>Thermographie trimestrielle</td></tr>
+</tbody></table></div><figcaption><span class="cap-label">Tableau 5</span>Extrait d'AMDEC d'une motopompe (exemple pédagogique ; valeurs fictives).</figcaption></figure>
+
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">AMDEC de la motopompe : notes et criticité</p><div class="chart-wrap"><canvas data-chart="c1-amdec" role="img" aria-label="Barres horizontales des notes F, G, D et de la criticité pour trois éléments de la motopompe"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du Tableau 5 (exemple pédagogique, valeurs fictives) : la criticité C est le produit F × G × D ; le bobinage du moteur arrive en tête (C = 32).</figcaption></figure>
+<h2 id="synthese">5. Synthèse et lien avec la suite du portfolio</h2>
+<div class="callout key"><b>À retenir</b>
+<ul>
+<li>La maintenance regroupe toutes les actions, techniques comme de management, qui conservent ou rétablissent l'aptitude d'un bien à remplir sa fonction [4].</li>
+<li>On distingue la maintenance corrective (après la panne) de la préventive (avant), qui se décline en systématique, conditionnelle et prévisionnelle.</li>
+<li>Les pratiques sont passées du dépannage au préventif planifié, puis à des méthodes fondées sur la fiabilité, et aujourd'hui à la donnée.</li>
+<li>Disponibilité, fiabilité et maintenabilité se mesurent par A, MTBF et MTTR ; l'AMDEC hiérarchise les risques par la criticité C = F × G × D.</li>
+</ul></div>
+<p>Cette base ouvre sur la <b>Section 2</b>, qui montre comment l'IoT, le Big Data et la GMAO 4.0 numérisent ces indicateurs, puis sur la <b>Section 3</b>, qui réduit les pertes grâce au Lean, à la TPM et à la RCM.</p>
+
+<h3 id="video">Vidéo d’introduction : les bases de la maintenance</h3>
+<p>La capsule vidéo de cette section est intégrée à la fin de cette synthèse, juste en dessous. Elle reprend la frise (Figure 1), le schéma des types (Figure 2), la courbe en baignoire et l’extrait d’AMDEC, à partir des mêmes données que les tableaux ci-dessus.</p>
+
+<figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-1.jpg"><source src="assets/video/section-1.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : trois ruptures historiques, classification des types de maintenance, courbe en baignoire et criticité AMDEC. Animation réalisée pour le portfolio, sans commentaire audio.</figcaption></figure>
+
+<h2 id="references">6. Références (style IEEE)</h2>
+<p>Numérotation propre à la section ; elle sera harmonisée avec la bibliographie globale (Annexe C).</p>
+<ol>
+<li>J. Levitt, <i>Complete Guide to Preventive and Predictive Maintenance</i>, 2e éd. New York, NY, USA : Industrial Press, 2011.</li>
+<li>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, 2e éd. Oxford, U.K. : Butterworth-Heinemann, 2002.</li>
+<li>G. Landy, <i>AMDEC : guide pratique</i>. La Plaine Saint-Denis, France : AFNOR, 2007.</li>
+<li>AFNOR, <i>Maintenance : terminologie de la maintenance</i>, NF EN 13306 (EN 13306:2017), 2018.</li>
+<li>F. S. Nowlan et H. F. Heap, <i>Reliability-Centered Maintenance</i>, United Airlines, San Francisco, CA, USA, rapport AD-A066579, déc. 1978.</li>
+<li>AFNOR, <i>Maintenance industrielle : fonction maintenance</i>, FD X 60-000.</li>
+<li>ISO, <i>Gestion d'actifs : aperçu général, principes et terminologie</i>, ISO 55000:2014.</li>
+<li>AFNOR, <i>Maintenance : indicateurs clés de performance de la maintenance</i>, NF EN 15341.</li>
+</ol>
+<p>Références [1] à [4] et [7] : corpus du plan du projet. Références [5], [6] et [8] ajoutées pour documenter l'historique de la RCM, les niveaux de maintenance et les indicateurs. Vérifier les éditions exactes (dates, éditeurs) dans Zotero avant la remise finale.</p>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>NF EN 13306</b></td><td>Norme</td><td>Vocabulaire commun (types et niveaux de maintenance) repris dans les contrats, les GMAO et les rapports.</td></tr><tr><td><b>CEI 60812 (AMDEC / FMEA)</b></td><td>Norme et méthode</td><td>Cadre de l’analyse des modes de défaillance, de leurs effets et de leur criticité.</td></tr><tr><td><b>NF EN 15341</b></td><td>Norme</td><td>Indicateurs clés de performance de la maintenance, comparables d’un site à l’autre.</td></tr><tr><td><b>ISO 55000</b></td><td>Norme</td><td>Gestion d’actifs : place de la maintenance dans la stratégie de l’entreprise.</td></tr><tr><td><b>SAE JA1011</b></td><td>Norme</td><td>Critères auxquels doit répondre un processus RCM (maintenance centrée sur la fiabilité).</td></tr><tr><td><b>Pareto, Ishikawa, 5 pourquoi</b></td><td>Méthodes</td><td>Analyse des pannes récurrentes et recherche des causes racines.</td></tr><tr><td><b>GMAO / EAM</b></td><td>Logiciels</td><td>Planification du préventif, ordres de travail et historique des interventions (détail en section 2).</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Pour fixer les bases (corrective, préventive, prédictive), ces ressources comparent les stratégies avec des schémas et des exemples industriels.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ecampusontario.pressbooks.pub/opsmgmt/?p=1906" target="_blank" rel="noopener" style="--h:237"><span class="res-org">Manuel libre eCampusOntario</span><span class="res-title">Comparer 3 stratégies de maintenance (Asset Insights) et introduction à la RCM (Get Insight)</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Deux courtes vidéos intégrées à un chapitre de cours sur le choix d’une stratégie selon la criticité des actifs.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.ibm.com/think/topics/corrective-maintenance" target="_blank" rel="noopener" style="--h:173"><span class="res-org">IBM</span><span class="res-title">Corrective maintenance</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Définitions, maintenance planifiée ou non, comparaison avec la préventive.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.ibm.com/blog/predictive-vs-preventive-maintenance/" target="_blank" rel="noopener" style="--h:173"><span class="res-org">IBM</span><span class="res-title">Préventive vs prédictive</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Différences, coûts et cas d’usage des deux approches proactives.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.twi-global.com/technical-knowledge/faqs/what-is-the-difference-between-corrective-preventive-and-predictive-maintenance" target="_blank" rel="noopener" style="--h:195"><span class="res-org">TWI</span><span class="res-title">Corrective, préventive et prédictive : quelle différence ?</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Avantages et limites de chaque stratégie, avec la distinction entre préventive systématique et conditionnelle.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>NF EN 13306, <i>Maintenance : terminologie de la maintenance</i>, CEN/AFNOR (vocabulaire normalisé).</li><li>A. K. S. Jardine, A. H. C. Tsang, <i>Maintenance, Replacement, and Reliability</i>, CRC Press, 2e éd., 2013.</li><li>J. Moubray, <i>Reliability-centred Maintenance</i>, Industrial Press, 2e éd., 1997.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour approfondir les bases de la maintenance, des cours en ligne permettent de consolider le vocabulaire, la fiabilité et la gestion de la maintenance. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://classcentral.com/course/introduction-to-maintenance-engineering-66518" target="_blank" rel="noopener"><span class="course-badge web">Cours en ligne</span><span class="course-title">Introduction to Maintenance Engineering</span><span class="course-org">Luleå University of Technology · fiche Class Central</span><span class="course-desc">Trois semaines pour comprendre ce qu’est la maintenance, quand l’appliquer, ainsi que la fiabilité, la disponibilité et la maintenabilité.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://interpro.wisc.edu/courses/Maintenance-Best-Practices" target="_blank" rel="noopener"><span class="course-badge web">Cours en ligne</span><span class="course-title">Maintenance Best Practices</span><span class="course-org">University of Wisconsin–Madison · InterPro</span><span class="course-desc">Cours autonome sur la gestion structurée de la maintenance, la GMAO, la planification, l’ordonnancement et la maintenance centrée sur la fiabilité (RCM).</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.udemy.com/course/maintenance-management-reliability-engineering-full-course/" target="_blank" rel="noopener"><span class="course-badge web">Udemy</span><span class="course-marks"><img class="course-logo course-logo-udemy" src="assets/img/logos/udemy.png" alt="Udemy" loading="lazy"></span><span class="course-title">Maintenance Management &amp; Reliability Engineering – Full Course</span><span class="course-org">Udemy</span><span class="course-desc">Neuf chapitres : stratégies de maintenance, RCM, indicateurs de performance, gestion des pièces de rechange (MRO) et systèmes de gestion d’actifs.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="index.html"><small>Retour</small>← Accueil</a><a class="next" href="section-2-maintenance-4-0-gmao.html"><small>Section suivante</small>Maintenance 4.0 et GMAO 4.0 →</a></nav>
+</article>
+</div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

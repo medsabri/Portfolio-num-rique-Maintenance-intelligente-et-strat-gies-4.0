@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 4 · Maintenance prédictive | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Capteurs, analyse vibratoire, thermographie et traitement des données : surveiller l’état réel des machines pour agir avant la panne.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg" style="--img:url(../img/h4.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">4</div>
+      <div class="wrap"><p class="eyebrow">Section 4 sur 9</p><h1>Maintenance prédictive</h1><p class="summary">Surveiller l’état réel des équipements et anticiper les défaillances à partir des mesures issues du terrain.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Saif Eddine Youssef</div><div><b>Contribution</b>Mohamed Sabri Ben Slimene</div><div><b>Livrables</b>Texte rédigé, exemple de code Python commenté, schéma de la chaîne de traitement, cours en ligne de référence (Coursera)</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+
+<h2 id="introduction">Introduction</h2>
+<p>La maintenance prédictive repose sur une idée simple : intervenir sur un équipement non pas selon un calendrier fixe (maintenance préventive systématique) ni après la panne (maintenance corrective), mais au moment où son état réel le justifie. Pour y parvenir, on mesure en continu des grandeurs physiques représentatives de la santé de la machine, on en extrait des indicateurs, puis on les compare à un comportement normal afin de détecter une dérive bien avant la défaillance <a href="#ref-4">[4]</a>.</p>
+<p>Dans le contexte de l’industrie 4.0, cette approche est portée par la multiplication des capteurs connectés, par la puissance de calcul disponible et par les méthodes d’apprentissage automatique <a href="#ref-10">[10]</a>. Elle permet de réduire les arrêts non planifiés, d’éviter des remplacements prématurés de pièces, d’améliorer la sécurité et d’optimiser les coûts de maintenance. Cette section présente successivement la surveillance conditionnelle et les capteurs, les techniques avancées d’analyse, la chaîne de traitement des données et les outils logiciels, puis illustre la démarche par un exemple en Python.</p>
+
+<h2 id="capteurs">1. Surveillance conditionnelle et capteurs</h2>
+<h3>1.1 Les grandeurs surveillées</h3>
+<p>La surveillance conditionnelle (<i>condition monitoring</i>) consiste à suivre dans le temps un ensemble de grandeurs qui évoluent lorsqu’un défaut apparaît. Chaque grandeur renseigne sur une catégorie de défauts : il est donc rare qu’une seule mesure suffise. Le tableau ci-dessous résume les cinq familles de mesures les plus utilisées <a href="#ref-4">[4]</a><a href="#ref-3">[3]</a>.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Grandeur</th><th>Capteur courant</th><th>Défauts typiquement révélés</th></tr></thead>
+<tbody>
+<tr><td><b>Vibrations</b></td><td>Accéléromètre piézoélectrique, MEMS</td><td>Déséquilibre, désalignement, jeu mécanique, défauts de roulements et d’engrenages</td></tr>
+<tr><td><b>Température</b></td><td>Thermocouple, sonde Pt100, caméra infrarouge</td><td>Échauffement de roulements, mauvais contacts électriques, surcharge, défaut de lubrification</td></tr>
+<tr><td><b>Courant</b></td><td>Pince ampèremétrique, capteur à effet Hall</td><td>Barres rotoriques cassées, déséquilibre de phases, défauts d’isolement, surcharge (analyse de signature du courant moteur)</td></tr>
+<tr><td><b>Acoustique</b></td><td>Microphone, capteur à ultrasons, émission acoustique</td><td>Fuites d’air ou de vapeur, frottements, décharges partielles, début de dégradation de roulements</td></tr>
+<tr><td><b>Huile</b></td><td>Capteur de particules, d’humidité, de viscosité ; prélèvements</td><td>Usure des pièces (particules métalliques), contamination, vieillissement du lubrifiant</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ces mesures sont complémentaires : une élévation de température confirme par exemple ce qu’une analyse vibratoire laisse supposer, et la combinaison de plusieurs sources réduit fortement les fausses alarmes.</p>
+
+<h3>1.2 Choix et implantation des capteurs</h3>
+<p>La qualité du diagnostic dépend d’abord de la qualité de la mesure. Le choix d’un capteur doit tenir compte de plusieurs critères :</p>
+<ul>
+<li><b>La plage de fréquences et la sensibilité :</b> un accéléromètre doit couvrir les fréquences des défauts recherchés (quelques hertz pour un déséquilibre, plusieurs kilohertz pour un roulement).</li>
+<li><b>L’environnement :</b> température, humidité, poussières, atmosphère explosive (ATEX) et perturbations électromagnétiques imposent un indice de protection et un câblage adaptés.</li>
+<li><b>La chaîne d’acquisition :</b> fréquence d’échantillonnage au moins deux fois supérieure à la fréquence maximale utile (théorème de Shannon), résolution du convertisseur et filtre anti-repliement.</li>
+<li><b>Le coût et la maintenabilité :</b> capteurs filaires fiables pour les machines critiques, capteurs sans fil pour les équipements difficiles d’accès ou moins stratégiques.</li>
+</ul>
+<p>L’implantation est tout aussi déterminante. Un accéléromètre se place au plus près de la source de l’effort, c’est-à-dire sur le palier ou le carter du roulement, sur une surface rigide et propre, et de préférence dans les trois directions (radiale horizontale, radiale verticale, axiale). Le point de mesure doit être repérable et identique d’une campagne à l’autre, faute de quoi les variations observées peuvent provenir de la mesure elle-même plutôt que de la machine. Pour la thermographie, il faut en outre tenir compte de l’émissivité de la surface et dégager l’accès visuel à l’équipement.</p>
+
+<h2 id="techniques">2. Techniques avancées</h2>
+<h3>2.1 Analyse vibratoire : spectre et transformée de Fourier</h3>
+<p>Une machine tournante produit des vibrations dont la fréquence est liée à sa vitesse de rotation et à sa géométrie. Le signal mesuré dans le temps est complexe, car il mélange toutes les sources. La transformée de Fourier permet de le décomposer en une somme de sinusoïdes et de représenter l’amplitude de chacune en fonction de sa fréquence : c’est le spectre. En pratique, on utilise l’algorithme de transformée de Fourier rapide (FFT) <a href="#ref-4">[4]</a>.</p>
+<p>Chaque défaut laisse une signature caractéristique dans le spectre :</p>
+<ul>
+<li><b>Déséquilibre :</b> pic marqué à la fréquence de rotation (1×).</li>
+<li><b>Désalignement :</b> pics à 1× et surtout 2× la fréquence de rotation, souvent avec une forte composante axiale.</li>
+<li><b>Jeu mécanique :</b> multiples harmoniques de la fréquence de rotation.</li>
+<li><b>Défaut de roulement :</b> pics aux fréquences de défaut de la bague intérieure, de la bague extérieure, des éléments roulants ou de la cage, qui se détectent bien par analyse d’enveloppe.</li>
+<li><b>Défaut d’engrènement :</b> pics à la fréquence d’engrènement entourés de bandes latérales.</li>
+</ul>
+<p>Au-delà du spectre, des indicateurs temporels simples complètent l’analyse : la valeur efficace (RMS) mesure l’énergie globale, le facteur de crête et le kurtosis révèlent la présence de chocs, typiques d’un défaut de roulement débutant. Le suivi de l’évolution de ces indicateurs dans le temps (tendance) est souvent plus parlant qu’une valeur isolée.</p>
+
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Spectre vibratoire : machine saine et défaut de roulement</p><div class="chart-wrap"><canvas data-chart="c4-spectre" role="img" aria-label="Spectres d’amplitude en fonction de la fréquence pour une machine saine et une machine avec défaut"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Spectres calculés par transformée de Fourier à partir de signaux simulés : la raie de rotation (30 Hz) est commune ; le défaut ajoute des raies et des bandes latérales. Passez la souris sur la courbe pour lire les valeurs.</figcaption></figure>
+<h3>2.2 Thermographie infrarouge</h3>
+<p>Tout corps émet un rayonnement infrarouge dépendant de sa température. Une caméra thermique convertit ce rayonnement en image, ce qui permet de visualiser à distance, sans contact et sans arrêter l’installation, la répartition des températures. La méthode est particulièrement efficace pour les installations électriques (connexions desserrées, disjoncteurs ou fusibles échauffés, déséquilibres de charge), pour les moteurs et roulements, ainsi que pour les fours, les réfractaires et les circuits de fluides.</p>
+<p>L’interprétation exige de la rigueur : l’émissivité du matériau, les reflets, la distance, les conditions ambiantes et la charge de l’équipement au moment du contrôle influencent le résultat. On raisonne donc de préférence en écart de température, par comparaison avec des points similaires, avec une mesure de référence ou avec les phases voisines, plutôt qu’en valeur absolue.</p>
+
+<h3>2.3 Analyse d’huile</h3>
+<p>L’huile d’un équipement joue le rôle de témoin : elle transporte les particules issues de l’usure et subit elle-même les contraintes de fonctionnement. Son analyse en laboratoire, ou à l’aide de capteurs en ligne, apporte des informations que les autres techniques ne fournissent pas :</p>
+<ul>
+<li><b>L’état du lubrifiant :</b> viscosité, indice d’acidité, oxydation et additifs restants, qui indiquent son vieillissement.</li>
+<li><b>La contamination :</b> eau, poussières, carburant ou liquide de refroidissement.</li>
+<li><b>L’usure de la machine :</b> nature, quantité et taille des particules métalliques (fer, cuivre, aluminium…), qui permettent de remonter à la pièce qui s’use.</li>
+</ul>
+<p>Cette technique convient particulièrement aux réducteurs, aux circuits hydrauliques, aux compresseurs et aux gros moteurs. Elle est lente à réagir à un défaut brutal, mais très utile pour suivre une dégradation progressive.</p>
+
+<h2 id="chaine">3. Chaîne de traitement des données</h2>
+<p>Transformer des mesures brutes en décision de maintenance suppose une succession d’étapes bien définies, représentée sur la figure 1.</p>
+<figure>
+  <div class="frame"><img src="assets/img/Section_4/image_01.png" alt="Chaîne de traitement en six étapes : acquisition, prétraitement, indicateurs, détection, diagnostic, décision" loading="lazy" style="max-width:100%;height:auto"></div>
+  <figcaption><span class="cap-label">Figure 1</span>Chaîne de traitement des données en maintenance prédictive.</figcaption>
+</figure>
+
+<h3>3.1 Acquisition</h3>
+<p>Les capteurs fournissent des signaux analogiques numérisés par une carte d’acquisition, un automate ou un module IoT, puis horodatés et stockés localement ou dans le cloud. On veille à choisir une fréquence d’échantillonnage adaptée, à documenter les conditions de fonctionnement (vitesse, charge, température ambiante) et à garantir la synchronisation des différentes voies.</p>
+
+<h3>3.2 Prétraitement</h3>
+<p>Les données brutes contiennent du bruit, des valeurs aberrantes, des données manquantes et des dérives. Le prétraitement comprend le nettoyage, le filtrage (passe-haut, passe-bas, passe-bande), la suppression de la composante continue, le rééchantillonnage et la normalisation. Cette étape améliore nettement la fiabilité de tout ce qui suit.</p>
+
+<h3>3.3 Extraction d’indicateurs</h3>
+<p>Les signaux sont résumés par des indicateurs, aussi appelés caractéristiques ou <i>features</i> : indicateurs temporels (RMS, kurtosis, facteur de crête, valeur maximale), fréquentiels (amplitude des raies caractéristiques, énergie par bande) ou temps-fréquence (ondelettes, spectrogramme). Un bon indicateur évolue de façon monotone avec la dégradation et reste peu sensible aux variations normales de fonctionnement.</p>
+
+<h3>3.4 Détection d’anomalies et diagnostic</h3>
+<p>La détection consiste à repérer qu’un comportement s’écarte de la normale. Elle peut s’appuyer sur des seuils d’alarme fixés par les normes ou par l’expérience, sur des méthodes statistiques (cartes de contrôle), ou sur des algorithmes d’apprentissage non supervisé comme l’Isolation Forest, les k-moyennes ou les auto-encodeurs, entraînés sur des données de fonctionnement sain. Ces derniers sont précieux car les données de défaut sont généralement rares.</p>
+<p>Le diagnostic cherche ensuite à identifier la nature et la localisation du défaut. On utilise pour cela la connaissance des signatures spectrales ou des algorithmes de classification supervisée (arbres de décision, forêts aléatoires, SVM, réseaux de neurones) lorsque des exemples étiquetés sont disponibles. Le pronostic, qui estime la durée de vie résiduelle (RUL, <i>Remaining Useful Life</i>), prolonge la démarche et permet de planifier l’intervention au meilleur moment.</p>
+
+<h2 id="outils">4. Outils d’analyse</h2>
+<h3>4.1 MATLAB et Predictive Maintenance Toolbox</h3>
+<p>MATLAB propose avec la Predictive Maintenance Toolbox un environnement complet pour concevoir des algorithmes de surveillance : gestion et étiquetage de données de capteurs, extraction interactive d’indicateurs, sélection de caractéristiques, détection de changements, estimation de la durée de vie résiduelle, et génération de données de défauts à partir de modèles Simulink <a href="#ref-11">[11]</a>. Son principal atout est la rapidité de prototypage, avec une documentation et des exemples très complets.</p>
+
+<h3>4.2 Python : scikit-learn et TensorFlow</h3>
+<p>L’écosystème Python offre une alternative libre et très flexible. NumPy et SciPy gèrent le traitement du signal et la FFT ; scikit-learn fournit les algorithmes classiques d’apprentissage automatique (détection d’anomalies, classification, régression) ; TensorFlow permet de construire des réseaux de neurones profonds, comme les auto-encodeurs ou les réseaux récurrents LSTM utilisés pour le pronostic. Ces bibliothèques se déploient facilement sur des serveurs ou des systèmes embarqués.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Critère</th><th>MATLAB</th><th>Python</th></tr></thead>
+<tbody>
+<tr><td><b>Licence</b></td><td>Commerciale</td><td>Libre et gratuite</td></tr>
+<tr><td><b>Prototypage</b></td><td>Très rapide, applications graphiques intégrées</td><td>Rapide, nécessite plus de programmation</td></tr>
+<tr><td><b>Deep learning</b></td><td>Deep Learning Toolbox</td><td>TensorFlow, avec une très large communauté</td></tr>
+<tr><td><b>Déploiement</b></td><td>Génération de code, MATLAB Production Server</td><td>Conteneurs, API, systèmes embarqués</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="code">5. Exemple de code Python commenté</h2>
+<p>L’exemple suivant reprend toute la chaîne de traitement sur un signal vibratoire simulé : une machine tournante à 25 Hz, d’abord saine, puis présentant un défaut de roulement qui génère des chocs périodiques à haute fréquence. Le modèle d’Isolation Forest est entraîné uniquement sur des mesures saines et doit signaler la mesure défectueuse comme anomalie.</p>
+<div style="overflow-x:auto">
+<pre data-lang="Python"><code class="language-python"><span class="tk-c">"""
+Exemple de maintenance prédictive : détection d'anomalie vibratoire
+Chaîne : acquisition -&gt; prétraitement -&gt; indicateurs -&gt; détection -&gt; diagnostic
+"""</span>
+<span class="tk-k">import</span> numpy <span class="tk-k">as</span> np
+<span class="tk-k">from</span> scipy <span class="tk-k">import</span> signal, stats
+<span class="tk-k">from</span> sklearn.ensemble <span class="tk-k">import</span> IsolationForest
+
+FS = <span class="tk-n">5000</span>      <span class="tk-c"># fréquence d'échantillonnage (Hz)</span>
+DUREE = <span class="tk-n">1.0</span>    <span class="tk-c"># durée d'une acquisition (s)</span>
+rng = np.random.<span class="tk-fn">default_rng</span>(<span class="tk-n">42</span>)
+
+<span class="tk-c"># 1. ACQUISITION (simulée) -------------------------------------------</span>
+<span class="tk-k">def</span> <span class="tk-f">acquerir</span>(defaut=<span class="tk-k">False</span>):
+    <span class="tk-c">"""Signal vibratoire d'une machine tournante à 25 Hz (1500 tr/min)."""</span>
+    t = np.<span class="tk-fn">arange</span>(<span class="tk-n">0</span>, DUREE, <span class="tk-n">1</span> / FS)
+    x = np.<span class="tk-fn">sin</span>(<span class="tk-n">2</span> * np.pi * <span class="tk-n">25</span> * t) + <span class="tk-n">0.3</span> * np.<span class="tk-fn">sin</span>(<span class="tk-n">2</span> * np.pi * <span class="tk-n">50</span> * t)
+    x += <span class="tk-n">0.2</span> * rng.<span class="tk-fn">standard_normal</span>(t.size)           <span class="tk-c"># bruit de mesure</span>
+    <span class="tk-k">if</span> defaut:                                       <span class="tk-c"># défaut de roulement :</span>
+        impacts = (np.<span class="tk-fn">sin</span>(<span class="tk-n">2</span> * np.pi * <span class="tk-n">87</span> * t) &gt; <span class="tk-n">0.995</span>)   <span class="tk-c"># chocs périodiques</span>
+        x += <span class="tk-n">2.5</span> * impacts * np.<span class="tk-fn">sin</span>(<span class="tk-n">2</span> * np.pi * <span class="tk-n">1200</span> * t)
+    <span class="tk-k">return</span> x
+
+<span class="tk-c"># 2. PRÉTRAITEMENT ---------------------------------------------------</span>
+<span class="tk-k">def</span> <span class="tk-f">pretraiter</span>(x):
+    <span class="tk-c">"""Suppression de la composante continue puis filtre passe-haut 10 Hz."""</span>
+    x = x - np.<span class="tk-fn">mean</span>(x)
+    b, a = signal.<span class="tk-fn">butter</span>(<span class="tk-n">4</span>, <span class="tk-n">10</span>, btype=<span class="tk-s">"highpass"</span>, fs=FS)
+    <span class="tk-k">return</span> signal.<span class="tk-fn">filtfilt</span>(b, a, x)
+
+<span class="tk-c"># 3. EXTRACTION D'INDICATEURS ----------------------------------------</span>
+<span class="tk-k">def</span> <span class="tk-f">indicateurs</span>(x):
+    <span class="tk-c">"""Indicateurs temporels et fréquentiels (via FFT)."""</span>
+    rms = np.<span class="tk-fn">sqrt</span>(np.<span class="tk-fn">mean</span>(x ** <span class="tk-n">2</span>))                   <span class="tk-c"># énergie globale</span>
+    kurt = stats.<span class="tk-fn">kurtosis</span>(x)                         <span class="tk-c"># sensibilité aux chocs</span>
+    crete = np.<span class="tk-b">max</span>(np.<span class="tk-b">abs</span>(x)) / rms                  <span class="tk-c"># facteur de crête</span>
+    spectre = np.<span class="tk-b">abs</span>(np.fft.<span class="tk-fn">rfft</span>(x)) / x.size        <span class="tk-c"># amplitude du spectre</span>
+    freqs = np.fft.<span class="tk-fn">rfftfreq</span>(x.size, <span class="tk-n">1</span> / FS)
+    f_pic = freqs[np.<span class="tk-fn">argmax</span>(spectre)]                <span class="tk-c"># fréquence dominante</span>
+    e_hf = np.<span class="tk-b">sum</span>(spectre[freqs &gt; <span class="tk-n">500</span>] ** <span class="tk-n">2</span>)         <span class="tk-c"># énergie &gt; 500 Hz</span>
+    <span class="tk-k">return</span> [rms, kurt, crete, f_pic, e_hf]
+
+<span class="tk-c"># 4. DÉTECTION D'ANOMALIES -------------------------------------------</span>
+<span class="tk-c"># Apprentissage sur des mesures saines uniquement</span>
+X_sain = np.<span class="tk-fn">array</span>([<span class="tk-fn">indicateurs</span>(<span class="tk-fn">pretraiter</span>(<span class="tk-fn">acquerir</span>())) <span class="tk-k">for</span> _ <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">200</span>)])
+modele = <span class="tk-fn">IsolationForest</span>(contamination=<span class="tk-n">0.01</span>, random_state=<span class="tk-n">0</span>).<span class="tk-fn">fit</span>(X_sain)
+
+<span class="tk-c"># 5. DIAGNOSTIC SUR DE NOUVELLES MESURES -----------------------------</span>
+<span class="tk-k">for</span> etat <span class="tk-k">in</span> (<span class="tk-k">False</span>, <span class="tk-k">True</span>):
+    ind = <span class="tk-fn">indicateurs</span>(<span class="tk-fn">pretraiter</span>(<span class="tk-fn">acquerir</span>(defaut=etat)))
+    verdict = modele.<span class="tk-fn">predict</span>([ind])[<span class="tk-n">0</span>]               <span class="tk-c"># +1 normal, -1 anomalie</span>
+    <span class="tk-b">print</span>(<span class="tk-s">f"Machine {'défectueuse' if etat else 'saine'} : "</span>
+          <span class="tk-s">f"RMS={ind[0]:.2f} kurtosis={ind[1]:.2f} -&gt; "</span>
+          <span class="tk-s">f"{'ANOMALIE' if verdict == -1 else 'normal'}"</span>)</code></pre>
+</div>
+<p><b>Résultat obtenu à l’exécution :</b></p>
+<div style="overflow-x:auto">
+<pre data-lang="Python"><code class="language-python">Machine saine : RMS=<span class="tk-n">0.78</span> kurtosis=-<span class="tk-n">1.11</span> -&gt; normal
+Machine défectueuse : RMS=<span class="tk-n">0.83</span> kurtosis=<span class="tk-n">0.05</span> -&gt; ANOMALIE</code></pre>
+</div>
+<p>On remarque que la valeur efficace varie très peu entre les deux états : un simple seuil sur le RMS n’aurait pas détecté le défaut. C’est la combinaison de plusieurs indicateurs, notamment l’énergie en haute fréquence, qui rend le défaut visible. Les valeurs numériques peuvent varier légèrement d’une exécution à l’autre du fait du bruit aléatoire. Il s’agit d’une simulation à visée pédagogique : sur une installation réelle, on utiliserait des mesures issues de capteurs, et le modèle serait validé sur un historique de pannes avant tout déploiement.</p>
+
+<div class="callout key"><b>À retenir</b><p>La réussite de la maintenance prédictive dépend moins de la sophistication des algorithmes que de la qualité des mesures, du choix d’indicateurs pertinents et de l’intégration du diagnostic dans le processus de maintenance.</p></div>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>La maintenance prédictive associe une instrumentation pertinente, des techniques d’analyse éprouvées (vibrations, thermographie, huile) et des méthodes de traitement de données modernes. Sa réussite dépend moins de la sophistication des algorithmes que de la qualité des mesures, du choix d’indicateurs pertinents et de l’intégration du diagnostic dans le processus de maintenance. Bien menée, elle fait passer l’entreprise d’une maintenance subie à une maintenance anticipée, au service de la disponibilité et de la sécurité des équipements.</p>
+
+<figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-4.jpg"><source src="assets/video/section-4.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : chaîne de traitement des données, passage du signal au spectre par transformée de Fourier et franchissement d’un seuil d’alarme (signaux simulés).</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>Collecteurs et capteurs de vibration (accéléromètres)</b></td><td>Matériel</td><td>Mesure portable ou en continu sur les machines tournantes ; fabricants courants : SKF, Emerson, Fluke, Baker Hughes (Bently Nevada).</td></tr><tr><td><b>Caméras thermiques</b></td><td>Matériel</td><td>Contrôle d’armoires électriques, de roulements et de moteurs (par exemple Teledyne FLIR, Fluke).</td></tr><tr><td><b>Analyse d’huile, ultrasons, analyse du courant moteur</b></td><td>Techniques</td><td>Détection précoce d’usure, de fuites ou de défauts électriques.</td></tr><tr><td><b>ISO 20816, ISO 13373, ISO 17359</b></td><td>Normes</td><td>Évaluation de la sévérité vibratoire et lignes directrices de surveillance et de diagnostic.</td></tr><tr><td><b>MATLAB Predictive Maintenance Toolbox</b></td><td>Logiciel</td><td>Extraction d’indicateurs, détection d’anomalies et estimation de la RUL.</td></tr><tr><td><b>Python : scikit-learn, TensorFlow</b></td><td>Bibliothèques</td><td>Modèles d’apprentissage appliqués aux signaux et aux indicateurs.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Ces ressources détaillent les capteurs, les indicateurs de condition et le choix des algorithmes de détection.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ch.mathworks.com/videos/series/predictive-maintenance-tech-talk-series.html" target="_blank" rel="noopener" style="--h:250"><span class="res-org">MathWorks</span><span class="res-title">Predictive Maintenance Tech Talks : introduction, indicateurs de condition, RUL</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Série officielle en plusieurs épisodes : stratégies, extraction de caractéristiques, estimation de la durée de vie restante.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.mathworks.com/discovery/predictive-maintenance.html" target="_blank" rel="noopener" style="--h:200"><span class="res-org">MathWorks</span><span class="res-title">Predictive Maintenance : fonctionnement et démarrage</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Flux de travail complet, de l’acquisition des données au déploiement.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.ibm.com/blog/predictive-vs-preventive-maintenance/" target="_blank" rel="noopener" style="--h:173"><span class="res-org">IBM</span><span class="res-title">Préventive vs prédictive</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Infrastructure de données nécessaire et coûts comparés.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, Butterworth-Heinemann, 2e éd., 2002.</li><li>ISO 17359, <i>Surveillance et diagnostic d’état des machines : lignes directrices générales</i>, ISO.</li><li>ISO 13373-1, <i>Surveillance et diagnostic d’état des machines : surveillance des vibrations</i>, ISO.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Cette section se prolonge avec des formations sur la maintenance prédictive, de l’introduction pour débutants jusqu’aux outils MATLAB de MathWorks. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.coursera.org/learn/ai-in-manufacturing-predictive-maintenance-and-alerts" target="_blank" rel="noopener"><span class="course-badge cert">Coursera</span><span class="course-marks"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">AI in Manufacturing: Predictive Maintenance and Alerts</span><span class="course-org">Board Infinity · Coursera</span><span class="course-desc">Cours de niveau débutant : coût des arrêts non planifiés, comparaison des stratégies réactive, préventive et prédictive, capteurs et modèles d’apprentissage automatique.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.mathworks.com/learn/training/predictive-maintenance-with-matlab.html" target="_blank" rel="noopener"><span class="course-badge mw">MathWorks</span><span class="course-title">Predictive Maintenance with MATLAB</span><span class="course-org">MathWorks Training Services</span><span class="course-desc">Formation de deux jours : analyse de données, traitement du signal et apprentissage automatique pour la maintenance prédictive et la surveillance conditionnelle.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://ch.mathworks.com/videos/series/predictive-maintenance-tech-talk-series.html" target="_blank" rel="noopener"><span class="course-badge mw">Vidéos MathWorks</span><span class="course-title">Série « Predictive Maintenance »</span><span class="course-org">MathWorks · Melda Ulusoy</span><span class="course-desc">Série de vidéos : stratégies de maintenance, démarche de développement d’un algorithme, indicateurs de condition et estimation de la durée de vie restante.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted" target="_blank" rel="noopener"><span class="course-badge mw">MathWorks</span><span class="course-title">MATLAB Onramp</span><span class="course-org">MathWorks Academy</span><span class="course-desc">Cours en ligne autonome d’environ deux heures pour prendre en main MATLAB avant de travailler sur les données de capteurs.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+        <section class="corpus"><h2 id="corpus">Pour approfondir</h2><p>Documents du corpus de l’équipe, utiles pour aller plus loin :</p><ul><li><i>MathWorks, Predictive Maintenance Toolbox : guide de l’utilisateur</i></li><li>R. K. Mobley (2002) ; J. Levitt (2011)</li><li><i>Predictive Maintenance in Dynamic Systems</i> (2019)</li><li>PwC, <i>Predictive Maintenance 4.0</i></li></ul></section>
+
+        <section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol>
+          <li id="ref-3"><span class="ref-n">[3]</span>J. Levitt, <i>Complete Guide to Preventive and Predictive Maintenance</i>. New York, NY, USA : Industrial Press, 2011.</li>
+          <li id="ref-4"><span class="ref-n">[4]</span>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, 2<sup>e</sup> éd. Oxford, U.K. : Butterworth-Heinemann, 2002.</li>
+          <li id="ref-10"><span class="ref-n">[10]</span>M. Mulders et M. Haarman, <i>Predictive Maintenance 4.0 : Predict the unpredictable</i>, PwC et Mainnovation, juin 2017.</li>
+          <li id="ref-11"><span class="ref-n">[11]</span>MathWorks, <i>Predictive Maintenance Toolbox : User’s Guide</i>. Natick, MA, USA : The MathWorks, Inc.</li>
+        </ol></section>
+
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-3-lean-maintenance.html"><small>Section précédente</small>← Lean Maintenance</a><a class="next" href="section-5-pronostic-phm.html"><small>Section suivante</small>Pronostic et PHM →</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

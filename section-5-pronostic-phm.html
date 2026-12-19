@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 5 · Pronostic et PHM | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Du diagnostic au pronostic : estimer la durée de vie résiduelle d’un équipement et gérer l’incertitude de cette estimation.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg flip" style="--img:url(../img/h5.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">5</div>
+      <div class="wrap"><p class="eyebrow">Section 5 sur 9</p><h1>Pronostic et PHM</h1><p class="summary">Du diagnostic au pronostic : estimer la durée de vie résiduelle d’un équipement et gérer l’incertitude de cette estimation.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Mohamed Sabri Ben Slimene</div><div><b>Contribution</b>Saif Eddine Youssef</div><div><b>Livrables</b>Texte, schéma du cycle PHM, courbe de RUL, article, webinaire</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+
+<h2 id="intro">Introduction au PHM</h2>
+<p>Le PHM (<i>prognostics and health management</i>) désigne la démarche qui relie la surveillance d’un équipement, la détection et le diagnostic de ses défauts, l’estimation de son évolution future et la décision de maintenance. Une étude de l’industrie canadienne sur les systèmes aéronautiques <a href="#ref-9">[9]</a> distingue le <b>diagnostic</b> (état d’un composant), le <b>pronostic</b> (diagnostic prédictif donnant la durée de fonctionnement correct restante) et la <b>gestion de la santé</b> (décision d’actions de maintenance selon l’état, les ressources et les besoins opérationnels).</p>
+<p>Les objectifs sont de réduire les arrêts non planifiés, d’allonger la durée d’usage utile des composants, de limiter le stock de pièces et de sécuriser les installations critiques.</p>
+
+<h3>Corrective, préventive, prédictive</h3>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Stratégie</th><th>Déclencheur de l’intervention</th><th>Avantage</th><th>Limite</th></tr></thead>
+<tbody>
+<tr><td>Corrective</td><td>Après la panne</td><td>Aucun coût de surveillance</td><td>Arrêt subi, risque de dégâts secondaires et de sécurité</td></tr>
+<tr><td>Préventive systématique</td><td>Intervalle fixe (temps, cycles)</td><td>Planification simple</td><td>Remplacements parfois trop tôt, parfois trop tard</td></tr>
+<tr><td>Prédictive / conditionnelle</td><td>État mesuré de l’équipement</td><td>Intervention au bon moment</td><td>Instrumentation et analyse des données nécessaires</td></tr>
+<tr><td>PHM (prédictive avec pronostic)</td><td>Durée de vie résiduelle estimée et son incertitude</td><td>Planifier l’arrêt et les pièces à l’avance</td><td>Données de défaillance rares, validation exigeante</td></tr>
+</tbody></table></div>
+
+<h3>Surveillance conditionnelle, dégradation et RUL</h3>
+<p>La surveillance conditionnelle fournit les signaux (vibrations, température, courant) à partir desquels on construit un <b>indicateur de santé</b>. Tant que la dégradation reste lente, la fiabilité de l’équipement diminue sans panne visible ; le pronostic exploite cette trajectoire pour estimer le temps restant avant que l’indicateur atteigne un seuil de défaillance. La fiabilité décrit la population ; la RUL décrit l’équipement individuel, d’où l’intérêt du suivi de son état propre. Dans l’Industrie 4.0, capteurs connectés, supervision temps réel, jumeaux numériques et GMAO fournissent l’infrastructure qui rend ce suivi systématique.</p>
+<figure><div class="frame"><img src="assets/img/section_5/fig1_chaine_industrie_4_0.png" alt="Chaîne de traitement des données en Industrie 4.0 : collecte, transmission, traitement et stockage, analyse, visualisation, prise de décision, avec boucle d’amélioration continue" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 1</span>Chaîne de traitement des données en Industrie 4.0.</figcaption></figure>
+<p><b>Message clé.</b> Diagnostiquer, c’est dire où en est l’équipement ; pronostiquer, c’est dire combien de temps il lui reste, avec quelle incertitude.</p>
+
+<h2 id="cycle">Cycle complet du PHM et architecture fonctionnelle</h2>
+<p>Le PHM s’organise en cinq étapes enchaînées en boucle fermée ; les trois premières relèvent du diagnostic, les deux dernières du pronostic et de l’aide à la décision <a href="#ref-6">[6]</a>.</p>
+<ol class="timeline"><li><b>Surveillance</b>Mesures en continu.</li><li><b>Détection</b>Écart par rapport au comportement normal.</li><li><b>Diagnostic</b>Cause et composant concernés.</li><li><b>Pronostic</b>Évolution de la dégradation et durée de vie résiduelle.</li><li><b>Décision</b>Action de maintenance ou adaptation de la mission.</li></ol>
+<figure><div class="frame"><img src="assets/img/section_5/fig2_surveillance_degradation_rul.png" alt="Surveillance conditionnelle, dégradation et RUL : du système industriel à l’aide à la décision, avec retour d’expérience" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 2</span>Surveillance conditionnelle, dégradation et RUL.</figcaption></figure>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Étape</th><th>Entrées</th><th>Traitements typiques</th><th>Sortie</th></tr></thead>
+<tbody>
+<tr><td>1. Monitoring</td><td>Capteurs : accéléromètres, thermocouples, sondes de courant et de pression</td><td>Échantillonnage, filtrage, synchronisation, stockage</td><td>Séries temporelles propres et horodatées</td></tr>
+<tr><td>2. Detection</td><td>Indicateurs temporels ou fréquentiels (RMS, kurtosis, énergie par bande)</td><td>Comparaison à une référence saine, cartes de contrôle, seuils adaptatifs</td><td>Alarme d’écart au comportement normal</td></tr>
+<tr><td>3. Diagnosis</td><td>Indicateurs et contexte d’exploitation</td><td>Analyse spectrale, classification, arbres de défaillance</td><td>Mode de défaillance et composant concernés</td></tr>
+<tr><td>4. Prognosis</td><td>Indicateur de santé, historique de dégradation</td><td>Modèle physique, modèle de données ou hybride ; propagation de l’incertitude</td><td>RUL, intervalle de confiance, probabilité de défaillance</td></tr>
+<tr><td>5. Decision support</td><td>RUL, criticité, stocks, plan de production</td><td>Optimisation de l’instant d’intervention, règles métier</td><td>Ordre de travail dans la GMAO, réduction de charge, commande de pièces</td></tr>
+</tbody></table></div>
+
+<h3>Architecture fonctionnelle</h3>
+<p>L’architecture se découpe en trois niveaux. Le niveau <b>terrain</b> regroupe capteurs et acquisition, avec une fréquence adaptée au phénomène (de quelques hertz pour une température à plusieurs dizaines de kilohertz pour des vibrations de roulement). Le niveau <b>traitement</b>, en périphérie ou dans le nuage, calcule les indicateurs, exécute les modèles de détection, de diagnostic et de pronostic, et stocke les historiques. Le niveau <b>décision</b> relie la RUL à la GMAO, à la gestion des pièces et à la planification de production.</p>
+<p>Trois principes guident la conception. Premièrement, le choix des mesures conditionne tout le reste : on retient les grandeurs sensibles à la dégradation recherchée. Deuxièmement, la définition de la fin de vie (seuil de défaillance) doit être documentée et validée avec l’exploitation. Troisièmement, la RUL n’a de valeur que si elle déclenche une action préparée à l’avance : qui reçoit l’alerte, quelle intervention, avec quel délai.</p>
+<h3>Boucle de retour d’expérience</h3>
+<p>Chaque panne ou intervention constatée est confrontée à la RUL annoncée. Cet écart sert à recalibrer le seuil, à réentraîner les modèles et à mettre à jour l’indicateur de santé, ce qui fait du PHM un processus d’amélioration continue plutôt qu’un algorithme figé.</p>
+
+<h2 id="methodes">Méthodes de pronostic</h2>
+<p>On range les méthodes en trois familles, selon la connaissance du phénomène de dégradation et la quantité de données disponibles <a href="#ref-6">[6]</a><a href="#ref-7">[7]</a>.</p>
+<h3>A. Approches physiques</h3>
+<p>Elles décrivent la dégradation par des équations issues de la mécanique des matériaux ou de la tribologie : usure, fatigue, propagation de fissure (loi de Paris), corrosion. Les paramètres du modèle sont estimés à partir de quelques mesures, puis le modèle est propagé jusqu’au seuil. Le modèle est interprétable et extrapolable à de nouvelles conditions de charge, mais il exige une bonne connaissance du mécanisme de défaillance et un coût de modélisation élevé.</p>
+<h3>B. Approches fondées sur les données</h3>
+<p>Elles apprennent la relation entre mesures et RUL à partir d’historiques menés jusqu’à la défaillance : régression et statistiques (régression linéaire, processus gamma, modèles de survie), <i>Machine Learning</i> (Random Forest, XGBoost, SVM) et <i>Deep Learning</i> (réseaux de neurones, LSTM, GRU, réseaux convolutifs). Elles s’adaptent à des systèmes complexes sans modèle physique, mais demandent de nombreux essais jusqu’à la défaillance et extrapolent mal hors du domaine d’apprentissage.</p>
+<h3>C. Approches hybrides</h3>
+<p>Un modèle physique dont les paramètres sont recalés en continu par les données (filtre particulaire associé à un modèle d’usure, par exemple) ou une fusion des prédictions de plusieurs modèles. L’objectif est d’améliorer la robustesse lorsque le modèle physique est incomplet et que les données sont limitées, au prix d’une mise en œuvre plus complexe.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Critère</th><th>Physique</th><th>Données</th><th>Hybride</th></tr></thead>
+<tbody>
+<tr><td>Principe</td><td>Équations d’usure, de fatigue ou de fissuration</td><td>Apprentissage de la dégradation sur historiques de capteurs</td><td>Modèle physique recalé par les données, ou fusion de modèles</td></tr>
+<tr><td>Avantages</td><td>Interprétable, extrapolable, peu de données</td><td>Pas de modèle physique requis, s’adapte aux systèmes complexes</td><td>Précision physique et adaptation au cas réel</td></tr>
+<tr><td>Limites</td><td>Mécanisme à connaître, modélisation coûteuse</td><td>Beaucoup d’essais jusqu’à la défaillance, généralisation fragile</td><td>Complexité de mise en œuvre et de réglage</td></tr>
+<tr><td>Domaines typiques</td><td>Structures, fissuration, composants mécaniques bien caractérisés</td><td>Turboréacteurs, roulements, batteries, parcs d’équipements instrumentés</td><td>Machines critiques à fortes exigences de sûreté</td></tr>
+<tr><td>Incertitude</td><td>Propagée via les paramètres du modèle</td><td>Ensembles, bootstrap, réseaux bayésiens, dropout</td><td>Filtres bayésiens (particulaire, Kalman)</td></tr>
+</tbody></table></div>
+<p><small>Tableau 1. Comparaison des trois familles de méthodes de pronostic (synthèse rédigée à partir de [6], [7]).</small></p>
+
+<h2 id="rul">Durée de vie résiduelle (RUL) et incertitudes</h2>
+<p><b>Définition.</b> À l’instant <i>t</i>, la RUL vaut RUL(<i>t</i>) = <i>t</i><sub>EoL</sub> − <i>t</i>, où <i>t</i><sub>EoL</sub> (<i>end of life</i>) est l’instant, inconnu au moment du pronostic, où l’indicateur de santé atteint le seuil de défaillance. On l’estime en prolongeant la trajectoire observée <a href="#ref-8">[8]</a><a href="#ref-10">[10]</a>.</p>
+<p><b>Indicateur de santé (HI).</b> Grandeur construite à partir des mesures, qui évolue de façon monotone avec la dégradation. Dans l’expérience de cette section, il est obtenu par fusion linéaire de huit capteurs (régression de Ridge apprise sur les unités d’apprentissage), normalisée entre 1 (neuf) et 0, puis lissée par moyenne glissante sur 10 cycles. <b>Seuil critique.</b> Fixé à 0,2 : un seuil trop prudent gaspille de la vie utile, un seuil trop haut accroît le risque ; c’est une décision d’exploitation autant qu’un choix technique.</p>
+<figure><div class="frame chart-box" style="padding:1rem"><div id="rul-chart"></div></div><figcaption><span class="cap-label">Figure 3</span>Courbe illustrative : un indicateur de santé simulé (trait plein), sa prolongation (pointillés) et l’instant où elle atteint le seuil de défaillance. Données fictives, à but pédagogique.</figcaption></figure>
+<h3>Courbe de dégradation et estimation</h3>
+<p>Pour l’unité test n° 85 (durée de vie : 160 cycles), le pronostic est émis au cycle 96. La RUL réelle vaut 64 cycles ; la médiane de l’estimation par extrapolation vaut 74 cycles, avec un intervalle à 90 % de [58 ; 102] cycles. L’intervalle contient la valeur réelle, mais la distribution est asymétrique, avec une queue vers les grandes RUL, c’est-à-dire vers le cas le plus risqué (surestimation). Cet exemple illustre une seule unité et ne mesure pas la performance de la méthode.</p>
+<figure><div class="frame"><img src="assets/img/section_5/fig4_indicateur_sante_incertitude.png" alt="(a) Indicateur de santé de 10 unités, (b) dégradation et seuil pour l’unité test 85, (c) incertitude par bootstrap des résidus" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 4</span>Indicateur de santé, courbe de dégradation et incertitude de la RUL (unité test n° 85).</figcaption></figure>
+<h3>Incertitudes et intervalles de confiance</h3>
+<p>L’incertitude a quatre sources : le bruit de mesure, l’imperfection de l’indicateur de santé, le choix du modèle et du seuil, et l’évolution future de la charge et de l’environnement. Elle croît avec l’horizon de prédiction. Un bon pronostic fournit donc une distribution ou un intervalle, et pas seulement une valeur. Les techniques usuelles sont le bootstrap (utilisé ici), les ensembles de modèles, les réseaux bayésiens et les filtres particulaires <a href="#ref-6">[6]</a>. Un intervalle n’a de valeur que s’il est calibré : sa couverture empirique doit être vérifiée sur des unités non vues, ce qui est fait plus bas pour la bande des arbres du Random Forest.</p>
+
+<h2 id="metriques">Évaluation des performances</h2>
+<p>Les métriques mesurent l’écart entre RUL prédite et RUL réelle, avec <i>d</i> = RUL prédite − RUL réelle sur <i>N</i> points.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Métrique</th><th>Définition</th><th>Limite à connaître</th></tr></thead>
+<tbody>
+<tr><td>MAE</td><td>(1/N) Σ |d|</td><td>Pénalise également surestimation et sous-estimation ; masque les erreurs rares mais graves</td></tr>
+<tr><td>RMSE</td><td>√[(1/N) Σ d²]</td><td>Sensible aux valeurs aberrantes ; dépend de l’échelle de la RUL et de son plafonnement</td></tr>
+<tr><td>MAPE</td><td>(100/N) Σ |d| / RUL réelle</td><td>Non définie ou instable quand la RUL tend vers 0 ; non retenue ici pour cette raison</td></tr>
+<tr><td>R²</td><td>1 − Σ d² / Σ (RUL réelle − moyenne)²</td><td>Dépend de la variance du jeu de test ; peu comparable d’un protocole à l’autre</td></tr>
+<tr><td>Score PHM08 <a href="#ref-2">[2]</a></td><td>Σ [exp(−d/13) − 1] si d &lt; 0 ; Σ [exp(d/10) − 1] si d ≥ 0</td><td>Asymétrique : pénalise davantage la surestimation ; croît avec le nombre de points, donc non comparable entre jeux de tailles différentes</td></tr>
+</tbody></table></div>
+<p><b>Règle de comparaison.</b> Deux résultats ne se comparent que s’ils partagent le jeu de données, le sous-ensemble, le plafonnement de la RUL, le prétraitement et la méthode de validation.</p>
+
+<h2 id="applications">Jeux de données de référence et étude expérimentale</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Jeu de données</th><th>Organisme et système</th><th>Variables mesurées</th><th>Dégradation et usage en pronostic</th></tr></thead>
+<tbody>
+<tr><td>C-MAPSS (turbofan)</td><td>NASA Ames ; simulation d’un turboréacteur <a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-11">[11]</a></td><td>21 capteurs et 3 réglages de fonctionnement, un enregistrement par cycle</td><td>Usure du compresseur haute pression et de la soufflante ; FD001 à FD004 (1 ou 6 conditions, 1 ou 2 modes de défaut) ; référence pour la RUL</td></tr>
+<tr><td>FEMTO / PRONOSTIA</td><td>Institut FEMTO-ST ; essais réels accélérés de roulements <a href="#ref-3">[3]</a></td><td>Vibrations (25,6 kHz) et température</td><td>Usure de roulements à billes jusqu’à la défaillance ; 3 régimes ; défi IEEE PHM 2012 <i>[À VÉRIFIER : répartition apprentissage / test]</i></td></tr>
+<tr><td>IMS (Cincinnati)</td><td>Centre IMS, dépôt NASA ; essais réels <a href="#ref-4">[4]</a></td><td>Vibrations (20 kHz), 1 s toutes les 10 min</td><td>Roulements à double rangée sous 6 000 lb à 2 000 tr/min ; 3 essais jusqu’à la défaillance ; détection et suivi de dégradation</td></tr>
+</tbody></table></div>
+<p><b>Protocole.</b> Jeu de données synthétique généré par simulation numérique (script <code>phm_experiment.py</code>, graine 42) : 100 unités, durée de vie ≈ N(200 ; 30) cycles, 8 capteurs (6 informatifs, 2 non informatifs). Caractéristiques : moyenne glissante sur 5 cycles de chaque capteur et numéro de cycle. Cible : RUL plafonnée à 125 cycles. Découpage par unités : 70 pour l’apprentissage (14 094 lignes), 30 pour le test (6 046 lignes), évalué à tous les cycles ; validation croisée par groupes à 5 plis en complément. Hyperparamètres fixés a priori, sans réglage (scikit-learn).</p>
+<figure><div class="frame"><img src="assets/img/section_5/fig5_capteurs_histogrammes_correlation.png" alt="(a) Courbes de trois capteurs pour l’unité 3, (b) histogrammes de T50 et Nf, (c) matrice de corrélation" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 5</span>Courbes des capteurs, histogrammes et matrice de corrélation.</figcaption></figure>
+<figure><div class="frame"><img src="assets/img/section_5/fig6_rul_reelle_predite_erreurs.png" alt="(a) RUL réelle et prédite pour 3 unités test, (b) erreur de prédiction selon la RUL réelle, (c) distribution des erreurs" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 6</span>RUL réelle et prédite, erreur de prédiction et distribution des erreurs.</figcaption></figure>
+<figure><div class="frame"><img src="assets/img/section_5/fig7_comparaison_modeles_incertitude.png" alt="(a) MAE et RMSE des cinq modèles sur 30 unités test, (b) bande d’incertitude de la prédiction pour une unité test" loading="lazy" style="width:100%;height:auto"></div><figcaption><span class="cap-label">Figure 7</span>Comparaison des modèles et incertitude de la prédiction.</figcaption></figure>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Modèle</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Score PHM08</th><th>RMSE validation croisée (5 plis)</th></tr></thead>
+<tbody>
+<tr><td>Ridge</td><td>9,99</td><td>13,49</td><td>0,896</td><td>15 244</td><td>13,71 ± 0,89</td></tr>
+<tr><td>SVR (RBF)</td><td>9,88</td><td>14,52</td><td>0,879</td><td>20 575</td><td>13,80 ± 1,31</td></tr>
+<tr><td>Random Forest</td><td>9,27</td><td>13,05</td><td>0,902</td><td>15 981</td><td>13,43 ± 0,87</td></tr>
+<tr><td><b>Gradient Boosting</b></td><td>9,31</td><td>12,76</td><td>0,907</td><td>14 580</td><td>13,03 ± 0,99</td></tr>
+<tr><td>MLP (64-64)</td><td>9,85</td><td>14,10</td><td>0,886</td><td>19 785</td><td>14,13 ± 1,06</td></tr>
+</tbody></table></div>
+<p><small>Tableau 2. Performances (MAE, RMSE en cycles ; hold-out de 30 unités). Les écarts entre les cinq modèles (RMSE de 12,8 à 14,5 contre un écart-type de validation croisée de l’ordre de 1) sont du même ordre que la variabilité entre plis : le classement n’est pas concluant.</small></p>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Erreurs des cinq modèles sur le jeu de test</p><div class="chart-wrap"><canvas data-chart="c5-modeles" role="img" aria-label="Barres de MAE et RMSE pour cinq modèles de pronostic"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du tableau de résultats : le Gradient Boosting a la RMSE la plus basse (12,76 cycles) ; le Random Forest, la MAE la plus basse (9,27 cycles).</figcaption></figure>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">RMSE en validation croisée (5 plis)</p><div class="chart-wrap"><canvas data-chart="c5-cv" role="img" aria-label="Barres de RMSE moyenne avec écart-type pour cinq modèles"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Moyenne ± écart-type de la RMSE sur cinq plis : les barres d’erreur se chevauchent largement, donc l’écart entre modèles reste modeste.</figcaption></figure>
+<h3>Lecture des résultats</h3>
+<p>Sur ce jeu, tous les modèles obtiennent une RMSE comprise entre 12,8 et 14,5 cycles pour une RUL plafonnée à 125. L’erreur se resserre près de la fin de vie et reste dispersée ailleurs (figure 6). La bande d’incertitude des arbres est trop étroite : elle sous-estime l’incertitude réelle et ne doit pas être lue comme un intervalle de confiance à 90 %.</p>
+
+<h2 id="industrie">Applications industrielles</h2>
+<h3>Aéronautique</h3>
+<p>Domaine historique du PHM <a href="#ref-9">[9]</a>. Pour les moteurs, la dégradation des compresseurs et de la soufflante est suivie à partir de températures, pressions et vitesses de rotation, mesures que reproduit C-MAPSS ; le pronostic de RUL permet de planifier la dépose en atelier plutôt qu’un arrêt en exploitation.</p>
+<figure><div class="frame"><img src="assets/img/section_5/photo_turboreacteur_assemblage.jpg" alt="Deux techniciens devant un turboréacteur à double flux en cours d’assemblage" loading="lazy" style="width:100%;height:auto"></div><figcaption>Assemblage d’un turboréacteur à double flux : système critique dont la RUL conditionne les arrêts. <i>Source et licence : à renseigner (annexe D).</i></figcaption></figure>
+<h3>Énergie</h3>
+<p>Machines tournantes, roulements, génératrices et groupes électrogènes : la défaillance d’un roulement laisse une signature vibratoire suivie par des indicateurs temporels et fréquentiels, comme dans FEMTO et IMS. Le pronostic permet de programmer le remplacement entre deux arrêts planifiés, ce qui compte pour des installations d’accès difficile telles que l’éolien en mer <a href="#ref-7">[7]</a>.</p>
+<figure><div class="frame"><img src="assets/img/section_5/photo_banc_essai_machine_tournante.jpg" alt="Banc d’essai d’une machine tournante instrumentée avec un opérateur" loading="lazy" style="width:100%;height:auto"></div><figcaption>Banc d’essai moteur instrumenté : plateforme produisant les données d’apprentissage des modèles. <i>Source et licence : à renseigner (annexe D).</i></figcaption></figure>
+<h3>Industrie intelligente</h3>
+<p>Surveillance en temps réel par capteurs connectés, détection précoce des anomalies, maintenance conditionnelle et aide à la décision : la RUL alimente la GMAO, la gestion des pièces et la planification de production. L’architecture correspondante est représentée en figures 1 et 2.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Le pronostic ajoute à l’état d’un équipement le temps qui lui reste. Sa mise en œuvre repose sur de bonnes mesures, un indicateur de santé fiable, un seuil de fin de vie validé et une décision préparée à l’avance. L’expérience de cette section montre la chaîne complète (indicateur, extrapolation, modèles, erreurs, incertitude) et rappelle une limite essentielle : un intervalle d’incertitude doit être vérifié, ici sa couverture est de 82 % pour 90 % visés. La suite logique est de rejouer l’analyse sur C-MAPSS FD001, puis sur FEMTO ou IMS.</p>
+
+
+
+<figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-5.jpg"><source src="assets/video/section-5.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : cycle du PHM, estimation de la RUL par prolongation de la courbe de dégradation et comparaison de modèles sur C-MAPSS.</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>ISO 13381-1</b></td><td>Norme</td><td>Lignes directrices générales pour le pronostic des machines.</td></tr><tr><td><b>ISO 13374, OSA-CBM</b></td><td>Normes et architecture</td><td>Traitement, communication et présentation des données de surveillance conditionnelle.</td></tr><tr><td><b>IEEE 1856</b></td><td>Norme</td><td>Cadre de référence pour les systèmes de pronostic et de gestion de la santé (PHM).</td></tr><tr><td><b>Filtre de Kalman, filtre particulaire</b></td><td>Méthodes physiques</td><td>Mise à jour de l’état de dégradation et de la RUL à partir des mesures.</td></tr><tr><td><b>Weibull, modèle de Cox, XGBoost, LSTM</b></td><td>Méthodes de survie et d’apprentissage</td><td>Estimation de la durée de vie à partir des historiques de défaillance et de capteurs.</td></tr><tr><td><b>Python (analyse de survie), MATLAB, ReliaSoft Weibull++</b></td><td>Logiciels</td><td>Ajustement de lois de fiabilité et construction de modèles de pronostic.</td></tr><tr><td><b>NASA Prognostics Data Repository (C-MAPSS, IMS, FEMTO)</b></td><td>Jeux de données</td><td>Évaluation des méthodes avant tout déploiement sur un équipement réel.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Pour passer de la théorie du pronostic à des jeux de données et des algorithmes de RUL réels.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ch.mathworks.com/videos/series/predictive-maintenance-tech-talk-series.html" target="_blank" rel="noopener" style="--h:250"><span class="res-org">MathWorks</span><span class="res-title">Remaining Useful Life Estimation : modèles de similarité, de survie et de dégradation</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Épisode de la série Tech Talk sur les trois grandes familles de modèles de RUL.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://c3.ndc.nasa.gov/dashlink/resources/139" target="_blank" rel="noopener" style="--h:183"><span class="res-org">NASA Prognostics Center of Excellence</span><span class="res-title">Turbofan engine degradation simulation data set (C-MAPSS)</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Données run-to-failure de référence pour tester des algorithmes de RUL ; citation exigée par NASA.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://ntrs.nasa.gov/api/citations/20150007677/downloads/20150007677.pdf" target="_blank" rel="noopener" style="--h:203"><span class="res-org">NASA NTRS</span><span class="res-title">Benchmarking des algorithmes de pronostic sur C-MAPSS</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Article qui compare les méthodes publiées sur les jeux C-MAPSS et leurs difficultés.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.mathworks.com/discovery/predictive-maintenance.html" target="_blank" rel="noopener" style="--h:200"><span class="res-org">MathWorks</span><span class="res-title">Predictive Maintenance et RUL</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Anomalies, diagnostic et pronostic dans un même flux de travail.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>A. Saxena, K. Goebel et al., « Damage propagation modeling for aircraft engine run-to-failure simulation », <i>PHM 2008</i>, IEEE.</li><li>ISO 13381-1, <i>Surveillance et diagnostic d’état des machines : pronostic</i>, ISO.</li><li>Y. Lei, <i>Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery</i>, Butterworth-Heinemann, 2016.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour approfondir le pronostic et l’estimation de la durée de vie restante (RUL), ces ressources MathWorks et ce cours d’apprentissage automatique sont recommandés. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.mathworks.com/videos/designing-remaining-useful-life-rul-algorithms-for-predictive-maintenance-1732220721937.html" target="_blank" rel="noopener"><span class="course-badge mw">Webinaire MathWorks</span><span class="course-title">Designing Remaining Useful Life (RUL) Algorithms for Predictive Maintenance</span><span class="course-org">MathWorks · 35 min</span><span class="course-desc">Données de capteurs, indicateurs de santé, modèles de similarité, de dégradation et de survie, approches par IA et déploiement.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.mathworks.com/videos/predictive-maintenance-part-1-introduction-1545827554336.html" target="_blank" rel="noopener"><span class="course-badge mw">Vidéo MathWorks</span><span class="course-title">Introduction | Predictive Maintenance, Part 1</span><span class="course-org">MathWorks · Melda Ulusoy · 6 min 39</span><span class="course-desc">Premier épisode de la série : stratégies de maintenance et démarche pour développer un algorithme de maintenance prédictive.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://uk.mathworks.com/videos/predictive-maintenance-toolbox-overview-1519682269879.html" target="_blank" rel="noopener"><span class="course-badge mw">Vidéo MathWorks</span><span class="course-title">What Is Predictive Maintenance Toolbox?</span><span class="course-org">MathWorks · 2 min</span><span class="course-desc">Présentation de la boîte à outils : indicateurs de condition, détection d’anomalies et estimation de la RUL.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Machine Learning Specialization</span><span class="course-org">Stanford Online &amp; DeepLearning.AI · Coursera</span><span class="course-desc">Spécialisation de trois cours (Andrew Ng) : apprentissage supervisé et non supervisé, réseaux de neurones, détection d’anomalies.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="corpus"><h2 id="corpus">Pour approfondir</h2><p>Documents du corpus de l’équipe, utiles pour aller plus loin :</p><ul><li>N.-H. Kim, D. An et J.-H. Choi (2017) ; J. Yan (2015)</li><li><i>Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery</i> (2016)</li><li><i>Data-Driven Remaining Useful Life Prognosis Techniques</i>, Springer</li><li><i>Probabilistic Prognostics and Health Management of Energy Systems</i>, Springer (2017)</li><li><i>Structural Prognostics and Health Management in Power &amp; Energy Systems</i>, MDPI (2019)</li><li><i>Electrical Systems 2 : From Diagnosis to Prognosis</i> (2020)</li><li>Industry Canada, <i>Aircraft Systems Diagnostics, Prognostics and Health Management</i></li><li>Thèses de A. Soualhi (2013) et H. Skima (2016)</li></ul></section>
+
+<section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol>
+<li id="ref-1"><span class="ref-n">[1]</span>A. Saxena et K. Goebel, « Turbofan Engine Degradation Simulation Data Set », NASA Prognostics Data Repository, NASA Ames Research Center, 2008.</li>
+<li id="ref-2"><span class="ref-n">[2]</span>A. Saxena, K. Goebel, D. Simon et N. Eklund, « Damage propagation modeling for aircraft engine run-to-failure simulation », <i>Proc. 1st Int. Conf. on Prognostics and Health Management (PHM08)</i>, Denver, 2008.</li>
+<li id="ref-3"><span class="ref-n">[3]</span>P. Nectoux et al., « PRONOSTIA : An experimental platform for bearings accelerated degradation tests », <i>IEEE Int. Conf. on Prognostics and Health Management</i>, 2012, p. 1-8.</li>
+<li id="ref-4"><span class="ref-n">[4]</span>J. Lee, H. Qiu, G. Yu, J. Lin et Rexnord Technical Services, « Bearing Data Set », IMS, University of Cincinnati, NASA Ames Prognostics Data Repository, 2007.</li>
+<li id="ref-5"><span class="ref-n">[5]</span>NASA, « Prognostics Center of Excellence Data Set Repository ». <a href="https://www.nasa.gov/content/prognostics-center-of-excellence-data-set-repository" target="_blank" rel="noopener">nasa.gov</a></li>
+<li id="ref-6"><span class="ref-n">[6]</span>N.-H. Kim, D. An et J.-H. Choi, <i>Prognostics and Health Management of Engineering Systems : An Introduction</i>. Cham, Suisse : Springer, 2017.</li>
+<li id="ref-7"><span class="ref-n">[7]</span>J. Yan, <i>Machinery Prognostics and Prognosis Oriented Maintenance Management</i>. Singapour : Wiley, 2015.</li>
+<li id="ref-8"><span class="ref-n">[8]</span>Z. Bouzidi, « Pronostic des systèmes industriels basé sur l’intelligence artificielle : maintenance prédictive », thèse de doctorat, Université Mohamed Khider, Biskra, 2018-2019.</li>
+<li id="ref-9"><span class="ref-n">[9]</span>Industry Canada, <i>Aircraft Systems Diagnostics Prognostics and Health Management Technology Insight Document</i>, v0.2, 16 déc. 2004.</li>
+<li id="ref-10"><span class="ref-n">[10]</span>ISO 13381-1, <i>Condition monitoring and diagnostics of machines — Prognostics — Part 1 : General guidelines</i>, cité d’après [8].</li>
+<li id="ref-11"><span class="ref-n">[11]</span>E. Ramasso et A. Saxena, « Performance benchmarking and analysis of prognostic methods for CMAPSS datasets », <i>Int. J. Prognostics and Health Management</i>, 2014 (NASA NTRS 20150007677).</li>
+</ol></section>
+
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-4-maintenance-predictive.html"><small>Section précédente</small>← Maintenance prédictive</a><a class="next" href="section-6-iso-50001.html"><small>Section suivante</small>Management énergétique : norme ISO 50001 →</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 6 · Management énergétique : norme ISO 50001 | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Relier la maintenance à la performance énergétique grâce à la norme ISO 50001 et à ses indicateurs.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html" aria-current="page"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg flip" style="--img:url(../img/h6.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">6</div>
+      <div class="wrap"><p class="eyebrow">Section 6 sur 9</p><h1>Management énergétique : norme ISO 50001</h1><p class="summary">Relier la maintenance à la performance énergétique grâce à la norme ISO 50001 et à ses indicateurs.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Hamdi Jdid</div><div><b>Contribution</b>Ons Laataoui</div><div><b>Livrables</b>Texte, schéma PDCA, tableau d’indicateurs</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+<p>Une usine qui produit autant avec moins d’énergie gagne sur ses coûts, sur ses émissions et sur sa résilience. La norme ISO 50001 donne une méthode pour y parvenir, et la maintenance en est l’un des leviers les plus concrets : un équipement bien entretenu consomme moins pour rendre le même service. Cette section présente la norme, la démarche de planification, le rôle de la maintenance, puis la mise en œuvre, l’audit et le suivi par indicateurs.</p>
+
+<h2 id="principes">1. Principes et objectifs de la norme ISO 50001</h2>
+<p>Dans une installation industrielle, l’énergie est consommée par de nombreux équipements : moteurs électriques, compresseurs, pompes, ventilateurs, fours, systèmes de refroidissement et éclairage. Une consommation élevée ne signifie pas toujours une production plus importante : elle peut aussi provenir de pertes, de mauvais réglages ou d’équipements dégradés.</p>
+<p>Le management énergétique consiste à organiser le suivi et l’amélioration des consommations. La norme <b>ISO 50001:2018</b> définit les exigences d’un système de management de l’énergie (SMÉ). Elle aide une organisation à établir une politique énergétique, fixer des objectifs, suivre ses résultats et améliorer continuellement sa performance énergétique. Elle s’applique à tout type d’organisation, quelle que soit sa taille ou son activité <a href="#ref-15">[15]</a>.</p>
+<p>La norme ne prescrit pas une technologie particulière ni un niveau de performance à atteindre : elle propose une méthode structurée fondée sur les données, les responsabilités, la maîtrise des opérations et l’évaluation des résultats. Elle suit la structure commune aux normes de systèmes de management (comme l’ISO 9001 ou l’ISO 14001), ce qui facilite son intégration dans un système existant, et un organisme peut la faire certifier par un tiers.</p>
+<h3>Énergie, efficacité, usage et consommation</h3>
+<p>La norme distingue trois notions qui composent la performance énergétique. La <b>consommation</b> est la quantité d’énergie utilisée. L’<b>usage</b> décrit l’application de l’énergie (compression d’air, chauffage, entraînement). L’<b>efficacité</b> est le rapport entre le service rendu et l’énergie consommée. Améliorer la performance énergétique peut donc passer par la réduction des consommations, par un meilleur usage ou par un gain d’efficacité.</p>
+<p>Les objectifs de la démarche sont notamment de :</p>
+<ul><li>améliorer l’efficacité énergétique et réduire les gaspillages ;</li><li>maîtriser les usages et la consommation d’énergie ;</li><li>réduire les coûts d’exploitation et les émissions associées à l’énergie ;</li><li>définir des objectifs mesurables et suivre les résultats ;</li><li>impliquer la direction et le personnel dans une démarche d’amélioration continue.</li></ul>
+<h3>Le cycle PDCA : l’amélioration continue</h3>
+<p>ISO 50001 repose sur le cycle PDCA (Plan–Do–Check–Act), traduit par Planifier–Réaliser–Vérifier–Agir. Ces quatre étapes se répètent : les résultats obtenus servent à préparer le cycle suivant.</p>
+<ol class="timeline"><li><b>Planifier</b>Analyser les consommations, identifier les usages énergétiques significatifs, définir la situation de référence, les indicateurs, les objectifs et le plan d’action.</li><li><b>Réaliser</b>Mettre en œuvre les actions, former le personnel et assurer la maîtrise opérationnelle et la maintenance des équipements.</li><li><b>Vérifier</b>Mesurer et analyser les consommations, comparer les résultats aux objectifs et réaliser des audits internes.</li><li><b>Agir</b>Corriger les écarts, traiter les non-conformités et améliorer le système et la performance énergétique.</li></ol>
+<h3>Le rôle de la direction et des équipes</h3>
+<p>Un système de management de l’énergie ne repose pas sur un seul service. La direction s’engage, définit la politique énergétique et met à disposition les ressources. Une équipe dédiée coordonne la démarche. La production, la maintenance, les achats et les services techniques fournissent les données et appliquent les actions. La maintenance est ici un acteur direct, puisque c’est elle qui intervient sur les équipements qui consomment.</p>
+
+<h2 id="planification">2. Planification énergétique</h2>
+<p>La planification permet de connaître la situation énergétique réelle de l’entreprise avant de choisir les actions d’économie. Elle s’appuie sur les factures, les historiques de production, les relevés de compteurs, les mesures sur les équipements et les conditions de fonctionnement.</p>
+<h3>La revue énergétique</h3>
+<p>La revue énergétique est une analyse organisée des usages et des consommations. Elle permet de répondre à plusieurs questions : quelles énergies sont utilisées (électricité, gaz, carburant, vapeur) ? Quels ateliers et équipements consomment le plus ? À quels moments ? Quelles sont les causes des pertes ? Quelles améliorations sont techniquement et économiquement possibles ?</p>
+<ol class="timeline"><li><b>Collecter</b>Rassembler factures, relevés de compteurs, données de production et conditions de fonctionnement.</li><li><b>Répartir</b>Répartir la consommation par énergie, atelier et équipement, à partir des compteurs et des mesures.</li><li><b>Hiérarchiser</b>Identifier les usages énergétiques significatifs et les facteurs qui influencent leur consommation.</li><li><b>Prioriser</b>Repérer les opportunités d’amélioration et les classer selon leur intérêt technique et économique.</li></ol>
+<h3>Les usages énergétiques significatifs (UES)</h3>
+<p>Un usage énergétique significatif est un usage qui représente une part importante de la consommation ou qui offre un potentiel important d’amélioration. Dans une usine, il peut s’agir de la production d’air comprimé, des fours, des groupes froids ou d’une ligne de moteurs.</p>
+<div class="table-wrap"><table><thead><tr><th>Équipement / usage</th><th>Pourquoi le surveiller ?</th><th>Exemples d’actions</th></tr></thead><tbody>
+<tr><td>Compresseur d’air</td><td>Fuites, pression trop élevée, fonctionnement à vide.</td><td>Détecter les fuites, régler la pression, adapter la commande.</td></tr>
+<tr><td>Moteur électrique</td><td>Surcharge, mauvais alignement, roulements usés.</td><td>Contrôler la charge, l’alignement et l’état mécanique.</td></tr>
+<tr><td>Pompe / ventilateur</td><td>Débit ou pression mal adaptés au besoin.</td><td>Optimiser le réglage, vérifier les filtres et étudier un variateur.</td></tr>
+<tr><td>Four / chauffage</td><td>Pertes thermiques et régulation imparfaite.</td><td>Contrôler l’isolation, les brûleurs et les consignes de température.</td></tr></tbody></table></div>
+<p>Pour chaque UES, on identifie les <b>variables pertinentes</b> qui font varier sa consommation (volume de production, durée de fonctionnement, température extérieure) et les personnes qui peuvent agir dessus. Cette information sert ensuite à construire la situation de référence.</p>
+<h3>Situation de référence et indicateurs de performance énergétique</h3>
+<p>La situation énergétique de référence (SER, ou NRE pour « niveau de référence énergétique ») est un point de comparaison établi à partir de données représentatives d’une période donnée. Elle permet de vérifier si une action a réellement amélioré la performance. L’indicateur de performance énergétique (IPÉ) mesure cette performance : il peut s’agir d’une consommation totale ou d’une consommation rapportée à la production, par exemple en kWh par pièce ou en kWh par tonne <a href="#ref-16">[16]</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>Calcul / unité</th><th>Utilité</th></tr></thead><tbody>
+<tr><td>Consommation électrique</td><td>kWh / période</td><td>Suivre l’énergie consommée.</td></tr>
+<tr><td>Consommation spécifique</td><td>kWh / pièce ou kWh / tonne</td><td>Comparer l’énergie au niveau de production.</td></tr>
+<tr><td>Air comprimé</td><td>kWh du compresseur / m³ d’air fourni</td><td>Suivre l’efficacité de la production d’air.</td></tr>
+<tr><td>Puissance appelée</td><td>kW</td><td>Surveiller les pointes de puissance.</td></tr></tbody></table></div>
+<p><b>Exemple de calcul :</b> une ligne consomme 120 000 kWh pour produire 100 000 pièces. Son indicateur de référence est donc de 1,20 kWh/pièce. Après une action d’amélioration, elle consomme 108 000 kWh pour la même production, soit 1,08 kWh/pièce. Le gain relatif est : (1,20 − 1,08) ÷ 1,20 × 100 = <b>10 %</b>. Cet exemple suppose des conditions de production comparables.</p>
+<p>Comparer uniquement les factures peut être trompeur si la production, les horaires, la météo ou les conditions de fonctionnement ont changé. L’indicateur doit donc être adapté à l’activité étudiée.</p>
+<div class="callout"><b>Pourquoi tenir compte de la production ?</b><p>Une partie de la consommation ne dépend pas de la production (éclairage, veille, maintien en température). Un ratio en kWh par pièce varie donc avec le volume produit, même si l’équipement ne change pas. Lorsque ce cas se présente, on exprime la consommation attendue en fonction de la production, puis on compare la consommation réelle à cette valeur attendue.</p></div>
+<p><b>Exemple (valeurs fictives) :</b> supposons que la consommation de référence de la ligne s’écrive E = 20 000 + 1,0 × P, en kWh, où P est le nombre de pièces produites : 20 000 kWh de consommation fixe et 1,0 kWh par pièce. Pour P = 100 000 pièces, la consommation attendue est de 120 000 kWh. Si la ligne consomme réellement 108 000 kWh, l’économie est de 12 000 kWh, soit 10 % de la consommation attendue. Si la production avait été de 80 000 pièces, la consommation attendue aurait été de 100 000 kWh : comparer directement les deux mois en kWh par pièce (1,20 puis 1,25) aurait masqué cette part fixe.</p>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Situation de référence et économie mesurée</p><div class="chart-wrap"><canvas data-chart="c6-reference" role="img" aria-label="Droite de consommation de référence et points attendu et mesuré"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Exemple fictif du texte : E = 20 000 + 1,0 × P. Pour 100 000 pièces, 120 000 kWh sont attendus et 108 000 kWh sont mesurés, soit 10 % d’économie.</figcaption></figure>
+<h3>Objectifs et plans d’action</h3>
+<p>Un objectif énergétique est mesurable, associé à un indicateur et à une échéance. Chaque action du plan précise le responsable, les moyens, le délai et la méthode de vérification du résultat. Une action de maintenance (réparation de fuites, remplacement d’un roulement, nettoyage d’un échangeur) peut être inscrite au plan d’action au même titre qu’un investissement.</p>
+
+<h2 id="maintenance">3. Maintenance et efficacité énergétique</h2>
+<p>La maintenance contribue directement à la performance énergétique. Un équipement dégradé peut continuer à fonctionner tout en consommant davantage pour fournir le même service. La maintenance permet de limiter ces pertes, de conserver les réglages corrects et d’éviter les fonctionnements inutiles.</p>
+<ul><li><b>Roulements usés ou mauvais alignement :</b> augmentation des frottements et de l’énergie nécessaire à l’entraînement.</li><li><b>Filtres encrassés :</b> pertes de charge plus élevées et effort supplémentaire des ventilateurs ou des pompes.</li><li><b>Fuites d’air comprimé :</b> le compresseur doit produire davantage d’air pour maintenir la pression du réseau.</li><li><b>Mauvaise lubrification :</b> échauffement et frottements supplémentaires.</li><li><b>Mauvaise régulation :</b> démarrages, arrêts ou fonctionnement à vide qui augmentent la consommation.</li></ul>
+<h3>Actions de maintenance à intégrer</h3>
+<div class="table-wrap"><table><thead><tr><th>Action de maintenance</th><th>Effet énergétique recherché</th></tr></thead><tbody>
+<tr><td>Contrôle des vibrations et de l’alignement</td><td>Réduire les frottements et détecter les dégradations mécaniques.</td></tr>
+<tr><td>Contrôle de la lubrification</td><td>Limiter l’échauffement et les pertes mécaniques.</td></tr>
+<tr><td>Recherche périodique des fuites</td><td>Réduire l’énergie nécessaire à la production d’air comprimé ou de fluides.</td></tr>
+<tr><td>Nettoyage des échangeurs et filtres</td><td>Maintenir les débits et les échanges thermiques.</td></tr>
+<tr><td>Suivi des intensités et températures moteur</td><td>Détecter les surcharges et les fonctionnements anormaux.</td></tr>
+<tr><td>Arrêt des équipements inutilisés</td><td>Éviter les consommations hors production.</td></tr></tbody></table></div>
+<h3>Exemple industriel : réseau d’air comprimé</h3>
+<p>Dans un atelier, un compresseur alimente plusieurs machines pneumatiques. Une fuite sur un raccord provoque une perte permanente d’air. Le compresseur fonctionne alors plus longtemps pour compenser cette perte. Une campagne de détection des fuites, suivie de réparations et d’un contrôle de la pression, permet de réduire la demande d’air comprimé.</p>
+<p>Le suivi peut associer les heures de fonctionnement du compresseur, l’énergie électrique consommée, la pression du réseau et le volume d’air produit. Après réparation, on compare l’indicateur énergétique dans des conditions de production comparables.</p>
+<p><b>Exemple chiffré (valeurs fictives) :</b> un compresseur consomme 150 000 kWh par an pour fournir 1 500 000 m³ d’air, soit 0,10 kWh/m³. Après la réparation des fuites, la demande d’air tombe à 1 275 000 m³ (− 15 %) pour la même production de l’atelier. À efficacité du compresseur inchangée, l’énergie nécessaire devient 1 275 000 × 0,10 = 127 500 kWh, soit une économie de 22 500 kWh par an. Cette valeur est à convertir en coût avec le tarif de l’énergie du site, et à confirmer par la mesure après intervention.</p>
+<div class="callout"><b>Vérifier l’effet réel</b><p>Une réparation supprime la cause d’une perte, mais l’économie n’est établie que si l’indicateur le confirme. On compare donc la consommation avant et après, à conditions de production comparables, et on conserve la valeur dans le tableau de bord.</p></div>
+
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Air comprimé : énergie avant et après réparation des fuites</p><div class="chart-wrap"><canvas data-chart="c6-air" role="img" aria-label="Barres de l’énergie annuelle du compresseur avant et après réparation"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Exemple chiffré fictif : 150 000 kWh par an avant, 127 500 kWh après, soit 22 500 kWh économisés.</figcaption></figure>
+<h2 id="gmao-energie">4. Maintenance, GMAO et données énergétiques</h2>
+<p>Les outils présentés dans les sections précédentes servent aussi à la performance énergétique. Les mêmes mesures et le même historique d’interventions permettent de relier l’état d’un équipement à sa consommation.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil du portfolio</th><th>Apport pour l’énergie</th></tr></thead><tbody>
+<tr><td><b>GMAO (section 2)</b></td><td>Conserver l’historique des interventions et rattacher chaque action d’économie (réparation de fuite, nettoyage, réglage) à un équipement et à une date, pour comparer avant et après.</td></tr>
+<tr><td><b>TRS et arrêts (sections 2 et 3)</b></td><td>Repérer les équipements qui tournent à vide ou en arrêts répétés, source de consommation sans production utile.</td></tr>
+<tr><td><b>Maintenance prédictive (section 4)</b></td><td>Les mesures de courant, de température et de vibration, déjà suivies pour détecter les défauts, révèlent aussi les surcharges et les échauffements qui augmentent la consommation.</td></tr>
+<tr><td><b>Pronostic et PHM (section 5)</b></td><td>Planifier le remplacement d’un composant dégradé avant que la perte d’efficacité ne devienne importante.</td></tr>
+<tr><td><b>Lean et TPM (section 3)</b></td><td>La maintenance autonome (nettoyage, inspection, détection des fuites par les opérateurs) fournit un contrôle quotidien à faible coût.</td></tr></tbody></table></div>
+<p>La démarche gagne en fiabilité lorsque les compteurs d’énergie sont rattachés aux mêmes identifiants d’équipement que ceux de la GMAO. On peut alors rapprocher une dérive de consommation d’un ordre de travail, d’une panne ou d’une modification de réglage.</p>
+<h3>Lien avec le cycle PDCA</h3>
+<div class="table-wrap"><table><thead><tr><th>Étape PDCA</th><th>Rôle de la maintenance</th></tr></thead><tbody>
+<tr><td><b>Planifier</b></td><td>Fournir l’historique et les mesures, signaler les équipements dégradés et proposer des actions chiffrées.</td></tr>
+<tr><td><b>Réaliser</b></td><td>Exécuter les actions, tenir les gammes à jour et assurer la maîtrise opérationnelle des équipements.</td></tr>
+<tr><td><b>Vérifier</b></td><td>Participer au suivi des indicateurs et aux audits, et confirmer l’effet des interventions.</td></tr>
+<tr><td><b>Agir</b></td><td>Corriger les écarts, ajuster les fréquences et les gammes, et capitaliser le retour d’expérience.</td></tr></tbody></table></div>
+
+<h2 id="mise-en-oeuvre">5. Mise en œuvre, audit énergétique et tableau de bord</h2>
+<h3>Étapes de mise en œuvre d’un système de management de l’énergie</h3>
+<ol><li><b>Engagement de la direction :</b> définir une politique énergétique et attribuer les responsabilités.</li><li><b>Diagnostic initial :</b> collecter les factures, les données de production et les mesures disponibles.</li><li><b>Revue énergétique :</b> identifier les usages significatifs et les opportunités d’amélioration.</li><li><b>Objectifs et plan d’action :</b> fixer des cibles mesurables, des responsables, des délais et des moyens.</li><li><b>Mise en œuvre :</b> réaliser les actions techniques et organisationnelles, puis former les équipes.</li><li><b>Suivi et amélioration :</b> mesurer les résultats, auditer le système et corriger les écarts.</li></ol>
+<h3>Audit énergétique</h3>
+<p>Un audit énergétique est un diagnostic approfondi des consommations. Il consiste à collecter les données, visiter les installations, effectuer des mesures, analyser les pertes et proposer des actions correctives avec une évaluation de leur intérêt. Il aide l’entreprise à décider où investir en priorité.</p>
+<p>En Tunisie, les informations publiées par l’Agence nationale pour la maîtrise de l’énergie (ANME) indiquent notamment que l’audit énergétique est obligatoire et périodique pour les établissements industriels dont la consommation totale annuelle atteint ou dépasse 800 tep. Les établissements concernés doivent faire réaliser l’audit par un expert habilité au maximum tous les cinq ans. La démarche comprend une visite préliminaire, un audit préliminaire et un audit approfondi. Les obligations et seuils doivent être vérifiés dans les textes réglementaires en vigueur avant toute décision de conformité.</p>
+<div class="callout"><b>Audit énergétique et audit interne</b><p>L’audit énergétique évalue les consommations et les gisements d’économie d’une installation. L’audit interne du SMÉ, lui, vérifie que le système de management respecte les exigences de la norme et ses propres règles. Les deux sont complémentaires.</p></div>
+<h3>Tableau de bord énergétique</h3>
+<p>Le tableau de bord rassemble quelques indicateurs utiles pour suivre les consommations et vérifier l’efficacité des actions. Il doit être mis à jour à une fréquence définie (jour, semaine ou mois) et permettre de repérer rapidement les dérives.</p>
+<div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>Calcul / unité</th><th>Utilité</th></tr></thead><tbody>
+<tr><td>Consommation électrique</td><td>kWh / période</td><td>Suivre l’énergie consommée.</td></tr>
+<tr><td>Consommation spécifique</td><td>kWh / pièce ou kWh / tonne</td><td>Comparer l’énergie au niveau de production.</td></tr>
+<tr><td>Puissance appelée</td><td>kW</td><td>Surveiller les pointes de puissance.</td></tr>
+<tr><td>Taux de fuites détectées</td><td>% ou nombre / période</td><td>Suivre le programme de recherche de fuites.</td></tr>
+<tr><td>Économie réalisée</td><td>kWh et % par rapport à la référence</td><td>Vérifier le résultat des actions.</td></tr></tbody></table></div>
+<p>Pour chaque indicateur, le tableau de bord précise la source de la mesure, la fréquence de relevé, le responsable et le seuil qui déclenche une action. Une dérive par rapport à la référence est examinée avant d’être attribuée à un équipement : on vérifie d’abord la mesure, puis les conditions de production.</p>
+
+<h2 id="vigilance">6. Points de vigilance</h2>
+<div class="grid grid-2">
+<div class="card"><h3>Données de qualité</h3><p>Un compteur non étalonné ou une période de référence peu représentative fausse tous les calculs d’économie.</p></div>
+<div class="card"><h3>Comparaison à conditions égales</h3><p>Production, horaires et météo doivent être pris en compte avant de conclure qu’une action a fonctionné.</p></div>
+<div class="card"><h3>Économies pérennes</h3><p>Une fuite réparée peut réapparaître. Le contrôle périodique et la mise à jour des gammes maintiennent le gain.</p></div>
+<div class="card"><h3>Sécurité et qualité</h3><p>Une économie d’énergie ne doit pas dégrader la sécurité, la qualité du produit ni la disponibilité des équipements.</p></div>
+</div>
+
+<div class="callout key"><b>À retenir</b><ul><li>ISO 50001 organise le management de l’énergie selon le cycle PDCA et vise l’amélioration continue de la performance énergétique.</li><li>La revue énergétique identifie les usages significatifs ; la situation de référence et les indicateurs permettent de vérifier les gains.</li><li>La consommation se compare à production et conditions comparables, pas seulement sur les factures.</li><li>La maintenance réduit les pertes (fuites, frottements, encrassement) et la GMAO conserve la preuve des résultats.</li></ul></div>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>La norme ISO 50001 fournit une méthode pour gérer l’énergie de façon organisée et durable. La revue énergétique permet de connaître les consommations, les indicateurs mesurent la performance et le cycle PDCA organise l’amélioration continue. La maintenance joue un rôle essentiel : en conservant les équipements dans un bon état et en supprimant les pertes, elle contribue à réduire les consommations sans compromettre la disponibilité ni la qualité de production. Les données de la GMAO et de la surveillance conditionnelle, déjà utilisées pour la fiabilité, servent ainsi aussi la performance énergétique.</p>
+
+        <figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-6.jpg"><source src="assets/video/section-6.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : cycle PDCA, situation de référence énergétique et économie obtenue sur un réseau d’air comprimé (valeurs fictives).</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>ISO 50001</b></td><td>Norme</td><td>Système de management de l’énergie fondé sur le cycle PDCA.</td></tr><tr><td><b>ISO 50002</b></td><td>Norme</td><td>Réalisation d’audits énergétiques.</td></tr><tr><td><b>ISO 50006</b></td><td>Norme</td><td>Indicateurs de performance énergétique et situation de référence.</td></tr><tr><td><b>ISO 50015, IPMVP</b></td><td>Protocoles</td><td>Mesure et vérification des économies d’énergie, à conditions comparables.</td></tr><tr><td><b>Sous-comptage et compteurs d’énergie</b></td><td>Matériel</td><td>Mesure par usage énergétique significatif (compresseurs, pompes, fours).</td></tr><tr><td><b>Détecteurs ultrasonores et caméras acoustiques</b></td><td>Matériel</td><td>Localisation des fuites d’air comprimé avant réparation.</td></tr><tr><td><b>Régression énergétique et courbe CUSUM</b></td><td>Méthodes statistiques</td><td>Comparaison de la consommation mesurée à la consommation attendue.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Pour comprendre le cycle PDCA, la revue énergétique et la certification, à partir des sites des organismes de normalisation.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://www.iso.org/news/2016/06/Ref2091.html" target="_blank" rel="noopener" style="--h:231"><span class="res-org">ISO</span><span class="res-title">Vidéo sur l’impact de l’ISO 50001</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Vidéo intégrée à l’actualité officielle de l’ISO sur la révision de la norme.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://page.bsigroup.com/CCF/energymanagement" target="_blank" rel="noopener" style="--h:239"><span class="res-org">BSI</span><span class="res-title">Vidéo de présentation de l’ISO 50005 pour les PME</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Vidéo sur la mise en place progressive d’un système de management de l’énergie.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.iso.org/home/standards/popular-standards/iso-50001--energy-management.html" target="_blank" rel="noopener" style="--h:181"><span class="res-org">ISO</span><span class="res-title">ISO 50001 : management de l’énergie</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Page officielle : exigences, certification facultative, normes associées.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://betterbuildingssolutioncenter.energy.gov/iso-50001/what-is-50001" target="_blank" rel="noopener" style="--h:173"><span class="res-org">U.S. Department of Energy</span><span class="res-title">Qu’est-ce que l’ISO 50001 ?</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Présentation du cycle PDCA et des étapes de mise en œuvre.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.iso.org/standard/69426.html" target="_blank" rel="noopener" style="--h:181"><span class="res-org">ISO</span><span class="res-title">ISO 50001:2018, fiche de la norme</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Référence, édition et prix de la norme en vigueur.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>ISO 50001:2018, <i>Systèmes de management de l’énergie : exigences et lignes directrices pour leur utilisation</i>, ISO.</li><li>ISO 50002-1:2025, <i>Audits énergétiques : exigences générales</i>, ISO.</li><li>B. L. Capehart, W. C. Turner, W. J. Kennedy, <i>Guide to Energy Management</i>, Fairmont Press.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour se former à la norme ISO 50001, voici des cours en ligne, certifiants ou gratuits, sur le système de management de l’énergie. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.bsigroup.com/en-GB/training-courses/ISO50001-Requirements-on-demand-elearning" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"></span><span class="course-title">ISO 50001:2018 Requirements – On-Demand eLearning</span><span class="course-org">BSI Training Academy</span><span class="course-desc">Cours interactif d’environ 4 heures, accessible 12 mois, avec un certificat BSI ; payant.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://alison.com/course/iso-50001-2018-amd-1-2024-energy-management-systems" target="_blank" rel="noopener"><span class="course-badge free">Gratuit</span><span class="course-title">ISO 50001:2018/Amd 1:2024 – Energy Management Systems</span><span class="course-org">Alison</span><span class="course-desc">Cours gratuit de 1,5 à 3 heures, niveau débutant, qui présente la norme et sa mise à jour de 2024 ; certificat disponible.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.udemy.com/course/iso-50001-energy-management-system/" target="_blank" rel="noopener"><span class="course-badge web">Udemy</span><span class="course-marks"><img class="course-logo course-logo-udemy" src="assets/img/logos/udemy.png" alt="Udemy" loading="lazy"></span><span class="course-title">ISO 50001. Energy management system</span><span class="course-org">Udemy</span><span class="course-desc">Environ deux heures : exigences de la norme, revue énergétique, situation de référence, indicateurs de performance énergétique et audit.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol><li id="ref-15"><span class="ref-n">[15]</span>ISO, <i>Systèmes de management de l’énergie : exigences et recommandations de mise en œuvre</i>, ISO 50001:2018.</li><li id="ref-16"><span class="ref-n">[16]</span>ISO, <i>Systèmes de management de l’énergie : mesure de la performance énergétique à l’aide des niveaux de référence énergétique (NRE) et des indicateurs de performance énergétique (IPE)</i>, ISO 50006:2014.</li></ol></section>
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-5-pronostic-phm.html"><small>Section précédente</small>← Pronostic et PHM</a><a class="next" href="section-7-etudes-de-cas.html"><small>Section suivante</small>Études de cas →</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

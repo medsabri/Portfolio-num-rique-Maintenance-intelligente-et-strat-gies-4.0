@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 9 · Annexes | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Fiches méthodes, glossaire, références IEEE, crédits, script Python et quiz : les éléments qui soutiennent tout le portfolio.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html" aria-current="page"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg" style="--img:url(../img/h9.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">9</div>
+      <div class="wrap"><p class="eyebrow">Section 9 sur 9</p><h1>Annexes</h1><p class="summary">Fiches méthodes, glossaire, références IEEE, crédits, script Python et quiz : les éléments qui soutiennent tout le portfolio.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Équipe complète</div><div><b>Contribution</b>Chaque annexe a son responsable</div><div><b>Livrables</b>Annexes A à F</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+
+<p>Les annexes regroupent les outils de référence du portfolio : fiches méthodes (A), glossaire (B), bibliographie (C), crédits et liens (D), code Python (E) et éléments interactifs (F). Chacune est rattachée à un membre de l’équipe responsable de sa rédaction.</p>
+
+<h2 id="a">Annexe A · Méthodes et techniques</h2>
+<p><i>Responsable : Wiem Gaaloul.</i> Fiches de rappel des méthodes utilisées dans les sections 1 à 7. Cliquer sur un titre pour afficher la fiche.</p>
+<div class="accordion">
+<details><summary>AMDEC (sections 1, 3 et 7)</summary><div><p>Analyse des modes de défaillance, de leurs effets et de leur criticité. Pour chaque composant : modes de défaillance, causes, effets, puis notes de gravité G, d’occurrence O (ou fréquence F) et de difficulté de détection D, souvent de 1 à 5 ou de 1 à 10.</p><p><b>Criticité : C = G × O × D.</b> Plus C est élevé, plus l’action est prioritaire. Un risque de sécurité se traite en priorité même si son score est faible. Les cotations doivent être argumentées par l’historique et les moyens de détection.</p></div></details>
+<details><summary>RCM, maintenance centrée sur la fiabilité (section 3)</summary><div><p>Démarche qui part des fonctions de l’équipement, recherche les défaillances fonctionnelles, leurs modes, leurs effets et leurs conséquences, puis choisit la tâche adaptée : surveillance conditionnelle si la dégradation est observable avant la panne, remplacement programmé si l’usure dépend de l’âge, essai périodique pour une fonction de protection cachée, correctif planifié si la conséquence est acceptable, modification de conception sinon.</p><p>L’intervalle P–F est le délai entre le moment où une dégradation devient détectable et la perte de fonction : la fréquence de surveillance doit être plus courte.</p></div></details>
+<details><summary>TPM et 5S (section 3)</summary><div><p><b>TPM :</b> maintenance productive totale, fondée sur huit piliers (amélioration ciblée, maintenance autonome, maintenance planifiée, maintenance qualité, formation, gestion précoce, sécurité-santé-environnement, TPM administrative). Elle vise à réduire les pertes chroniques et sporadiques.</p><p><b>5S :</b> Seiri (trier), Seiton (ranger), Seiso (nettoyer), Seiketsu (standardiser), Shitsuke (maintenir). Un audit coté de 0 à 4 par étape donne un score sur 20 et doit déclencher une action.</p></div></details>
+<details><summary>DMAIC et outils qualité (section 3)</summary><div><p>Définir, mesurer, analyser, améliorer, contrôler. Outils usuels : SIPOC et voix du client (définir), plan de collecte et MSA (mesurer), Pareto, Ishikawa et 5 pourquoi (analyser), essais, AMDEC et 5S (améliorer), SPC, audit et GMAO (contrôler).</p><p>Le <b>Pareto</b> classe les causes par contribution décroissante à une perte mesurée ; le seuil de 80 % est un repère de lecture, pas une loi. L’<b>Ishikawa</b> organise les hypothèses de causes par familles (machine, méthode, matière, main-d’œuvre, milieu, mesure) ; une cause racine doit être validée par des preuves terrain.</p></div></details>
+<details><summary>Cp et Cpk (section 3)</summary><div><p><b>Cp = (LSS − LSI) ÷ 6σ</b> : potentiel lié à la dispersion. <b>Cpk = min[(LSS − µ) ÷ 3σ ; (µ − LSI) ÷ 3σ]</b> : tient aussi compte du décentrage.</p><p>Exemple : diamètre 20 mm ± 0,10 mm, µ = 20,04 mm et σ = 0,035 mm donnent Cp ≈ 0,95 et Cpk ≈ 0,57. Un seuil de 1,33 est souvent utilisé comme objectif, selon les exigences du produit. Les formules supposent un procédé stable et une distribution approximativement normale.</p></div></details>
+<details><summary>Fiabilité, MTBF, MTTR et disponibilité (sections 1 et 2)</summary><div><p><b>MTBF</b> = temps total de bon fonctionnement ÷ nombre de pannes. <b>MTTR</b> = temps total de réparation ÷ nombre de pannes. <b>Disponibilité intrinsèque A = MTBF ÷ (MTBF + MTTR)</b>.</p><p>Pour un taux de défaillance constant λ = 1 ÷ MTBF, la fiabilité suit R(t) = e<sup>−λt</sup>. Exemple : MTBF = 400 h et MTTR = 8 h donnent A = 98,04 %.</p></div></details>
+<details><summary>TRS, TRG et TRE (sections 2 et 3)</summary><div><p>Selon la norme NF E 60-182, le temps d’un équipement se décompose en temps total (TT), d’ouverture (TO), requis (TR), de fonctionnement (TF), net (TN) et utile (TU).</p><p><b>TRS = TU ÷ TR = D × P × Q</b> (disponibilité × performance × qualité). <b>TRG = TU ÷ TO.</b> <b>TRE = TU ÷ TT.</b> On a toujours TRS ≥ TRG ≥ TRE. Le périmètre et les conventions de classement des arrêts doivent être documentés.</p></div></details>
+<details><summary>Analyse vibratoire et indicateurs du signal (section 4)</summary><div><p>La transformée de Fourier rapide (FFT) décompose un signal en fréquences. Signatures usuelles : déséquilibre à 1× la fréquence de rotation, désalignement à 1× et 2×, jeu mécanique en harmoniques, défauts de roulement détectés par analyse d’enveloppe.</p><p>Indicateurs temporels : valeur efficace (RMS), facteur de crête, kurtosis. La fréquence d’échantillonnage doit être au moins le double de la fréquence maximale utile (théorème de Shannon).</p></div></details>
+<details><summary>Indicateur de santé, RUL et incertitude (sections 5 et 7)</summary><div><p>L’indicateur de santé (HI) est une grandeur construite à partir des mesures, qui évolue de façon monotone avec la dégradation. <b>RUL(t) = t<sub>EoL</sub> − t</b>, où t<sub>EoL</sub> est l’instant où le HI atteint le seuil de défaillance.</p><p>Métriques : MAE, RMSE, R² et score PHM08 (asymétrique, pénalise davantage la surestimation). L’incertitude s’estime par bootstrap, ensembles de modèles, réseaux bayésiens ou filtres particulaires, et sa couverture doit être vérifiée sur des données non vues. Pour l’estimation de survie : Kaplan–Meier et Weibull, avec prise en compte de la censure.</p></div></details>
+<details><summary>PDCA, SER et IPÉ (section 6)</summary><div><p><b>PDCA :</b> Planifier, Réaliser, Vérifier, Agir, cycle d’amélioration continue de la norme ISO 50001.</p><p>La situation énergétique de référence (SER) est le point de comparaison ; l’indicateur de performance énergétique (IPÉ) mesure la performance, par exemple en kWh par pièce. Exemple : 1,20 kWh/pièce ramené à 1,08 kWh/pièce donne un gain de (1,20 − 1,08) ÷ 1,20 = 10 %, à conditions de production comparables.</p></div></details>
+</div>
+
+<h2 id="b">Annexe B · Glossaire</h2>
+<p><i>Responsable : Aziz Mansour.</i></p>
+<div class="accordion">
+<details><summary>AMDEC</summary><div><p>Analyse des modes de défaillance, de leurs effets et de leur criticité.</p></div></details>
+<details><summary>ANME</summary><div><p>Agence nationale pour la maîtrise de l’énergie (Tunisie).</p></div></details>
+<details><summary>Criticité</summary><div><p>Produit gravité × occurrence × non-détection d’un mode de défaillance.</p></div></details>
+<details><summary>Disponibilité</summary><div><p>Aptitude d’un bien à être en état d’accomplir une fonction requise à un instant donné ou durant un intervalle de temps donné.</p></div></details>
+<details><summary>DMAIC</summary><div><p>Définir, mesurer, analyser, améliorer, contrôler : démarche de résolution de problèmes du Lean Six Sigma.</p></div></details>
+<details><summary>EOL</summary><div><p><i>End of life</i> : fin de vie, instant où l’indicateur de santé franchit le seuil de défaillance.</p></div></details>
+<details><summary>FFT</summary><div><p>Transformée de Fourier rapide, algorithme qui calcule le spectre d’un signal.</p></div></details>
+<details><summary>FMDS</summary><div><p>Fiabilité, maintenabilité, disponibilité, sécurité.</p></div></details>
+<details><summary>GMAO</summary><div><p>Gestion de maintenance assistée par ordinateur.</p></div></details>
+<details><summary>HI</summary><div><p><i>Health indicator</i> : indicateur de santé construit à partir des mesures.</p></div></details>
+<details><summary>IIoT</summary><div><p><i>Industrial Internet of Things</i> : internet des objets industriel.</p></div></details>
+<details><summary>IPÉ</summary><div><p>Indicateur de performance énergétique.</p></div></details>
+<details><summary>Jumeau numérique</summary><div><p>Modèle virtuel d’un équipement, alimenté en continu par ses mesures.</p></div></details>
+<details><summary>Maintenance conditionnelle</summary><div><p>Maintenance préventive déclenchée par la surveillance de paramètres significatifs de l’état du bien.</p></div></details>
+<details><summary>Maintenance prescriptive</summary><div><p>Maintenance qui, au-delà de la prédiction, recommande l’action à mener et son moment.</p></div></details>
+<details><summary>MTBF</summary><div><p>Durée moyenne de fonctionnement entre deux pannes.</p></div></details>
+<details><summary>MTTR</summary><div><p>Durée moyenne de réparation.</p></div></details>
+<details><summary>NRE</summary><div><p>Niveau de référence énergétique, aussi appelé situation énergétique de référence (SER).</p></div></details>
+<details><summary>PDCA</summary><div><p>Planifier, réaliser, vérifier, agir.</p></div></details>
+<details><summary>PHM</summary><div><p>Gestion de la santé d’un système par la surveillance, le diagnostic et le pronostic.</p></div></details>
+<details><summary>RCM</summary><div><p>Maintenance centrée sur la fiabilité.</p></div></details>
+<details><summary>RUL</summary><div><p>Durée de vie résiduelle avant le seuil de défaillance.</p></div></details>
+<details><summary>SMÉ</summary><div><p>Système de management de l’énergie (ISO 50001).</p></div></details>
+<details><summary>SOH</summary><div><p>État de santé d’une batterie, rapport de la capacité actuelle sur la capacité nominale.</p></div></details>
+<details><summary>TPM</summary><div><p>Maintenance productive totale, avec implication des opérateurs.</p></div></details>
+<details><summary>TRE</summary><div><p>Taux de rendement économique : temps utile ÷ temps total.</p></div></details>
+<details><summary>TRG</summary><div><p>Taux de rendement global : temps utile ÷ temps d’ouverture.</p></div></details>
+<details><summary>TRS</summary><div><p>Taux de rendement synthétique : temps utile ÷ temps requis, produit disponibilité × performance × qualité.</p></div></details>
+<details><summary>UES</summary><div><p>Usage énergétique significatif.</p></div></details>
+</div>
+
+<h2 id="c">Annexe C · Références</h2>
+<p><i>Responsable : Wassim Farhat.</i> Bibliographie regroupée par thème, au format IEEE. Chaque section conserve sa propre numérotation locale ; les références ci-dessous sont celles citées dans l’ensemble du portfolio. Les éditions exactes (dates, éditeurs) restent à confirmer dans Zotero avant la remise finale.</p>
+<h3>Maintenance, fiabilité et Lean</h3>
+<ul>
+<li>J. Moubray, <i>Reliability-Centred Maintenance</i>, 2<sup>e</sup> éd. Oxford, U.K. : Butterworth-Heinemann, 1997.</li>
+<li>J. Levitt, <i>Lean Maintenance</i>. New York, NY, USA : Industrial Press, 2008.</li>
+<li>J. Levitt, <i>Complete Guide to Preventive and Predictive Maintenance</i>, 2<sup>e</sup> éd. New York, NY, USA : Industrial Press, 2011.</li>
+<li>N. Regan, <i>The RCM Solution : A Practical Guide to Starting and Maintaining a Successful RCM Program</i>. New York, NY, USA : Industrial Press, 2012.</li>
+<li>A. Tarantino, <i>Smart Manufacturing : The Lean Six Sigma Way</i>. Hoboken, NJ, USA : Wiley, 2022.</li>
+<li>G. Landy, <i>AMDEC : guide pratique</i>. La Plaine Saint-Denis, France : AFNOR, 2007.</li>
+<li>F. S. Nowlan et H. F. Heap, <i>Reliability-Centered Maintenance</i>, United Airlines, San Francisco, CA, USA, rapport AD-A066579, déc. 1978.</li>
+</ul>
+<h3>Maintenance prédictive, 4.0 et GMAO</h3>
+<ul>
+<li>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, 2<sup>e</sup> éd. Oxford, U.K. : Butterworth-Heinemann, 2002.</li>
+<li>M. Mulders et M. Haarman, <i>Predictive Maintenance 4.0 : Predict the unpredictable</i>. PwC et Mainnovation, juin 2017.</li>
+<li>MathWorks, <i>Predictive Maintenance Toolbox : User’s Guide</i>. Natick, MA, USA : The MathWorks, Inc.</li>
+<li>Industrial Internet Consortium, <i>The Industrial Internet of Things Connectivity Framework</i>, 2018.</li>
+<li>ActuMaint, <i>Guide d’achat logiciel GMAO</i>.</li>
+</ul>
+<h3>Pronostic, PHM et statistiques de survie</h3>
+<ul>
+<li>N.-H. Kim, D. An et J.-H. Choi, <i>Prognostics and Health Management of Engineering Systems : An Introduction</i>. Cham, Suisse : Springer, 2017.</li>
+<li>J. Yan, <i>Machinery Prognostics and Prognosis Oriented Maintenance Management</i>. Singapour : Wiley, 2015.</li>
+<li>A. Saxena, K. Goebel, D. Simon et N. Eklund, « Damage propagation modeling for aircraft engine run-to-failure simulation », <i>Proc. 1st Int. Conf. on Prognostics and Health Management (PHM08)</i>, Denver, CO, USA, 2008.</li>
+<li>P. Nectoux <i>et al.</i>, « PRONOSTIA : An experimental platform for bearings accelerated degradation tests », <i>IEEE Int. Conf. on Prognostics and Health Management</i>, 2012.</li>
+<li>X. Li <i>et al.</i>, « Remaining useful life estimation in prognostics using deep convolution neural networks », <i>Reliability Engineering and System Safety</i>, 2018.</li>
+<li>E. L. Kaplan et P. Meier, « Nonparametric estimation from incomplete observations », <i>J. Amer. Statist. Assoc.</i>, vol. 53, n° 282, p. 457-481, 1958.</li>
+<li>W. Weibull, « A statistical distribution function of wide applicability », <i>J. Appl. Mech.</i>, vol. 18, p. 293-297, 1951.</li>
+</ul>
+<h3>Normes</h3>
+<ul>
+<li>AFNOR, <i>Maintenance : terminologie de la maintenance</i>, NF EN 13306.</li>
+<li>AFNOR, <i>Maintenance industrielle : fonction maintenance</i>, FD X 60-000.</li>
+<li>AFNOR, <i>Maintenance : indicateurs clés de performance de la maintenance</i>, NF EN 15341.</li>
+<li>AFNOR, <i>Moyens de production : indicateurs de performances (TRS, TRG, TRE)</i>, NF E 60-182.</li>
+<li>ISO, <i>Gestion d’actifs : aperçu général, principes et terminologie</i>, ISO 55000:2014. Une édition 2024 existe ; l’édition à citer reste à confirmer.</li>
+<li>ISO, <i>Systèmes de management de l’énergie : exigences et recommandations de mise en œuvre</i>, ISO 50001:2018.</li>
+<li>ISO, <i>Systèmes de management de l’énergie : mesure de la performance énergétique à l’aide des niveaux de référence énergétique (NRE) et des indicateurs de performance énergétique (IPE)</i>, ISO 50006:2014.</li>
+</ul>
+
+<h2 id="d">Annexe D · Liens utiles et crédits</h2>
+<p><i>Responsable : Mohamed Sabri Ben Slimene.</i> Cette annexe recense la provenance des visuels et des ressources externes. Les droits de diffusion doivent être vérifiés pour chaque élément avant publication.</p>
+<h3>Crédits des visuels</h3>
+<div class="table-wrap"><table><thead><tr><th>Élément</th><th>Source</th><th>Statut des droits</th></tr></thead><tbody>
+<tr><td>Section 2, figure 2.1 : convoyeur à bande</td><td>Ackrutat, boutique en ligne (convoyeur L1840 B550)</td><td>À vérifier</td></tr>
+<tr><td>Section 2, figure 2.3 : contrôle d’un entraînement</td><td>SKF, communiqué « SKF helps Ovako strengthen maintenance regime »</td><td>À vérifier</td></tr>
+<tr><td>Section 2, figure 2.5 : passerelle SIMATIC IOT2050</td><td>Siemens, fiche DirectIndustry</td><td>À vérifier</td></tr>
+<tr><td>Section 2, figure 2.10 : application mobile GMAO</td><td>Fiix, page « Mobile CMMS App »</td><td>À vérifier</td></tr>
+<tr><td>Section 2, figure 2.14 : machine de découpe, Amberg</td><td>Siemens, support technique (diapositive 7)</td><td>À vérifier</td></tr>
+<tr><td>Section 2, figure 2.15 : usine du Vaudreuil</td><td>Schneider Electric, rapport Sustainability Impact T1 2022 (p. 5 du PDF)</td><td>À vérifier</td></tr>
+<tr><td>Section 3 : trois visuels industriels</td><td>Extraits du portfolio fourni, provenance initiale à confirmer</td><td>À vérifier</td></tr>
+<tr><td>Section 5 : turboréacteur et banc d’essai</td><td>À compléter : site, auteur, URL d’origine</td><td>À noter</td></tr>
+<tr><td>Cas 1 : rover Curiosity</td><td>NASA/JPL-Caltech ; URL d’origine à compléter</td><td>À noter</td></tr>
+<tr><td>Cas 2 : batteries lithium-ion</td><td>À compléter : site, auteur, URL d’origine</td><td>À noter</td></tr>
+<tr><td>Cas 3 : moteur turbofan</td><td>À compléter : site, auteur, URL d’origine</td><td>À noter</td></tr>
+<tr><td>Cas 4 : pompe industrielle</td><td>À compléter : site, auteur, URL d’origine</td><td>À noter</td></tr>
+</tbody></table></div>
+<p>Les schémas et graphiques des sections 1 à 7 sont des réalisations originales de l’équipe, sauf mention contraire dans la légende.</p>
+<h3>Jeux de données et sites officiels</h3>
+<ul>
+<li><a href="https://www.nasa.gov/content/prognostics-center-of-excellence-data-set-repository" target="_blank" rel="noopener">NASA, Prognostics Center of Excellence : dépôt de jeux de données</a> (C-MAPSS, batteries, roulements IMS).</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" target="_blank" rel="noopener">NIST/SEMATECH, Engineering Statistics Handbook : capabilité des procédés</a>.</li>
+<li><a href="https://www.iiconsortium.org/pdf/IIC_PUB_G5_V1_01_PB_20180227.pdf" target="_blank" rel="noopener">Industrial Internet Consortium, IIoT Connectivity Framework</a>.</li>
+<li>Sites officiels : <a href="https://www.iso.org" target="_blank" rel="noopener">ISO</a>, <a href="https://www.afnor.org" target="_blank" rel="noopener">AFNOR</a>, <a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA</a>, <a href="https://www.mathworks.com" target="_blank" rel="noopener">MathWorks</a>.</li>
+</ul>
+<h3>Ressources d’apprentissage</h3>
+<ul>
+<li><a href="https://www.coursera.org/learn/ai-in-manufacturing-predictive-maintenance-and-alerts" target="_blank" rel="noopener">Coursera : AI in Manufacturing, Predictive Maintenance and Alerts</a> (Board Infinity), niveau débutant.</li>
+<li><a href="https://www.youtube.com/watch?v=fOI3-OcnNCI" target="_blank" rel="noopener">LeanVlog : What is Total Productive Maintenance</a> (anglais).</li>
+<li><a href="https://www.youtube.com/watch?v=QvspEbkTuAM" target="_blank" rel="noopener">Six Sigma Global Institute : What is DMAIC?</a> (anglais).</li>
+</ul>
+
+<h2 id="e">Annexe E · Exemple de code Python</h2>
+<p><i>Responsable : Saif Eddine Youssef.</i> Le script s’exécute avec les bibliothèques NumPy et pandas. Les données sont simulées : il ne s’agit pas de mesures issues d’une machine réelle. Il reprend en miniature la chaîne vue en sections 4 et 5 : nettoyage, lissage, détection d’anomalie par écart à une référence, puis estimation simple de la RUL par extrapolation linéaire jusqu’à un seuil.</p>
+<pre data-lang="Python"><code class="language-python"><span class="tk-k">import</span> numpy <span class="tk-k">as</span> np
+<span class="tk-k">import</span> pandas <span class="tk-k">as</span> pd
+
+<span class="tk-c"># Données d'exemple : indicateur de santé simulé (non issu d'une machine réelle)</span>
+rng = np.random.<span class="tk-fn">default_rng</span>(<span class="tk-n">0</span>)
+t = np.<span class="tk-fn">arange</span>(<span class="tk-n">200</span>)
+sante = <span class="tk-n">1</span> - <span class="tk-n">0.0035</span> * t ** <span class="tk-n">1.1</span> / <span class="tk-n">3</span> + rng.<span class="tk-fn">normal</span>(<span class="tk-n">0</span>, <span class="tk-n">0.02</span>, t.size)
+df = pd.<span class="tk-fn">DataFrame</span>({<span class="tk-s">"t"</span>: t, <span class="tk-s">"sante"</span>: sante})
+df.loc[[<span class="tk-n">30</span>, <span class="tk-n">90</span>], <span class="tk-s">"sante"</span>] = np.nan            <span class="tk-c"># valeurs manquantes</span>
+
+<span class="tk-c"># Nettoyage : interpolation puis lissage</span>
+df[<span class="tk-s">"sante"</span>] = df[<span class="tk-s">"sante"</span>].<span class="tk-fn">interpolate</span>()
+df[<span class="tk-s">"lisse"</span>] = df[<span class="tk-s">"sante"</span>].<span class="tk-fn">rolling</span>(<span class="tk-n">10</span>, min_periods=<span class="tk-n">1</span>).<span class="tk-fn">mean</span>()
+
+<span class="tk-c"># Indicateur : écart à la moyenne des 50 premiers points, en écarts types</span>
+ref = df[<span class="tk-s">"lisse"</span>][:<span class="tk-n">50</span>]
+df[<span class="tk-s">"z"</span>] = (df[<span class="tk-s">"lisse"</span>] - ref.<span class="tk-fn">mean</span>()) / ref.<span class="tk-fn">std</span>()
+df[<span class="tk-s">"anomalie"</span>] = df[<span class="tk-s">"z"</span>] &lt; -<span class="tk-n">3</span>                  <span class="tk-c"># seuil de détection</span>
+<span class="tk-b">print</span>(<span class="tk-s">"Première anomalie au point :"</span>, df.index[df[<span class="tk-s">"anomalie"</span>]].<span class="tk-b">min</span>())
+
+<span class="tk-c"># RUL simple : droite ajustée sur les 40 derniers points, jusqu'au seuil</span>
+seuil = <span class="tk-n">0.4</span>
+a, b = np.<span class="tk-fn">polyfit</span>(df[<span class="tk-s">"t"</span>][-<span class="tk-n">40</span>:], df[<span class="tk-s">"lisse"</span>][-<span class="tk-n">40</span>:], <span class="tk-n">1</span>)
+t_fin = (seuil - b) / a <span class="tk-k">if</span> a &lt; <span class="tk-n">0</span> <span class="tk-k">else</span> <span class="tk-b">float</span>(<span class="tk-s">"inf"</span>)
+<span class="tk-b">print</span>(<span class="tk-s">"RUL estimée (unités de temps) :"</span>, <span class="tk-b">round</span>(t_fin - df[<span class="tk-s">"t"</span>].iloc[-<span class="tk-n">1</span>], <span class="tk-n">1</span>))</code></pre>
+<p><b>Limites.</b> Le seuil de 0,4 est arbitraire et l’extrapolation linéaire ne fournit aucun intervalle d’incertitude. Une application réelle exigerait un seuil validé avec l’exploitation et une estimation de l’incertitude calibrée, comme vu en section 5. Le script complet de détection d’anomalie vibratoire par Isolation Forest figure en section 4.</p>
+
+<h2 id="f">Annexe F · Éléments interactifs</h2>
+<p><i>Responsable : Ons Laataoui.</i> Le tableau de bord de démonstration (disponibilité, MTBF, MTTR, TRS) figure dans la section 2. Testez vos connaissances avec les huit questions ci-dessous.</p>
+<div class="quiz-q" data-answer="a" data-explain="120 ÷ (120 + 4) ≈ 0,968."><p>Une pompe a un MTBF de 120 h et un MTTR de 4 h. Sa disponibilité intrinsèque est environ de :</p><label><input type="radio" name="q0" value="a"> 96,8 %</label><label><input type="radio" name="q0" value="b"> 93,3 %</label><label><input type="radio" name="q0" value="c"> 75 %</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="b" data-explain="Cpk prend en compte l’écart entre la moyenne et la tolérance la plus proche."><p>Que mesure le Cpk ?</p><label><input type="radio" name="q1" value="a"> La rapidité de réparation</label><label><input type="radio" name="q1" value="b"> La capabilité d’un procédé en tenant compte du centrage</label><label><input type="radio" name="q1" value="c"> La criticité d’une panne</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="b" data-explain="La criticité est le produit gravité × occurrence × non-détection."><p>Dans une AMDEC, la criticité est :</p><label><input type="radio" name="q2" value="a"> G + O + D</label><label><input type="radio" name="q2" value="b"> G × O × D</label><label><input type="radio" name="q2" value="c"> MTBF ÷ MTTR</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="a" data-explain="RUL : remaining useful life."><p>La RUL désigne :</p><label><input type="radio" name="q3" value="a"> La durée de vie résiduelle avant le seuil de défaillance</label><label><input type="radio" name="q3" value="b"> Le taux de rendement synthétique</label><label><input type="radio" name="q3" value="c"> Le niveau de référence énergétique</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="a" data-explain="TRS = DO × TP × TQ, c’est-à-dire disponibilité × performance × qualité, ou temps utile ÷ temps requis."><p>Le TRS est égal à :</p><label><input type="radio" name="q4" value="a"> Disponibilité × performance × qualité</label><label><input type="radio" name="q4" value="b"> Temps utile ÷ temps total</label><label><input type="radio" name="q4" value="c"> MTBF ÷ (MTBF + MTTR)</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="c" data-explain="Le TRE rapporte le temps utile au temps total (24 h), alors que le TRS le rapporte au temps requis et le TRG au temps d’ouverture."><p>Le TRE rapporte le temps utile :</p><label><input type="radio" name="q5" value="a"> Au temps requis</label><label><input type="radio" name="q5" value="b"> Au temps d’ouverture</label><label><input type="radio" name="q5" value="c"> Au temps total</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="a" data-explain="L’IPÉ rapporte la consommation à un niveau d’activité, par exemple en kWh par pièce ou par tonne, pour comparer à la situation de référence."><p>Dans la norme ISO 50001, un exemple d’indicateur de performance énergétique (IPÉ) est :</p><label><input type="radio" name="q6" value="a"> Les kWh consommés par pièce produite</label><label><input type="radio" name="q6" value="b"> Le MTBF d’un moteur</label><label><input type="radio" name="q6" value="c"> L’indice de capabilité Cp</label><div class="quiz-fb" aria-live="polite"></div></div>
+<div class="quiz-q" data-answer="b" data-explain="Surestimer la RUL fait croire qu’il reste plus de temps qu’en réalité : la panne peut survenir avant l’intervention. Le score PHM08 pénalise d’ailleurs davantage ce cas."><p>En pronostic, pourquoi la surestimation de la RUL est-elle plus dangereuse que la sous-estimation ?</p><label><input type="radio" name="q7" value="a"> Elle augmente la consommation d’énergie</label><label><input type="radio" name="q7" value="b"> Elle peut retarder l’intervention au-delà de la panne</label><label><input type="radio" name="q7" value="c"> Elle fausse uniquement la MAE</label><div class="quiz-fb" aria-live="polite"></div></div>
+
+        <h2 id="videos-annexes">Vidéos pour mieux comprendre</h2>
+<div class="video-grid"><figure class="media-video"><div class="frame"><div class="yt-facade" data-yt="fOI3-OcnNCI" data-title="LeanVlog : What is Total Productive Maintenance"><img src="https://i.ytimg.com/vi/fOI3-OcnNCI/hqdefault.jpg" alt="" loading="lazy"><button type="button" class="yt-play">▶ Lire la vidéo</button><a class="yt-open" href="https://www.youtube.com/watch?v=fOI3-OcnNCI" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a></div></div><figcaption><span class="cap-label">Vidéo</span>LeanVlog, « What is Total Productive Maintenance » (anglais). Piliers de la TPM et six grandes pertes.</figcaption></figure><figure class="media-video"><div class="frame"><div class="yt-facade" data-yt="QvspEbkTuAM" data-title="Six Sigma Global Institute : What is DMAIC?"><img src="https://i.ytimg.com/vi/QvspEbkTuAM/hqdefault.jpg" alt="" loading="lazy"><button type="button" class="yt-play">▶ Lire la vidéo</button><a class="yt-open" href="https://www.youtube.com/watch?v=QvspEbkTuAM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a></div></div><figcaption><span class="cap-label">Vidéo</span>Six Sigma Global Institute, « What is DMAIC? » (anglais). Démarche DMAIC.</figcaption></figure></div>
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Ressources complémentaires pour les annexes : données ouvertes de pronostic, normes et documentation industrielle.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ch.mathworks.com/videos/series/predictive-maintenance-tech-talk-series.html" target="_blank" rel="noopener" style="--h:250"><span class="res-org">MathWorks</span><span class="res-title">Predictive Maintenance Tech Talks</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Série officielle sur la maintenance prédictive et la RUL.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://page.bsigroup.com/CCF/energymanagement" target="_blank" rel="noopener" style="--h:239"><span class="res-org">BSI</span><span class="res-title">Vidéo de présentation de l’ISO 50005</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Mise en place progressive d’un système de management de l’énergie.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://c3.ndc.nasa.gov/dashlink/resources/139" target="_blank" rel="noopener" style="--h:183"><span class="res-org">NASA Prognostics Center of Excellence</span><span class="res-title">Turbofan engine degradation simulation data set</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Jeu de données C-MAPSS pour tester des algorithmes de RUL.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.iso.org/standard/69426.html" target="_blank" rel="noopener" style="--h:181"><span class="res-org">ISO</span><span class="res-title">ISO 50001:2018, fiche de la norme</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Référence et édition en vigueur.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.fluke.com/en-gb/learn/blog/maintenance-monitoring/what-is-preventive-maintenance-definition-examples-best-practices" target="_blank" rel="noopener" style="--h:153"><span class="res-org">Fluke</span><span class="res-title">Maintenance préventive : bonnes pratiques</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Exemples par secteur et lien avec la prédictive.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>NF EN 13306, <i>Terminologie de la maintenance</i>, CEN/AFNOR.</li><li>ISO 13381-1, <i>Surveillance et diagnostic d’état des machines : pronostic</i>, ISO.</li><li>J. Levitt, <i>Lean Maintenance</i>, Industrial Press, 2008.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour reproduire les exemples de code et les méthodes des annexes, ces cours permettent de prendre en main MATLAB et l’apprentissage automatique. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted" target="_blank" rel="noopener"><span class="course-badge mw">MathWorks</span><span class="course-title">MATLAB Onramp</span><span class="course-org">MathWorks Academy</span><span class="course-desc">Cours en ligne autonome d’environ deux heures pour apprendre les bases de MATLAB.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Machine Learning Specialization</span><span class="course-org">Stanford Online &amp; DeepLearning.AI · Coursera</span><span class="course-desc">Trois cours de niveau débutant (Python, NumPy, scikit-learn) : régression, classification, arbres de décision, réseaux de neurones.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://ch.mathworks.com/campaigns/offers/predictive-maintenance-with-matlab.html" target="_blank" rel="noopener"><span class="course-badge mw">E-book MathWorks</span><span class="course-title">Predictive Maintenance with MATLAB</span><span class="course-org">MathWorks</span><span class="course-desc">E-book : terminologie, exemples et tutoriels pour développer des algorithmes de maintenance prédictive avec MATLAB.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol><li id="ref-1"><span class="ref-n">[1]</span>J. Moubray, <i>Reliability-Centred Maintenance</i>, 2<sup>e</sup> éd. Oxford, U.K. : Butterworth-Heinemann, 1997.</li><li id="ref-2"><span class="ref-n">[2]</span>J. Levitt, <i>Lean Maintenance</i>. New York, NY, USA : Industrial Press, 2008.</li><li id="ref-3"><span class="ref-n">[3]</span>J. Levitt, <i>Complete Guide to Preventive and Predictive Maintenance</i>. New York, NY, USA : Industrial Press, 2011.</li><li id="ref-4"><span class="ref-n">[4]</span>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, 2<sup>e</sup> éd. Oxford, U.K. : Butterworth-Heinemann, 2002.</li><li id="ref-5"><span class="ref-n">[5]</span>G. Landy, <i>AMDEC : guide pratique</i>. AFNOR, 2007 (ISBN 978-2-12-475101-3).</li><li id="ref-6"><span class="ref-n">[6]</span>N. Regan, <i>The RCM Solution : A Practical Guide to Starting and Maintaining a Successful RCM Program</i>. New York, NY, USA : Industrial Press, 2012.</li><li id="ref-7"><span class="ref-n">[7]</span>A. Tarantino, <i>Smart Manufacturing : The Lean Six Sigma Way</i>. Hoboken, NJ, USA : Wiley, 2022.</li><li id="ref-8"><span class="ref-n">[8]</span>N.-H. Kim, D. An et J.-H. Choi, <i>Prognostics and Health Management of Engineering Systems : An Introduction</i>. Cham, Suisse : Springer, 2017.</li><li id="ref-9"><span class="ref-n">[9]</span>J. Yan, <i>Machinery Prognostics and Prognosis Oriented Maintenance Management</i>. Singapour : Wiley, 2015.</li><li id="ref-10"><span class="ref-n">[10]</span>M. Mulders et M. Haarman, <i>Predictive Maintenance 4.0 : Predict the unpredictable</i>. PwC et Mainnovation, juin 2017.</li><li id="ref-11"><span class="ref-n">[11]</span>MathWorks, <i>Predictive Maintenance Toolbox : User’s Guide</i>. Natick, MA, USA : The MathWorks, Inc.</li><li id="ref-12"><span class="ref-n">[12]</span>AFNOR, <i>Maintenance : terminologie de la maintenance</i>, NF EN 13306.</li><li id="ref-13"><span class="ref-n">[13]</span>AFNOR, <i>Moyens de production : indicateurs de performances (TRS, TRG, TRE)</i>, NF E 60-182, mai 2002.</li><li id="ref-14"><span class="ref-n">[14]</span>ISO, <i>Gestion d’actifs : aperçu général, principes et terminologie</i>, ISO 55000:2014.</li><li id="ref-15"><span class="ref-n">[15]</span>ISO, <i>Systèmes de management de l’énergie : exigences et recommandations de mise en œuvre</i>, ISO 50001:2018.</li><li id="ref-16"><span class="ref-n">[16]</span>ISO, <i>Systèmes de management de l’énergie : mesure de la performance énergétique à l’aide des niveaux de référence énergétique (NRE) et des indicateurs de performance énergétique (IPE)</i>, ISO 50006:2014.</li></ol></section>
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-8-conclusion.html"><small>Section précédente</small>← Conclusion et perspectives futures</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

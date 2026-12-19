@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 2 · Maintenance 4.0 et GMAO 4.0 | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Capteurs connectés, données massives et logiciels de GMAO : comment la maintenance se numérise, avec les indicateurs TRS, TRG et TRE.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg flip" style="--img:url(../img/h2.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">2</div>
+      <div class="wrap"><p class="eyebrow">Section 2 sur 9</p><h1>Maintenance 4.0 et GMAO 4.0</h1><p class="summary">Capteurs connectés, données massives et logiciels de GMAO : comment la maintenance se numérise, avec les indicateurs TRS, TRG et TRE.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Ons Laataoui</div><div><b>Contribution</b>Saif Eddine Youssef</div><div><b>Livrables</b>Texte, comparatif GMAO, tableau de bord, étude de cas</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+<p>La maintenance 4.0 s’appuie sur les capteurs connectés, l’analyse des données et l’intelligence artificielle pour surveiller les équipements et détecter les dérives. La GMAO permet ensuite de planifier les interventions, de gérer les pièces de rechange et de conserver l’historique des travaux. Les indicateurs de performance et les cas industriels de Siemens et de Schneider Electric illustrent le passage de la mesure à la décision de maintenance.</p>
+<h2 id="iot">2.1 IoT, Big Data et IA dans la maintenance</h2>
+<p>Une dérive de courant sur un convoyeur sert de fil conducteur pour relier les mesures, leur traitement et la décision de maintenance.</p>
+<p>La maintenance 4.0 repose sur une chaîne simple à décrire : des capteurs mesurent l’état d’un équipement, une passerelle transmet les mesures, une plateforme les stocke, puis des algorithmes y cherchent des signes de dégradation. L’IA y intervient comme technique d’analyse, par exemple pour repérer un comportement inhabituel qu’aucun seuil fixe ne détecterait. L’étude PwC et Mainnovation de 2017 s’intéresse à l’adoption de ce type de maintenance par les industriels <a href="#ref-2">[2]</a>.</p>
+<div class="callout key"><b>À retenir</b><p>Les données ne valent que si elles sont reliées à l’historique des pannes. C’est le rôle de la GMAO : sans elle, un capteur signale une anomalie mais personne ne sait ce qu’elle a provoqué la dernière fois.</p></div>
+<h3>Capteurs et collecte</h3>
+<p>La surveillance commence par une question sur l’équipement. Sur un moteur entraînant un convoyeur, une coupure peut être précédée d’un échauffement, d’une hausse du courant ou d’une modification de la vibration. Le choix du capteur dépend de la défaillance recherchée et des conditions d’utilisation. L’architecture IIoT organise ensuite la communication entre le terrain et les applications <a href="#ref-1">[1]</a>.</p>
+<figure style="max-width:309px;margin-inline:auto"><div class="frame"><img src="assets/img/fig-2-1.jpg" alt="Arbre entre le motoréducteur et le tambour d’un convoyeur." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.1</span>Arbre entre le motoréducteur et le tambour. Crédit photographique Ackrutat <a href="#ref-19">[19]</a>.</figcaption></figure>
+<p>La figure suivante associe à chaque composant les grandeurs à surveiller pour repérer une dérive de fonctionnement :</p>
+<figure><div class="frame"><img src="assets/img/fig-2-2.png" alt="Roulement : Vibration · Usure, balourd ou désalignement ; Palier : Température · Échauffement au point surveillé ; Entraînement : Courant et vitesse · Variation de charge ou de régime ; Circuit fluide : Pression et débit · Écart au point de fonctionnement" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.2</span>Grandeurs à observer selon le composant et le défaut recherché.</figcaption></figure>
+<p>Sur un convoyeur, l’interprétation des mesures dépend du point de mesure, de la fréquence d’échantillonnage et des conditions de fonctionnement. Les points suivants précisent les précautions à prendre pour comparer les relevés et repérer une dérive.</p>
+<div class="callout"><b>Comparer des mesures comparables</b><p>Pour la vibration, noter l’orientation du capteur. Pour la température, relever l’ambiance et la ventilation. Pour le courant et la vitesse, garder la recette, la consigne et la phase du cycle. Pour la pression ou le débit, noter l’état des vannes.</p></div>
+<div class="callout"><b>Adapter la fréquence</b><p>Une température évolue généralement plus lentement qu’une vibration. Régler l’échantillonnage sur la bande de fréquence utile au diagnostic.</p></div>
+<div class="callout"><b>Relever une référence</b><p>Comparer des phases similaires, par exemple démarrage avec démarrage. Consigner la charge, les arrêts et les changements de capteur.</p></div>
+<div class="grid grid-3">
+<div class="card"><h3>Courant moteur</h3><p>Relever l’intensité sur l’entraînement et la comparer pendant la même phase du cycle. Une vitesse ou une masse transportée différente peut modifier l’effort demandé.</p></div>
+<div class="card"><h3>Température et vibration</h3><p>Choisir un point de mesure reproductible sur le support de roulement et conserver la même orientation pour les mesures vibratoires successives.</p></div>
+<div class="card"><h3>Vitesse et contexte</h3><p>Associer la consigne, la vitesse réelle et la phase de fonctionnement. Séparer les démarrages, le régime établi et les périodes d’arrêt dans l’historique.</p></div>
+</div>
+<figure style="max-width:402px;margin-inline:auto"><div class="frame"><img src="assets/img/fig-2-3.jpg" alt="Technicien effectuant une mesure sur un équipement industriel." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.3</span>Contrôle d’un entraînement en atelier avec un appareil de mesure SKF. Crédit SKF <a href="#ref-20">[20]</a>.</figcaption></figure>
+<p>Pour vérifier l’implantation, effectuer une première campagne sur des machines dans un état jugé normal. L’objectif est d’établir ce que l’on peut attendre des signaux à faible charge, à charge nominale et après stabilisation thermique. Ces relevés servent de référence à la détection de dérive. Un changement de fixation, de capteur ou de gamme est enregistré au moment où il se produit.</p>
+<div class="callout"><b>Pourquoi suivre la charge ?</b><p>Une hausse du courant qui disparaît avec le retour de la charge peut correspondre au procédé. Une dérive persistante à charge égale justifie une vérification.</p></div>
+<h3>La passerelle industrielle</h3>
+<p>Un automate ou une passerelle réunit des mesures provenant de plusieurs sources. La passerelle peut normaliser les unités, ajouter l’horodatage, conserver les valeurs en mémoire en cas de coupure réseau et reprendre l’envoi après rétablissement. Pour éviter de recompter des valeurs lors d’une reprise, l’application d’arrivée peut contrôler un identifiant de message stable ou une clé formée du capteur et de l’horodatage <a href="#ref-1">[1]</a>.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-4.jpg" alt="Chaîne de collecte et de traitement" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.4</span>Du signal industriel à l’action enregistrée. Schéma de synthèse.</figcaption></figure>
+<figure style="max-width:253px;margin-inline:auto"><div class="frame"><img src="assets/img/fig-2-5.jpg" alt="Passerelle industrielle Siemens, vue des connecteurs." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.5</span>Passerelle industrielle Siemens SIMATIC IOT2050. Crédit Siemens, fiche DirectIndustry <a href="#ref-21">[21]</a>.</figcaption></figure>
+<p>L’automate peut exposer ses variables via OPC UA. La passerelle peut publier les données vers la plateforme avec MQTT, selon l’architecture de l’usine. Le choix dépend du débit, du réseau disponible et du contexte à conserver pour chaque mesure.</p>
+<div class="grid grid-2">
+<div class="card"><h3>Horodatage</h3><p>Comparer l’heure de l’automate, de la passerelle et du serveur sur un événement connu.</p></div>
+<div class="card"><h3>Perte réseau</h3><p>Simuler une courte interruption et vérifier la reprise de l’envoi en atelier de test.</p></div>
+<div class="card"><h3>Unités</h3><p>Vérifier les conversions avec une valeur de référence et documenter chaque champ.</p></div>
+<div class="card"><h3>Statut de mesure</h3><p>Distinguer une valeur valide, une donnée absente et une mesure jugée invalide.</p></div>
+</div>
+<div class="callout"><b>Choisir ce qui remonte à la plateforme</b><p>Transmettre rapidement les alarmes utiles et agréger les mesures de tendance. Par exemple, une moyenne de température sur cinq minutes et un événement de vibration répondent à des usages différents.</p></div>
+<div class="callout"><b>Traiter les retards et les doublons</b><p>Séparer l’heure de mesure de l’heure de réception et contrôler un identifiant stable lorsqu’une donnée est retransmise.</p></div>
+<h3>Stockage et qualité des données</h3>
+<p>Un atelier peut produire à la fois des séries temporelles, des alarmes d’automate, des compteurs de production et des comptes rendus de maintenance. Les besoins de traitement augmentent avec le volume, la vitesse et la variété de ces sources. Une base relationnelle peut suffire au prototype. Lorsque les traces haute fréquence se multiplient, une architecture peut conserver le signal détaillé autour des événements et archiver des résumés pour le suivi courant <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a>.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-6.png" alt="Mesures : Capteur, horodatage, unité et statut ; Arrêts : Début, fin, cause et ordre associé ; Production : Machine, date, produit et quantités ; GMAO : Ordre, équipement, action et durée" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.6</span>Données liées par un identifiant équipement commun.</figcaption></figure>
+<div class="callout"><b>Vérifier les événements</b><p>Contrôler l’ordre des dates et les périodes d’arrêt qui se chevauchent. Conserver une valeur absente distincte d’un zéro.</p></div>
+<p>Avec 20 signaux numériques échantillonnés à 10 valeurs par seconde, la collecte représente 17 280 000 valeurs sur une journée entière, hors métadonnées. Une politique de rétention peut conserver des agrégats minute pour les tendances et réserver des extraits bruts autour des alarmes pour l’analyse détaillée. La fréquence et la rétention se choisissent en fonction des défauts à observer.</p>
+<div class="callout"><b>Harmoniser le référentiel</b><p>Relier chaque capteur au composant mesuré et chaque intervention à l’actif correspondant. Conserver les libellés d’origine pour pouvoir expliquer les regroupements.</p></div>
+<div class="callout"><b>Conserver le bon niveau de détail</b><p>Réserver les extraits bruts au diagnostic, les agrégats aux tendances et le journal aux calculs. Garder les causes incertaines dans une catégorie distincte.</p></div>
+<h3>Détection des anomalies</h3>
+<p>Le seuil fixe est un premier niveau d’analyse lorsque le comportement attendu est bien défini. Un seuil d’écart par rapport à une référence propre à chaque régime peut mieux convenir à une machine dont la charge change. Les modèles de détection d’anomalies repèrent des combinaisons inhabituelles de mesures. Une classification de défauts demande des exemples fiables de modes de défaillance. Une estimation de durée de vie résiduelle exige, en plus, une information sur la progression de la dégradation <a href="#ref-2">[2]</a>.</p>
+<div class="grid grid-2">
+<div class="card"><h3>Seuil et persistance</h3><p>Valeur de référence et durée minimale du dépassement. Alerte si la dérive se maintient.</p></div>
+<div class="card"><h3>Détection d’anomalies</h3><p>Exemples couvrant les régimes normaux. Score d’écart et signaux contribuant à l’alerte.</p></div>
+<div class="card"><h3>Classification</h3><p>Observations et défauts confirmés. Type de défaut probable à vérifier.</p></div>
+<div class="card"><h3>Pronostic</h3><p>Historique de dégradation ou données jusqu’à la fin de vie. Horizon d’intervention estimé avec incertitude.</p></div>
+</div>
+<p>Pour évaluer le modèle, utiliser une première période pour le régler, puis une période ultérieure pour le tester. Garder les fenêtres qui partagent les mêmes mesures dans le même ensemble évite de compter deux fois un même épisode.</p>
+<div class="callout"><b>Évaluer le délai utile</b><p>Compter les pannes détectées, les fausses alertes et le temps entre l’alerte et le premier constat exploitable.</p></div>
+<div class="callout"><b>Documenter le pilote</b><p>Pour chaque alerte, noter le régime machine, le constat terrain et la suite donnée. Une alerte reçue trop tard peut laisser peu de temps à la préparation.</p></div>
+<h3>Décision de maintenance</h3>
+<p>Le passage à l’action dépend de la criticité de l’équipement, du niveau de confiance et des conséquences d’un arrêt. Pour un convoyeur secondaire, une dérive faible peut justifier un contrôle pendant la tournée suivante. Pour un équipement qui conditionne la production, la même dérive peut nécessiter une inspection plus rapide. Les règles de priorité sont définies par le site.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-7.png" alt="1 Observer : Courant anormal sur plusieurs cycles ; 2 Confirmer : Comparer à charge égale et inspecter ; 3 Planifier : Réserver la pièce et choisir un créneau ; 4 Clôturer : Tracer l’action et vérifier après remise en service" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.7</span>Traitement d’une alerte sur un convoyeur.</figcaption></figure>
+<div class="callout example"><b>Trace GMAO</b><p>Consigner l’heure et la durée de la dérive, le constat terrain, le créneau, la pièce et les résultats après remise en service.</p></div>
+<p>Le responsable maintenance définit les règles de déclenchement et le planificateur vérifie les ressources. Le technicien confirme le diagnostic et documente le travail. L’équipe en charge des données conserve la correspondance entre équipement, capteur et ordre de travail. Dans une interface connectée à la GMAO, un identifiant d’alerte unique permet d’associer plusieurs messages à une seule demande et de traiter les répétitions.</p>
+<p>Un premier bilan compare les alertes reçues aux alertes confirmées, aux interventions réalisées et aux événements observés après remise en service. Il permet de vérifier où la chaîne perd de l’information, par exemple si des ordres ont été clôturés avec une durée renseignée mais sans cause exploitable.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-8.png" alt="Courbes de courant et de vibration dans deux scénarios simulés (base 100)." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.8</span>Évolution du courant et de la vibration dans deux scénarios. Données simulées, base 100.</figcaption></figure>
+<p>Dans le premier scénario, le courant suit la charge puis revient à son niveau de départ. Dans le second, la charge est stable alors que courant et vibration augmentent. Les courbes donnent un motif pour examiner la machine. Une inspection et, si nécessaire, un contrôle complémentaire permettent ensuite de déterminer la cause.</p>
+<div class="callout key"><b>Retour d’expérience</b><p>Après l’inspection, renseigner trois champs distincts dans la GMAO. Le symptôme observé, le diagnostic confirmé ou à compléter et l’action effectuée. Cette distinction améliore les analyses futures.</p></div>
+<h2 id="gmao">2.2 GMAO 4.0</h2>
+<p>La GMAO relie le signal examiné par le technicien à un ordre de travail, aux pièces mobilisées et à l’historique de l’équipement.</p>
+<p>Une gestion de maintenance assistée par ordinateur (GMAO) regroupe l’inventaire des équipements, les ordres de travail, les plans de maintenance préventive, le stock de pièces de rechange et l’historique de chaque intervention. Une GMAO dite 4.0 ajoute des échanges avec les capteurs et les automates, ce qui permet de créer un ordre de travail à partir d’une alarme mesurée.</p>
+<h3>Référentiel des équipements</h3>
+<p>La gestion de maintenance assistée par ordinateur structure le travail autour d’un référentiel d’équipements. Une fiche relie l’emplacement, l’identifiant technique, les documents, les pièces et les interventions. L’extension à la maintenance 4.0 consiste notamment à exploiter des compteurs ou des alertes issus du terrain pour alimenter les workflows de maintenance <a href="#ref-3">[3]</a>, <a href="#ref-4">[4]</a>.</p>
+<p>Site → Atelier → Ligne → Convoyeur → Motoréducteur. Cette arborescence situe l’actif. Son identifiant technique permet de retrouver ses ordres et ses mesures, même si le libellé ou l’emplacement change.</p>
+<div class="grid grid-3">
+<div class="card"><h3>Identifiant équipement</h3><p>Rapprocher les données capteurs, GMAO et Power BI.</p></div>
+<div class="card"><h3>Localisation et équipement parent</h3><p>Retrouver l’actif et comprendre l’effet d’un arrêt.</p></div>
+<div class="card"><h3>Criticité</h3><p>Aider à établir des priorités et des plans de stock.</p></div>
+<div class="card"><h3>Documentation et pièces</h3><p>Préparer la gamme, l’outillage et le matériel.</p></div>
+<div class="card"><h3>Statut opérationnel</h3><p>Éviter de programmer des tâches sur un actif retiré du service.</p></div>
+</div>
+<p>La base de production peut rester la référence pour les quantités produites, et la GMAO la référence pour les ordres de travail. Une interface s’appuie sur des identifiants communs et des règles de synchronisation. Quand le même champ est saisi dans deux outils, il faut définir lequel fait foi et comment les écarts sont traités. Ce choix évite que deux applications affichent des valeurs différentes pour la même machine.</p>
+<p>Par exemple, le convoyeur porte l’identifiant CV-01 et son motoréducteur MR-01. Les mesures de courant sont attribuées à MR-01. La perte de production reste comptée sur CV-01. L’ordre associe les deux à travers l’arborescence. Ce lien autorise un calcul par convoyeur et une analyse technique au niveau du composant.</p>
+<h3>Ordres de travail et plans préventifs</h3>
+<p>Un ordre de travail rattache une intervention à un équipement, décrit le travail, indique la priorité et suit son état. Il contient des dates prévues et réelles, les ressources, les opérations réalisées et le résultat de la remise en service. Le fonctionnement s’appuie sur une distinction entre la demande initiale et l’ordre validé. Cette étape permet au planificateur de regrouper les demandes qui concernent le même problème <a href="#ref-4">[4]</a>, <a href="#ref-5">[5]</a>.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-9.png" alt="Demande : Symptôme et machine ; Préparation : Priorité, pièce et durée ; Planification : Créneau et technicien ; Exécution : Action et temps réels ; Clôture : Contrôle et compte rendu" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.9</span>Cycle de vie d’un ordre de travail.</figcaption></figure>
+<figure style="max-width:309px;margin-inline:auto"><div class="frame"><img src="assets/img/fig-2-10.jpg" alt="Écran de l’application Fiix montrant des tâches de maintenance." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.10</span>Exemple d’interface mobile GMAO pour consulter les tâches et les ordres de travail. Crédit Fiix <a href="#ref-22">[22]</a>.</figcaption></figure>
+<div class="callout key"><b>Trois déclencheurs</b><p>Programmer un contrôle à date fixe, après un nombre d’heures ou lorsqu’une mesure atteint une condition définie. Chaque plan indique la gamme et les règles de report.</p></div>
+<div class="callout"><b>Revoir les fréquences</b><p>Si les ordres s’accumulent, examiner les défauts trouvés, le temps disponible et les conséquences des reports avant de modifier le plan.</p></div>
+<p>Un ordre préventif élaboré pour le convoyeur peut comprendre une inspection du palier, la vérification du montage du capteur et un relevé pendant un cycle stable. La gamme indique les champs à enregistrer et la durée estimée. Si la vérification est reportée, la raison et la nouvelle date doivent rester visibles dans l’historique.</p>
+<div class="grid grid-2">
+<div class="card"><h3>Avant l’intervention</h3><p>Associer les références de pièces, le créneau prévu et la personne chargée du travail.</p></div>
+<div class="card"><h3>Après l’intervention</h3><p>Consigner le temps actif de réparation séparément de l’arrêt de production et joindre le relevé effectué après le redémarrage.</p></div>
+</div>
+<h3>Stocks et historique</h3>
+<p>Le stock de maintenance vise à rendre disponibles les pièces nécessaires à l’intervention. Si un roulement a un délai d’approvisionnement long et équipe une machine critique, sa disponibilité est un enjeu de continuité. La GMAO peut rattacher les pièces à la nomenclature de l’équipement, réserver une référence pour un ordre ouvert et tracer sa consommation à la clôture <a href="#ref-4">[4]</a>, <a href="#ref-6">[6]</a>.</p>
+<div class="grid grid-2">
+<div class="card"><h3>Stock physique et stock réservé</h3><p>Préparer un ordre et identifier les quantités déjà affectées.</p></div>
+<div class="card"><h3>Délai d’approvisionnement</h3><p>Évaluer les conséquences d’une rupture sur un équipement critique.</p></div>
+<div class="card"><h3>Historique des sorties</h3><p>Comparer la consommation entre machines et repérer une pièce souvent remplacée.</p></div>
+<div class="card"><h3>Référence compatible</h3><p>Vérifier que la pièce réservée correspond au modèle de machine.</p></div>
+</div>
+<div class="callout"><b>Distinguer les données de clôture</b><p>« Bruit au démarrage » décrit un symptôme, « usure du roulement » une cause constatée et « remplacement puis contrôle » une action.</p></div>
+<div class="callout"><b>Examiner les récidives</b><p>Comparer la durée de service, la charge et les conditions de montage après plusieurs remplacements d’une même pièce.</p></div>
+<div class="callout"><b>Suivre le mouvement de stock</b><p>La réservation réduit le disponible. La sortie réelle est enregistrée à la clôture. Une pièce inutilisée peut revenir au stock.</p></div>
+<p>Une fréquence élevée de remplacement peut avoir plusieurs explications. Le technicien vérifie d’abord si toutes les sorties correspondent au même composant et au même défaut. Il peut ensuite examiner la durée de service, les conditions de montage et la charge. L’historique fournit des faits pour discuter de la panne avec la production et le magasin.</p>
+<div class="callout key"><b>À retenir sur l’historique</b><p>La fiche équipement relie le symptôme, la cause retenue, l’action et les pièces utilisées. Ces informations permettent d’analyser les récidives.</p></div>
+<div class="callout"><b>Vérifier la disponibilité avant l’arrêt</b><p>Lorsque le technicien ouvre un ordre sur le convoyeur, le magasin peut disposer de plusieurs références de roulements. La fiche de l’équipement doit permettre de retrouver la pièce compatible et le stock réellement disponible. Si une unité a déjà été réservée pour un autre ordre, cette réservation doit rester visible avant de fixer la date d’intervention.</p></div>
+<div class="callout"><b>Clôturer avec un constat exploitable</b><p>Le technicien renseigne la pièce effectivement montée et le temps passé. Si la vibration reste élevée après le redémarrage, il documente ce constat et propose une mesure complémentaire. La clôture conserve ainsi le résultat du contrôle, ce qui évite de supposer que le changement de pièce a résolu le défaut.</p></div>
+<div class="callout"><b>Vérifier les récidives</b><p>Si la même machine revient plusieurs fois dans les ordres de maintenance, comparer les dates, les symptômes et les conditions de charge. Des interventions similaires peuvent masquer des défauts différents. Une nomenclature cohérente des causes facilite le regroupement, tandis que le commentaire du technicien conserve le détail utile.</p></div>
+<p>Ce parcours constitue un scénario commun pour évaluer les trois solutions. La comparaison peut commencer sur un même référentiel, une demande identique et une pièce à réserver. L’enseignant ou l’équipe peut ainsi suivre une opération complète et disposer d’une base concrète pour juger la qualité de l’historique et des données exportées.</p>
+<h3>Comparaison de SAP, Fiix et UpKeep</h3>
+<p>Le tableau confronte les fonctions documentées par les éditeurs. Les fonctionnalités mentionnées peuvent dépendre du produit, de l’abonnement, de la configuration et des intégrations. Les éléments à vérifier doivent donc être rejoués sur le scénario de l’atelier <a href="#ref-5">[5]</a>–<a href="#ref-8">[8]</a>.</p>
+<p>Positionnement général des trois solutions :</p>
+<div class="filter-bar" data-filter-table="#t-gmao"><input type="search" placeholder="Rechercher un critère ou un outil" aria-label="Rechercher dans le tableau"><select aria-label="Filtrer par type"><option value="">Tous les types</option><option value="erp">ERP</option><option value="gmao">GMAO spécialisée</option></select></div>
+<div class="table-wrap"><table id="t-gmao"><thead><tr><th>Solution</th><th>Positionnement</th><th>Public visé</th><th>Point d’attention</th></tr></thead><tbody>
+<tr data-cat="erp"><td><b>SAP</b></td><td>Module de maintenance intégré à l’ERP</td><td>Grands groupes</td><td>Mise en œuvre longue, intégration aux autres modules</td></tr>
+<tr data-cat="gmao"><td><b>Fiix</b></td><td>GMAO en ligne</td><td>Industrie, ateliers de taille moyenne</td><td>Éditeur rattaché à Rockwell Automation</td></tr>
+<tr data-cat="gmao"><td><b>UpKeep</b></td><td>GMAO en ligne pensée pour le mobile</td><td>Petites équipes de terrain</td><td>Moins orientée intégration industrielle</td></tr></tbody></table></div>
+<div class="table-wrap"><table><caption><span class="cap-label">Tableau 2.1</span>Comparaison qualitative des solutions GMAO <a href="#ref-5">[5]</a>–<a href="#ref-8">[8]</a>.</caption><thead><tr><th>Critère</th><th>SAP S/4HANA Asset Management</th><th>Fiix CMMS</th><th>UpKeep</th></tr></thead><tbody>
+<tr><td><b>Ordres de travail</b></td><td>Création et planification d’ordres liés à des objets techniques.</td><td>Demandes, ordres et suivi des travaux.</td><td>Création, mise à jour et clôture d’ordres sur mobile.</td></tr>
+<tr><td><b>Préventif</b></td><td>Plans associés aux équipements et stratégies de planification.</td><td>Déclenchement selon date, compteur ou événement selon configuration.</td><td>Vérifier en démonstration le plan récurrent et les options de l’offre.</td></tr>
+<tr><td><b>Pièces et historique</b></td><td>Opérations et besoins en composants. Vérifier le lien magasin.</td><td>Consommation de pièces et suivi de l’historique dans les fonctions documentées.</td><td>Consultation de l’actif et saisie des pièces utilisées. Vérifier la profondeur de la gestion de stock.</td></tr>
+<tr><td><b>Usage terrain</b></td><td>Tester le parcours du technicien et le terminal retenu.</td><td>Tester demandes et saisie avec les profils de l’atelier.</td><td>QR code, mobilité et synchronisation documentée.</td></tr>
+<tr><td><b>Intégration</b></td><td>Tester les échanges avec la production et les achats existants.</td><td>Vérifier API, exports et connecteur de suivi.</td><td>Vérifier l’export et les droits sur les données.</td></tr></tbody></table></div>
+<p>Le choix dépend du contexte. Pour SAP, vérifier l’intégration avec les processus déjà en place. Pour Fiix, tester la planification préventive et l’export. Pour UpKeep, essayer le parcours mobile dans les conditions de connexion de l’atelier.</p>
+<div class="callout"><b>Rejouer le même scénario</b><p>Créer une demande, planifier l’ordre, réserver une pièce, clôturer et exporter. Vérifier ensuite si les identifiants, les durées et la cause sont exploitables.</p></div>
+<h3>Critères de choix</h3>
+<p>Le guide d’achat ActuMaint propose de partir des activités couvertes et du mode de déploiement avant de comparer les éditeurs <a href="#ref-4">[4]</a>. Pour le portfolio, une grille met en évidence les critères discriminants. Les poids ci-dessous constituent une hypothèse pédagogique pour une usine qui utilise des techniciens mobiles et souhaite connecter un tableau de bord.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-11.png" alt="30 % : Couverture du processus ; 20 % : Prise en main terrain ; 20 % : Intégration et export ; 15 % : Stocks et pièces ; 15 % : Coût et déploiement" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.11</span>Pondération de la grille de choix d’une GMAO.</figcaption></figure>
+<div class="grid grid-3">
+<div class="card"><h3>Couverture du processus</h3><p>Demande créée, ordre planifié et compte rendu complet.</p></div>
+<div class="card"><h3>Prise en main terrain</h3><p>Ordre retrouvé par équipement et clôturé sur le terminal prévu.</p></div>
+<div class="card"><h3>Intégration et export</h3><p>Export ouvert avec identifiants, dates, durées et causes.</p></div>
+<div class="card"><h3>Stocks et pièces</h3><p>Réservation, consommation et mise à jour après clôture.</p></div>
+<div class="card"><h3>Coût total et déploiement</h3><p>Devis, charge de configuration, migration et formation.</p></div>
+</div>
+<p>Pour chaque test, attribuer 0 si l’exigence est absente, 1 si elle exige un contournement, 2 si elle est partiellement couverte et 3 si elle est démontrée sur le scénario prévu. Le score sur 100 se calcule en multipliant chaque poids par la note divisée par 3, puis en additionnant les résultats. Par exemple, des notes de 3, 2, 2, 3 et 1 donnent 76,7 sur 100. Cet exemple illustre le calcul et ne correspond à aucun éditeur.</p>
+<p>Définir séparément les critères éliminatoires, tels qu’un export obligatoire ou une règle d’accès imposée. Tester ensuite chaque solution avec le même jeu de données et les mêmes rôles. L’AFIM fournit un panorama complémentaire <a href="#ref-9">[9]</a>. Les exemplaires du dossier pédagogique ManageMaint et OptiMaint pourront compléter cette grille lorsqu’ils seront transmis.</p>
+<p>Pour l’évaluation, chaque critère doit correspondre à un résultat observable. Un export est accepté si les champs utiles sont présents et si les dates s’importent correctement. L’usage mobile peut être évalué avec le terminal prévu, dans les conditions de connexion de l’atelier. Les notes peuvent alors être justifiées avec des preuves comparables.</p>
+<h3>Tableau de bord de démonstration</h3>
+<p>Ce calculateur remplace, pour la démonstration, le tableau de bord Power BI. Modifiez les valeurs pour voir les indicateurs bouger.</p>
+<div class="card" id="dash"><div class="grid grid-2">
+<label>Temps requis (h)<br><input type="number" id="d-tr" value="400" min="1"></label><label>Heures d’arrêt (pannes)<br><input type="number" id="d-ar" value="32" min="0"></label>
+<label>Nombre de pannes<br><input type="number" id="d-np" value="4" min="1"></label><label>Performance (%)<br><input type="number" id="d-pe" value="95" min="1" max="100"></label>
+<label>Qualité (%)<br><input type="number" id="d-qu" value="98" min="1" max="100"></label></div>
+<p id="d-out" aria-live="polite" style="margin-top:1rem"></p></div>
+<script>
+(function(){var ids=['tr','ar','np','pe','qu'],o=document.getElementById('d-out');
+function calc(){var v={};ids.forEach(function(k){v[k]=parseFloat(document.getElementById('d-'+k).value)||0;});
+var run=Math.max(v.tr-v.ar,0),mtbf=v.np?run/v.np:0,mttr=v.np?v.ar/v.np:0,av=v.tr?run/v.tr:0,trs=av*v.pe/100*v.qu/100;
+o.innerHTML='<b>Disponibilité</b> '+(av*100).toFixed(1)+' % · <b>MTBF</b> '+mtbf.toFixed(1)+' h · <b>MTTR</b> '+mttr.toFixed(1)+' h · <b>TRS</b> '+(trs*100).toFixed(1)+' %';}
+ids.forEach(function(k){document.getElementById('d-'+k).addEventListener('input',calc);});calc();})();
+</script>
+<p>Pour intégrer un vrai rapport Power BI, publiez-le sur le web depuis le service Power BI, puis collez l’adresse fournie dans une balise <code>iframe</code> à cet endroit, avec un attribut <code>title</code> descriptif.</p>
+<h2 id="indicateurs">2.3 Indicateurs de performance</h2>
+<p>Les indicateurs présentés ici sont calculés sur un atelier fictif. Les exemples permettent de distinguer les pertes de production et les durées de maintenance.</p>
+<h3>Temps de référence</h3>
+<p>Le calcul des rendements commence par la définition des temps. La NF E60-182 identifie les temps d’état des moyens de production et les indicateurs TRS, TRG et TRE <a href="#ref-10">[10]</a>, <a href="#ref-11">[11]</a>. Dans l’exemple du portfolio, 24 heures servent de durée de référence pour une machine et une journée. Le temps d’ouverture correspond à l’amplitude de travail. Le temps requis correspond à la part de cette ouverture affectée à la production.</p>
+<p>La norme NF E 60-182 découpe le temps d’un équipement en tranches emboîtées, puis rapporte le temps utile à chacune <a href="#ref-10">[10]</a>. On retrouve ce schéma dans le dossier KPI du corpus.</p>
+<div class="table-wrap"><table><thead><tr><th>Temps</th><th>Définition</th></tr></thead><tbody>
+<tr><td><b>TT</b> temps total</td><td>24 heures sur 24</td></tr>
+<tr><td><b>TO</b> temps d’ouverture</td><td>Période où l’atelier est ouvert (TT moins la fermeture)</td></tr>
+<tr><td><b>TR</b> temps requis</td><td>TO moins les arrêts planifiés : pauses, réunions, maintenance préventive, essais, nettoyage</td></tr>
+<tr><td><b>TF</b> temps de fonctionnement</td><td>TR moins les arrêts non planifiés : pannes, changements de production, réglages, attentes</td></tr>
+<tr><td><b>TN</b> temps net</td><td>TF moins les pertes de cadence</td></tr>
+<tr><td><b>TU</b> temps utile</td><td>TN moins le temps passé à produire de la non-qualité</td></tr></tbody></table></div>
+<figure><div class="frame"><img src="assets/img/fig-2-12.png" alt="Temps total 1 440 min, ouverture 540, requis 480, fonctionnement brut 420, net 415 et utile 410." loading="lazy"></div><figcaption><span class="cap-label">Figure 2.12</span>Décomposition des temps pour M01 le 16 novembre <a href="#ref-10">[10]</a>, <a href="#ref-11">[11]</a>.</figcaption></figure>
+<div class="callout"><b>Du fonctionnement brut au temps utile</b><p>Le temps net valorise 415 pièces produites à 1 min par pièce. Le temps utile valorise 410 pièces conformes à cette même cadence.</p></div>
+<div class="callout"><b>Classer les arrêts de façon stable</b><p>Une fermeture relève du passage du temps total à l’ouverture. Le temps requis exclut les plages ouvertes pendant lesquelles le moyen n’est pas engagé en production.</p></div>
+<p>Pour décomposer les pertes, l’écart entre le fonctionnement brut et le temps net mesure les pertes de cadence selon les conventions retenues. L’écart entre le temps net et le temps utile traduit la non-qualité. Pour plusieurs produits, les temps nets et utiles sont calculés à la cadence de chaque produit avant agrégation.</p>
+<p>Le temps requis fixe le périmètre de production. Un arrêt de réglage inclus dans ce temps réduit la durée de fonctionnement. Un arrêt hors temps requis, comme une période non engagée en production, n’entre pas dans le même calcul. L’équipe documente la convention de classement et l’applique sur toutes les périodes comparées.</p>
+<div class="callout"><b>Distinguer arrêt et réparation</b><p>Une attente de pièce peut prolonger l’arrêt. Le MTTR du prototype mesure le temps actif des réparations clôturées.</p></div>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Décomposition des temps de l’atelier simulé (M01)</p><div class="chart-wrap"><canvas data-chart="c2-temps" role="img" aria-label="Barres des temps TT, TO, TR, TF, TN et TU en minutes"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Temps de référence de l’exemple : 1 440, 540, 480, 420, 415 et 410 minutes (données simulées).</figcaption></figure>
+<h3>Calcul du TRS, du TRG et du TRE</h3>
+<p>Le TRS rapporte le temps utile au temps requis. Le TRG rapporte ce même temps utile au temps d’ouverture. Le TRE rapporte le temps utile à la période totale. Pour le même périmètre et des dénominateurs positifs ordonnés, le TRS est supérieur ou égal au TRG, lui-même supérieur ou égal au TRE <a href="#ref-10">[10]</a>, <a href="#ref-11">[11]</a>.</p>
+<p>Chaque taux compare deux tranches consécutives. La disponibilité opérationnelle est DO = TF ÷ TR, le taux de performance TP = TN ÷ TF et le taux de qualité TQ = TU ÷ TN. Les trois indicateurs de la norme s’en déduisent :</p>
+<div class="formula">TRS = TU ÷ TR = DO × TP × TQ<br>TRG = TU ÷ TO = TRS × TC, avec TC = TR ÷ TO<br>TRE = TU ÷ TT = TRG × TS, avec TS = TO ÷ TT</div>
+<p>Exemple rapide : une machine affiche DO = 90 %, TP = 95 % et TQ = 98 %, soit un TRS d’environ 83,8 %. Elle travaille en deux postes de 8 heures (TO = 16 h sur 24 h, TS = 66,7 %) avec 2 heures d’arrêts planifiés (TR = 14 h, TC = 87,5 %). Son TRG vaut alors 73,3 % et son TRE 48,9 %.</p>
+<div class="callout key"><b>À retenir</b><p>Un TRS élevé n’indique pas que la machine est bien utilisée : le TRE montre la part du temps total réellement transformée en pièces bonnes. Un atelier ouvert 16 heures sur 24 a une marge de progression que le TRS seul ne révèle pas.</p></div>
+<div class="table-wrap"><table><caption><span class="cap-label">Tableau 2.2</span>Exemple de calcul pour M01 le 16 novembre.</caption><thead><tr><th>Indicateur</th><th>Calcul dans l’exemple</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>TRS</td><td>410 / 480</td><td>85,42 %</td></tr>
+<tr><td>TRG</td><td>410 / 540</td><td>75,93 %</td></tr>
+<tr><td>TRE</td><td>410 / 1 440</td><td>28,47 %</td></tr>
+<tr><td>Disponibilité pendant le requis</td><td>420 / 480</td><td>87,50 %</td></tr>
+<tr><td>Performance</td><td>415 / 420</td><td>98,81 %</td></tr>
+<tr><td>Qualité</td><td>410 / 415</td><td>98,80 %</td></tr></tbody></table></div>
+<p>La différence entre 87,50 % de disponibilité pendant le requis et 85,42 % de TRS s’explique ici par les pertes de cadence et la non-qualité. La décomposition disponibilité × performance × qualité donne le même TRS avec les valeurs non arrondies. Les écarts entre TRS, TRG et TRE décrivent le poids de chaque périmètre de temps.</p>
+<div class="callout"><b>Agréger les durées</b><p>Calculer le rapport des sommes des temps utiles et requis, surtout quand les durées d’une machine ou d’une journée à l’autre diffèrent.</p></div>
+<div class="callout"><b>Vérifier les valeurs anormales</b><p>Si le temps net dépasse le temps de fonctionnement, revoir le cycle idéal et le rapprochement des données de production.</p></div>
+<p>Sur l’exemple de M01, le temps requis de 480 minutes se décompose en 60 minutes d’arrêt, 5 minutes liées à la cadence, 5 minutes imputables à la non-qualité et 410 minutes utiles. Les trois premières valeurs s’obtiennent par différences successives. Cette lecture désigne ici les arrêts comme la perte dominante et peut orienter le détail du Pareto.</p>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Indicateurs calculés dans l’exemple</p><div class="chart-wrap"><canvas data-chart="c2-indicateurs" role="img" aria-label="Barres des indicateurs TRS, TRG, TRE, disponibilité, performance et qualité en pourcentage"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Résultats du tableau de calcul : TRS 85,42 %, TRG 75,93 %, TRE 28,47 %, disponibilité 87,50 %, performance 98,81 %, qualité 98,80 %.</figcaption></figure>
+<h3>Disponibilité, MTBF et MTTR</h3>
+<p>La disponibilité suivie dans le portfolio exprime la part du temps requis pendant laquelle la machine fonctionne. Le MTBF (Mean Time Between Failures) est estimé en divisant le temps de fonctionnement cumulé par le nombre de pannes enregistrées. Le MTTR (Mean Time To Repair) correspond ici à la durée active cumulée des réparations correctives clôturées divisée par leur nombre <a href="#ref-12">[12]</a>. L’attente d’une pièce reste visible dans le temps d’arrêt.</p>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>Disponibilité</th><th>MTBF</th><th>MTTR</th></tr></thead><tbody>
+<tr><td><b>Pannes fréquentes et courtes</b></td><td>Peut rester élevée si les arrêts sont courts.</td><td>Diminue lorsque les pannes se répètent.</td><td>Reste faible si la réparation est rapide.</td></tr>
+<tr><td><b>Panne rare et longue</b></td><td>Peut chuter sur la période touchée.</td><td>Peut rester élevé hors de la période d’arrêt.</td><td>Augmente avec la durée des réparations.</td></tr>
+<tr><td><b>Aucune panne observée</b></td><td>Calculable si les temps existent.</td><td>Vide sur la période retenue.</td><td>Vide si aucune réparation n’est clôturée.</td></tr>
+</tbody></table></div>
+<p>Pour M01 le 16 novembre, le temps de fonctionnement est de 420 min avec deux pannes. Le MTBF estimé vaut donc 210 min, soit 3,50 h. Les deux réparations clôturées ont pris 42 min de travail au total, soit un MTTR de 21 min. L’arrêt de 60 min couvre une durée plus large que la réparation active. Les 18 min restantes peuvent correspondre à l’attente et à la remise en route dans le scénario pédagogique.</p>
+<div class="callout"><b>Rendre les dates comparables</b><p>Fixer une convention quand une intervention franchit minuit. Compter chaque réparation une fois et ventiler l’arrêt si nécessaire.</p></div>
+<div class="callout"><b>Afficher les effectifs</b><p>Lire le MTTR avec le nombre de réparations clôturées. Une valeur élevée sur un seul événement ne s’interprète pas comme une tendance.</p></div>
+<p>Si une machine cumule plusieurs jours de service et qu’un ordre reste ouvert après la fin de la période, l’arrêt doit rester visible pour la production. Pour le MTTR, le prototype ne compte que les réparations clôturées. La date de clôture et le temps d’arrêt répondent donc à des logiques distinctes.</p>
+<h3>Pareto des causes d’arrêt</h3>
+<p>Le Pareto classe les causes selon leur impact décroissant et montre leur contribution cumulée. Ici, l’impact est mesuré en minutes d’arrêt pendant le temps requis. Une analyse par fréquence répondrait à une autre question et pourrait produire un classement différent. Les causes et les durées correspondent à l’atelier simulé de la partie « Préparation des données ».</p>
+<figure><div class="frame"><img src="assets/img/fig-2-13.jpg" alt="Pareto des minutes d’arrêt de l’atelier simulé" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.13</span>Pareto des arrêts de l’atelier simulé. Barres par cause, courbe cumulée et repère de 80 %.</figcaption></figure>
+<p>Les trois premières causes totalisent 165 min sur 200, soit 82,5 %. Sur ce périmètre, le roulement est la première cause par durée. Le seuil de 80 % est un repère de lecture. Avant de décider d’une action, l’équipe confirme les causes et tient compte de la criticité. Si deux causes ont la même durée, le rapport les ordonne par identifiant pour conserver un cumul stable.</p>
+<p>Une action sur la cause dominante se vérifie sur une période comparable. Si l’équipe change un roulement ou modifie une gamme, elle observe la fréquence de récidive et les durées d’arrêt dans les semaines suivantes. Une baisse peut aussi dépendre d’une diminution de charge. L’analyse doit conserver les quantités et les périodes de production afin de discuter ces écarts.</p>
+<div class="callout key"><b>Lecture du Pareto</b><p>Dans l’atelier simulé, roulement, capteur et convoyeur cumulent 165 des 200 minutes d’arrêt, soit 82,5 %. Le classement sert à prioriser les vérifications.</p></div>
+<h3>Lecture des indicateurs dans un tableau de bord</h3>
+<p>Les indicateurs se lisent ensemble. Un TRS en baisse peut être lié à des arrêts, à une cadence réduite ou à la non-qualité. Le classement des causes oriente l’enquête vers les événements les plus pénalisants. Le MTBF et le MTTR aident ensuite à distinguer des pannes répétées d’interventions longues.</p>
+<p>Sur les deux journées de l’atelier simulé, les machines cumulent 2 880 min requises, 2 680 min de fonctionnement et 2 570 min utiles. Le TRS global vaut 89,24 % et la disponibilité pendant le temps requis 93,06 %. Les 5 pannes observées donnent un MTBF de 8,93 h. Les 115 min de réparation pour 5 interventions clôturées donnent un MTTR de 23 min.</p>
+<ul>
+<li><b>Vue d’ensemble</b> : Afficher les résultats sur un même périmètre de machines et de dates, avec les unités et la période de référence.</li>
+<li><b>Diagnostic</b> : Examiner les durées par cause. Dans cet exemple, le roulement représente 100 des 200 minutes d’arrêt.</li>
+<li><b>Suivi</b> : Comparer les périodes avant et après intervention à conditions de production comparables.</li>
+</ul>
+<p>Ces chiffres illustrent la lecture des indicateurs. Ils proviennent d’un jeu de données simulé et sont indépendants des résultats industriels présentés ci-après.</p>
+<h2 id="cas">2.4 Études de cas</h2>
+<p>Deux usines illustrent l’usage de mesures de terrain pour anticiper ou réduire des arrêts. Les résultats sont ceux rapportés par les industriels.</p>
+<h3>Siemens à Amberg</h3>
+<p>À Amberg en Allemagne, Siemens décrit une application de maintenance prédictive sur une machine de découpe de cartes électroniques. La poussière de fraisage peut s’accumuler et provoquer le blocage du roulement de broche. Selon Siemens, cette immobilisation pouvait durer un à deux postes du fait du remplacement et du réglage de l’entraînement <a href="#ref-13">[13]</a>.</p>
+<figure style="max-width:476px;margin-inline:auto"><div class="frame"><img src="assets/img/fig-2-14.jpg" alt="Machine de découpe de cartes à Amberg" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.14</span>Machine de découpe de cartes électroniques, Siemens Electronics Factory Amberg. Crédit Siemens, support technique, diapositive 7 <a href="#ref-14">[14]</a>.</figcaption></figure>
+<p>L’équipe a exploité la vitesse de rotation de la broche et le courant de son entraînement. Siemens rapporte une anticipation pouvant atteindre 36 heures dans cette application <a href="#ref-13">[13]</a>, <a href="#ref-15">[15]</a>. Ce délai peut permettre de préparer la pièce et de réserver un créneau.</p>
+<div class="callout"><b>Vérifier la transposition</b><p>Sur une autre machine, contrôler que les variables restent pertinentes à plusieurs charges. Comparer ensuite des périodes de production similaires.</p></div>
+<div class="callout"><b>Évaluer le pilote</b><p>Suivre les arrêts de broche, les alertes confirmées et le délai de préparation des interventions.</p></div>
+<h3>Schneider Electric au Vaudreuil</h3>
+<p>Schneider Electric a intégré son site de fabrication de contacteurs du Vaudreuil à son programme de transformation numérique. Le cas de maintenance prédictive présenté par l’entreprise s’appuie sur des capteurs de courant et de température et sur la réutilisation d’une installation AVEVA Insight avec intégration de Senseye <a href="#ref-16">[16]</a>, <a href="#ref-17">[17]</a>.</p>
+<figure><div class="frame"><img src="assets/img/fig-2-15.jpg" alt="Atelier du site du Vaudreuil" loading="lazy"></div><figcaption><span class="cap-label">Figure 2.15</span>Atelier de l’usine du Vaudreuil. Crédit Schneider Electric, rapport de durabilité du premier trimestre 2022, p. 5 du PDF <a href="#ref-18">[18]</a>.</figcaption></figure>
+<div class="callout"><b>Exploiter l’existant</b><p>Au Vaudreuil, les données de courant et de température alimentent une plateforme déjà en place. Le technicien peut comparer des périodes de charge semblable avant l’inspection.</p></div>
+<p>Schneider Electric rapporte un gain annuel de plus de 40 000 euros en efficacité de maintenance pour une machine dans l’étude fournisseur <a href="#ref-17">[17]</a>. Le document ne détaille pas le calcul complet ni un protocole de validation indépendant. Ce montant sert donc à documenter le résultat communiqué, et le portfolio n’en déduit aucun gain attendu pour l’atelier simulé.</p>
+<div class="callout"><b>Tester à petite échelle</b><p>Choisir une machine dont les arrêts sont documentés et vérifier la couverture des capteurs, le temps de diagnostic et la charge d’exploitation.</p></div>
+<h3>Enseignements pour le portfolio</h3>
+<div class="grid grid-2">
+<div class="card"><h3>Siemens à Amberg</h3><p>Le courant et la vitesse servent à caractériser le risque de blocage de broche. Le calcul en périphérie et l’IA soutiennent la décision de préparer un arrêt <a href="#ref-13">[13]</a>, <a href="#ref-15">[15]</a>.</p></div>
+<div class="card"><h3>Schneider Electric au Vaudreuil</h3><p>Le courant et la température alimentent une surveillance avec AVEVA Insight et Senseye. Le site s’appuie sur une installation de collecte existante <a href="#ref-16">[16]</a>, <a href="#ref-17">[17]</a>.</p></div>
+</div>
+<p>Dans le scénario du portfolio, une alerte confirmée ouvre une demande associée à un identifiant machine. Le planificateur la convertit en ordre après validation. La durée de l’arrêt est issue du journal de production, tandis que la durée de réparation vient du compte rendu. Le tableau de bord réunit les deux sources sans confondre leurs significations.</p>
+<p>Pour évaluer un pilote, comparer des périodes avec des charges similaires et suivre trois éléments. Le taux d’alertes confirmées décrit la qualité de détection. Les minutes perdues montrent l’effet sur l’atelier. Le nombre de pannes récurrentes aide à évaluer l’effet des interventions. Documenter les modifications de charge ou de configuration aide à interpréter l’évolution.</p>
+<div class="callout example"><b>Périmètre d’évaluation</b><p>Pour comparer les situations avant et après un pilote, définir les machines, les heures observées et les catégories d’arrêt. Une variation de cadence, une nouvelle recette ou un changement de produit peut influencer les résultats. Documenter ces changements aide à interpréter le bilan.</p></div>
+<div class="callout"><b>Vérification de l’alerte</b><p>Une alerte doit laisser assez de temps pour examiner l’équipement. Le journal peut préciser la date de la première dérive, l’heure du contrôle et le constat réalisé. L’écart entre ces dates indique si l’organisation a pu préparer une pièce ou convenir d’un créneau avec la production.</p></div>
+<div class="callout"><b>Traçabilité de l’intervention</b><p>Après la remise en service, un contrôle sous une charge comparable permet de vérifier le retour vers le comportement de référence. Si le symptôme persiste, l’équipe garde le dossier ouvert pour compléter le diagnostic. Le suivi peut ensuite montrer si la fréquence ou la durée des récidives évolue.</p></div>
+<p>Les deux études industrielles aident à distinguer les résultats techniques et les résultats de maintenance. Le repérage d’un écart ou l’anticipation d’une panne concernent l’efficacité de l’analyse. La préparation d’un arrêt, la diminution du temps perdu et l’amélioration de l’historique concernent l’organisation du travail. Un pilote peut donc être évalué à partir de ces deux dimensions, avec des données de production et des interventions documentées.</p>
+<h2 id="synthese">2.5 Synthèse</h2>
+<p>Une démarche de maintenance connectée part d’un défaut ou d’une perte à caractériser. Elle définit les grandeurs observables, choisit une méthode de collecte, contrôle la qualité des mesures et organise la réponse dans la GMAO. Les cas industriels illustrent la sélection des variables et le passage du diagnostic à la décision. L’étude de performance montre ensuite comment mesurer les pertes pendant le temps requis et examiner leur répartition.</p>
+<p>Les indicateurs éclairent la décision lorsque les temps, le périmètre et les causes d’arrêt sont définis de façon cohérente. Dans l’atelier simulé, le Pareto oriente les premières vérifications vers le roulement. Les cas d’Amberg et du Vaudreuil montrent comment des signaux mesurés peuvent ensuite préciser le diagnostic.</p>
+<figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-2.jpg"><source src="assets/video/section-2.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : de la mesure à l’ordre de travail, puis décomposition des temps et calcul du TRS, du TRG et du TRE.</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>OPC UA, MQTT</b></td><td>Protocoles</td><td>Remontée normalisée des données depuis les automates et les passerelles vers les applications.</td></tr><tr><td><b>Siemens Insights Hub (ex-MindSphere)</b></td><td>Plateforme IIoT</td><td>Collecte et analyse de données d’équipements ; Siemens indique que MindSphere est devenu Insights Hub.</td></tr><tr><td><b>PTC ThingWorx, AVEVA PI System, Microsoft Azure IoT, AWS IoT SiteWise</b></td><td>Plateformes IIoT</td><td>Historisation de séries temporelles et applications de suivi d’équipements.</td></tr><tr><td><b>IBM Maximo, SAP S/4HANA Asset Management, Infor EAM, Fiix, UpKeep</b></td><td>GMAO / EAM</td><td>Référentiel des équipements, ordres de travail, stocks de pièces et historique.</td></tr><tr><td><b>SCADA et MES</b></td><td>Systèmes de production</td><td>Contexte de production (arrêts, cadence, qualité) associé aux données de maintenance.</td></tr><tr><td><b>Power BI, Grafana</b></td><td>Tableaux de bord</td><td>Suivi du TRS, du MTBF, du MTTR et des causes d’arrêt par atelier.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Ces ressources montrent comment une GMAO s’appuie sur la maintenance préventive et sur les données des capteurs.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ecampusontario.pressbooks.pub/opsmgmt/?p=1906" target="_blank" rel="noopener" style="--h:237"><span class="res-org">Manuel libre eCampusOntario</span><span class="res-title">Choisir une stratégie et relier la RCM à la GMAO</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Vidéos sur les stratégies de maintenance et la fiabilité, replacées dans un cours de gestion des opérations.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.ibm.com/topics/what-is-preventive-maintenance" target="_blank" rel="noopener" style="--h:173"><span class="res-org">IBM</span><span class="res-title">Qu’est-ce que la maintenance préventive ?</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Types de programmes préventifs, rôle des outils GMAO et de l’IoT.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.fluke.com/en-gb/learn/blog/maintenance-monitoring/what-is-preventive-maintenance-definition-examples-best-practices" target="_blank" rel="noopener" style="--h:153"><span class="res-org">Fluke</span><span class="res-title">Maintenance préventive : définition, exemples, bonnes pratiques</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Cinq types de maintenance préventive, exemples par secteur, lien avec la prédictive.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://getmaintainx.com/learning-center/types-of-preventive-maintenance" target="_blank" rel="noopener" style="--h:204"><span class="res-org">MaintainX</span><span class="res-title">Types de maintenance préventive</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Planification par temps, usage ou condition dans un logiciel de GMAO.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>ISO 55000, <i>Gestion d’actifs : aperçu général, principes et terminologie</i>, ISO.</li><li>R. Wireman, <i>Developing Performance Indicators for Managing Maintenance</i>, Industrial Press, 2e éd., 2005.</li><li>J. Moubray, <i>Reliability-centred Maintenance</i>, Industrial Press, 1997.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour compléter cette section, ces formations présentent l’industrie 4.0, la maintenance assistée par l’IA et le rôle de la GMAO. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.coursera.org/learn/smart-asset-maintenance-ai-industry-4-0" target="_blank" rel="noopener"><span class="course-badge cert">Coursera</span><span class="course-marks"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Smart Asset Maintenance with AI and Industry 4.0</span><span class="course-org">The Skill Valley (TSV Learning) · Coursera</span><span class="course-desc">Stratégies de maintenance, capteurs et surveillance conditionnelle, edge et cloud, préparation des données et détection d’anomalies.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.coursera.org/learn/key-industry-4-point-0-technologies-in-manufacturing---1" target="_blank" rel="noopener"><span class="course-badge cert">Coursera</span><span class="course-marks"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Key Industry 4.0 Technologies in Manufacturing – 1</span><span class="course-org">Board Infinity · Coursera</span><span class="course-desc">Fabrication numérique, usines intelligentes, objets connectés (IoT) et jumeaux numériques, fabrication additive.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.plantservices.com/video/fundamentals-of-eamcmms" target="_blank" rel="noopener"><span class="course-badge yt">Vidéo</span><span class="course-title">Fundamentals of EAM/CMMS</span><span class="course-org">Plant Services</span><span class="course-desc">Vidéo sur les fondamentaux de la GMAO (CMMS) et de la gestion d’actifs, pierre angulaire de toute stratégie de maintenance.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="corpus"><h2 id="corpus">Pour approfondir</h2><p>Documents du corpus de l’équipe, utiles pour aller plus loin :</p><ul><li>Tableau comparatif de logiciels de GMAO (dossier GMAO)</li><li>Guide Actumaint GMAO ; plaquettes Optimaint et Managemaint</li><li>Diamaint, « Solution IoT et GMAO 4.0 » (2020)</li><li>PwC, <i>Predictive Maintenance 4.0</i> ; <i>The Industrial Internet of Things (IIoT)</i></li><li>Schéma TRS, TRG et TRE selon la NF E 60-182 (dossier KPI)</li><li>Cours de BTS, « Indicateurs en maintenance »</li></ul></section>
+<section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol>
+<li id="ref-1"><span class="ref-n">[1]</span><a href="https://www.iiconsortium.org/pdf/IIC_PUB_G5_V1_01_PB_20180227.pdf" target="_blank" rel="noopener">Industrial Internet Consortium, The Industrial Internet of Things Connectivity Framework, 2018.</a></li>
+<li id="ref-2"><span class="ref-n">[2]</span><a href="https://www.mainnovation.com/publications/predictive-maintenance-4-0-3/" target="_blank" rel="noopener">PwC et Mainnovation, Predictive Maintenance 4.0, rapport d’enquête.</a></li>
+<li id="ref-3"><span class="ref-n">[3]</span><a href="https://www.diamaint.fr/media/dcd7c8a2-0ad0-11ea-8766-0242ac130006/5d6d0406-a06c-11ea-96ae-0242ac130004/2020-diamaint-4-0-solution-iot-gmao-4-0.pdf#page=12" target="_blank" rel="noopener">Diamaint, Solution IoT et GMAO 4.0, brochure, 2020.</a></li>
+<li id="ref-4"><span class="ref-n">[4]</span><a href="https://www.actumaint.fr/wp-content/uploads/2022/04/Guide-Actumaint-GMAO.pdf" target="_blank" rel="noopener">ActuMaint, Guide d’achat logiciel GMAO.</a></li>
+<li id="ref-5"><span class="ref-n">[5]</span><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/e72f747389b340229f7fa343975bfa57/c3476657290ba57ae10000000a4450e5.html" target="_blank" rel="noopener">SAP Help Portal, Process Maintenance Order et Display Maintenance Item.</a></li>
+<li id="ref-6"><span class="ref-n">[6]</span><a href="https://fiixsoftware.com/wp-content/uploads/2020/05/FiixCMMSFeatureList_Final_May14.pdf" target="_blank" rel="noopener">Fiix, Fiix CMMS Product Features.</a></li>
+<li id="ref-7"><span class="ref-n">[7]</span><a href="https://upkeep.com/product/mobile-cmms" target="_blank" rel="noopener">UpKeep, Mobile CMMS Software.</a></li>
+<li id="ref-8"><span class="ref-n">[8]</span><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f899ce30af9044299d573ea30b533f1c/480dd1bbb35c4aa5e10000000a421937.html" target="_blank" rel="noopener">SAP Help Portal, Integration of Maintenance Orders.</a></li>
+<li id="ref-9"><span class="ref-n">[9]</span><a href="https://datas.afim.asso.fr/actifs/gmao/gmao-progiciels.asp" target="_blank" rel="noopener">AFIM, Panorama des progiciels et éditeurs de GMAO.</a></li>
+<li id="ref-10"><span class="ref-n">[10]</span><a href="https://norminfo.afnor.org/norme/nf-e60-182/moyens-de-production-indicateurs-de-performances-taux-de-rendement-synthetique-trs-taux-de-rendement-global-trg-taux-de-rendement-economique-tre/93073" target="_blank" rel="noopener">AFNOR, NF E60-182, Moyens de production -- Indicateurs de performances -- TRS, TRG et TRE.</a></li>
+<li id="ref-11"><span class="ref-n">[11]</span><a href="https://tboxmes.pcscloud.net/TBOX_MES_FAQ_WEB/FR/2013-indicateur_norme-read.awp?AWPIDC10FD065=54C10B9159C11E93C3718745D081E9A8689D6268" target="_blank" rel="noopener">TBox-MES, Norme NF E 60-182, fiche de calcul des temps et des rendements.</a></li>
+<li id="ref-12"><span class="ref-n">[12]</span><a href="https://www.wbdg.org/FFC/DOD_UFC/ufc_3_520_02_2023_c1.pdf#page=241" target="_blank" rel="noopener">U.S. Department of Defense, UFC 3-520-02, tableau D-1, Reliability and Maintainability Calculations.</a></li>
+<li id="ref-13"><span class="ref-n">[13]</span><a href="https://blog.siemens.com/2018/11/machines-learn-from-machines/" target="_blank" rel="noopener">R.-M. Franke, Siemens, Machines learn from machines, 27 novembre 2018.</a></li>
+<li id="ref-14"><span class="ref-n">[14]</span><a href="https://www.dmtec.co.uk/media/10390/s06-2019-smecluster-event-siemens.pdf#page=7" target="_blank" rel="noopener">Siemens, PCB cutting machine, support technique, diapositive 7. Source photo, figure 2.14.</a></li>
+<li id="ref-15"><span class="ref-n">[15]</span><a href="https://www.siemens.com/et-ee/company/insights/electronics-digital-enterprise-future-technologies/" target="_blank" rel="noopener">Siemens, Siemens Electronics Works Amberg, retour d’expérience du site.</a></li>
+<li id="ref-16"><span class="ref-n">[16]</span><a href="https://www.se.com/fr/fr/about-us/events/local/innovation-hub/le-vaudreuil/" target="_blank" rel="noopener">Schneider Electric France, L’usine du futur du Vaudreuil.</a></li>
+<li id="ref-17"><span class="ref-n">[17]</span><a href="https://d2uars7xkdmztq.cloudfront.net/app_resources/40349/documentation/296557_en-US.pdf" target="_blank" rel="noopener">Schneider Electric, Exploiting machine data to improve machine health &amp; reduce downtime, 2020.</a></li>
+<li id="ref-18"><span class="ref-n">[18]</span><a href="https://www.se.com/ww/en/assets/564/document/324968/schneider-sustainability-impact-first-quarterly-2022-results.pdf#page=5" target="_blank" rel="noopener">Schneider Electric, Schneider Sustainability Impact Q1 2022, p. 5 du PDF. Source photo, figure 2.15.</a></li>
+<li id="ref-19"><span class="ref-n">[19]</span>Ackrutat, L1840 B550 Förderband. Crédit photographique du convoyeur. <a href="https://www.ackrutat-shop.de/foerdertechnik/gurtfoerderanlagen/flachgurtfoerderer/12689/l1840-b550-foerderband-gurtfoerderband-foerderbahn-rillengurt-foerderstrecke" target="_blank" rel="noopener">Source</a></li>
+<li id="ref-20"><span class="ref-n">[20]</span>SKF, SKF helps Ovako strengthen maintenance regime. Crédit photographique. <a href="https://news.cision.com/skf/r/skf-helps-ovako-strengthen-maintenance-regime%2Cc3356575" target="_blank" rel="noopener">Source</a></li>
+<li id="ref-21"><span class="ref-n">[21]</span>Siemens PC-based Industrial Automation, SIMATIC IOT2050, fiche DirectIndustry. Crédit photographique. <a href="https://www.directindustry.com/prod/siemens-pc-based-industrial-automation/product-30335-2574834.html" target="_blank" rel="noopener">Source</a></li>
+<li id="ref-22"><span class="ref-n">[22]</span>Fiix, Fiix’s Mobile CMMS App. Crédit de la capture d’interface. <a href="https://www.fiixsoftware.com/cmms/mobile-cmms/" target="_blank" rel="noopener">Source</a></li>
+</ol></section>
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-1-generalites.html"><small>Section précédente</small>← Généralités sur la maintenance industrielle</a><a class="next" href="section-3-lean-maintenance.html"><small>Section suivante</small>Lean Maintenance →</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

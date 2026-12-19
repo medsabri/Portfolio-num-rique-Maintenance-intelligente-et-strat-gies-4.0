@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 7 · Études de cas | Portfolio maintenance intelligente</title>
+  <meta name="description" content="Quatre applications concrètes du pronostic et de la détection d’anomalies : un rover martien, des batteries lithium-ion, des moteurs d’avion et des machines industrielles.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero"><div class="bgimg" style="--img:url(../img/h7.jpg)" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div><div class="big-num" aria-hidden="true">7</div>
+      <div class="wrap"><p class="eyebrow">Section 7 sur 9</p><h1>Études de cas</h1><p class="summary">Quatre applications concrètes du pronostic et de la détection d’anomalies : un rover martien, des batteries lithium-ion, des moteurs d’avion et des machines industrielles.</p>
+        <div class="info-bloc"><div><b>Responsable</b>Quatre groupes de travail</div><div><b>Contribution</b>Équipe complète</div><div><b>Livrables</b>Quatre études de cas illustrées</div></div>
+      </div></section>
+    <div class="wrap layout"><aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+<h2 id="cas">Quatre études de cas</h2>
+<p>Chaque étude est portée par un groupe : Mohamed Sabri Ben Slimene et Wassim Farhat (cas 1), Ons Laataoui et Wiem Gaaloul (cas 2), Saif Eddine Youssef et Hamdi Jdid (cas 3), Aziz Mansour (cas 4). Chacune suit le même plan : problématique, démarche, résultats attendus, limites.</p><div class="tabs"><div role="tablist" aria-label="Études de cas"><button role="tab">Cas 1 · Rover martien</button><button role="tab">Cas 2 · Batteries lithium-ion</button><button role="tab">Cas 3 · Moteurs d’avion</button><button role="tab">Cas 4 · Anomalies acoustiques</button></div><div role="tabpanel"><h3>Système intelligent d’évaluation FMDS, de détection d’anomalies et de pronostic pour un rover martien</h3>
+
+<figure><div class="frame"><img src="assets/img/marsrover_curiosity.png" alt="Rover Curiosity en salle d’intégration"></div><figcaption>Rover Curiosity en salle d’intégration. Crédit : NASA/JPL-Caltech. Source, licence et URL d’origine à renseigner dans l’annexe D.</figcaption></figure>
+
+<p><b>Problématique.</b> Un rover martien doit fonctionner pendant des années sans possibilité d’intervention humaine. Ses sous-systèmes critiques, notamment les roues, les moteurs et les mécanismes, subissent une usure cumulative liée à la poussière, aux températures extrêmes et au rayonnement. Une défaillance non anticipée peut compromettre la mission : le projet cherche donc à détecter les dégradations tôt et à estimer le temps restant avant défaillance.</p>
+
+<p><b>Objectifs.</b></p>
+<ul>
+<li>Estimer les indicateurs de fiabilité, de maintenabilité, de disponibilité et de sécurité (FMDS) des sous-systèmes.</li>
+<li>Détecter les comportements anormaux dans la télémétrie.</li>
+<li>Diagnostiquer le type d’usure.</li>
+<li>Estimer la durée de vie restante (RUL) des composants.</li>
+</ul>
+<p>Les résultats sont restitués dans une interface de supervision qui présente l’état du rover et les alertes.</p>
+
+<p><b>Données.</b> La base intégrée rassemble 797 018 mesures et 1 446 durées de vie, dont 730 défaillances observées et 716 observations censurées <a href="#ref-30">[30]</a>, <a href="#ref-31">[31]</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Jeu de données</th><th>Équipement</th><th>Unités</th><th>Unité de temps</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>battery_nasa_pcoe</td><td>Batterie Li-ion</td><td>34</td><td>décharge</td><td>Fiabilité</td></tr>
+<tr><td>cmapss_fd001</td><td>Turboréacteur</td><td>200</td><td>cycle</td><td>Détection, RUL, risque, Weibull</td></tr>
+<tr><td>cmapss_fd002</td><td>Turboréacteur</td><td>519</td><td>cycle</td><td>Survie</td></tr>
+<tr><td>cmapss_fd003</td><td>Turboréacteur</td><td>200</td><td>cycle</td><td>Survie</td></tr>
+<tr><td>cmapss_fd004</td><td>Turboréacteur</td><td>497</td><td>cycle</td><td>Survie</td></tr>
+<tr><td>femto_pronostia</td><td>Roulement</td><td>17</td><td>seconde</td><td>Détection, RUL</td></tr>
+</tbody></table></div>
+
+<p><b>Démarche.</b> Les données de télémétrie sont prétraitées, puis traitées par une chaîne unique : détection d’anomalies, diagnostic, estimation de fiabilité et pronostic de RUL. Pour chaque tâche, plusieurs algorithmes ont été comparés selon un critère de choix fixé avant l’évaluation, sur des jeux de test jamais utilisés pour la sélection.</p>
+
+<figure><div class="frame"><img src="assets/img/marsrover_chaine.png" alt="Chaîne d’analyse : capteurs et télémétrie, prétraitement et fenêtres, détection d’anomalies, diagnostic d’usure, fiabilité et RUL, décision de maintenance"></div><figcaption><span class="cap-label">Figure 1</span>Chaîne d’analyse du projet, de la mesure à la décision de maintenance.</figcaption></figure>
+
+<p><b>Prototype MarsRover Health.</b> L’interface comprend une vue 3D du rover, un tableau de bord FMDS et un suivi des anomalies. Chaque alerte indique la règle ou le modèle déclencheur, la variable concernée et la période. Le service d’analyse repose sur Python (scikit-learn, XGBoost, scikit-survival, lifelines), l’interface sur JavaScript (three.js, Chart.js) et la persistance sur SQLite.</p>
+
+<figure><div class="frame"><img src="assets/img/marsrover_prototype_3d.png" alt="Accueil 3D du prototype MarsRover Health"></div><figcaption><span class="cap-label">Figure 2</span>Accueil 3D du prototype (capture réelle).</figcaption></figure>
+
+<figure><div class="frame"><img src="assets/img/marsrover_dashboard_fmds.png" alt="Tableau de bord FMDS du prototype : vue d’ensemble de l’état du rover"></div><figcaption><span class="cap-label">Figure 3</span>Tableau de bord FMDS, vue d’ensemble de l’état du rover (capture réelle).</figcaption></figure>
+
+<p><b>Résultats.</b></p>
+
+<p><i>Fiabilité.</i> Sur les 200 turboréacteurs FD001, dont 100 défaillances et 100 unités censurées, l’estimation de Weibull donne β = 4,82 (IC 90 % : 4,34 à 5,35), η = 236,6 cycles, un MTTF de 216,8 cycles et une fiabilité R(150) = 0,895 <a href="#ref-26">[26]</a>. Le modèle suit l’estimateur de Kaplan–Meier <a href="#ref-29">[29]</a>, et le taux de défaillance augmente nettement après 120 cycles. Sur les cellules Li-ion, l’estimation donne β = 2,06 et η = 133 décharges, avec des intervalles de confiance larges en raison de quatre fins de vie seulement.</p>
+
+<figure><div class="frame"><img src="assets/img/marsrover_fiabilite_weibull.png" alt="Fiabilité empirique, modèle de Weibull et taux de défaillance estimé sur C-MAPSS FD001"></div><figcaption><span class="cap-label">Figure 4</span>Fiabilité empirique et modèle de Weibull, et taux de défaillance estimé sur C-MAPSS FD001.</figcaption></figure>
+
+<p><i>Détection d’anomalies.</i> Les trois détecteurs ont été évalués sur le test FD001, sur des unités jamais vues en apprentissage. Le One-Class SVM est retenu : son F1 est le plus élevé et son alerte intervient en médiane 70 cycles avant la défaillance, soit dix cycles de plus que l’Isolation Forest.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Détecteur</th><th>Précision</th><th>Rappel</th><th>F1</th><th>AUC-ROC</th><th>Avance médiane</th></tr></thead>
+<tbody>
+<tr><td>Isolation Forest</td><td>74,7 %</td><td>99,4 %</td><td>0,853</td><td>0,9995</td><td>60 cycles</td></tr>
+<tr><td>One-Class SVM (retenu)</td><td>75,8 %</td><td>97,9 %</td><td>0,854</td><td>0,9991</td><td>70 cycles</td></tr>
+<tr><td>Autoencodeur</td><td>82,0 %</td><td>78,3 %</td><td>0,801</td><td>0,9672</td><td>43 cycles</td></tr>
+</tbody></table></div>
+
+<figure><div class="frame"><img src="assets/img/marsrover_detecteurs.png" alt="Comparaison des trois détecteurs sur le test C-MAPSS FD001 : métriques et avance médiane"></div><figcaption><span class="cap-label">Figure 5</span>Comparaison des trois détecteurs sur le test C-MAPSS FD001.</figcaption></figure>
+
+<p><i>Pronostic de la durée de vie restante.</i> Sur FD001, XGBoost prédit la RUL avec une RMSE de 13,08 cycles et un R² de 0,901, contre 15,34 cycles pour le LSTM et 42,0 cycles pour le prédicteur constant. L’erreur de XGBoost est ainsi environ trois fois plus faible que la référence constante.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Modèle</th><th>RMSE (cycles)</th><th>MAE (cycles)</th><th>R²</th></tr></thead>
+<tbody>
+<tr><td>XGBoost (retenu)</td><td>13,08</td><td>9,57</td><td>0,901</td></tr>
+<tr><td>LSTM</td><td>15,34</td><td>11,77</td><td>0,864</td></tr>
+<tr><td>Prédicteur constant</td><td>42,0</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+
+<figure><div class="frame"><img src="assets/img/marsrover_rul_predite_reelle.png" alt="RUL prédite en fonction de la RUL réelle au dernier cycle, 100 unités de test"></div><figcaption><span class="cap-label">Figure 6</span>RUL prédite et RUL réelle au dernier cycle, 100 unités de test.</figcaption></figure>
+
+<figure><div class="frame"><img src="assets/img/marsrover_rul_evolution.png" alt="Évolution de la RUL d’une unité : RUL réelle, XGBoost et LSTM"></div><figcaption><span class="cap-label">Figure 7</span>Évolution de la RUL d’une unité : RUL réelle, XGBoost et LSTM.</figcaption></figure>
+
+<p><i>Autres tâches.</i> Pour le diagnostic d’usure sur 16 outils de fraisage, la Random Forest obtient le meilleur F1 macro (0,671). Pour la survie conditionnelle sur FD001 à FD004, le modèle de Weibull AFT obtient le meilleur C-index (0,692). Pour les roulements FEMTO, le modèle de Weibull à durée résiduelle moyenne obtient une MAE de 1,474, contre 1,598 pour XGBoost ; cet écart reste à confirmer, les effectifs étant très petits.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Tâche</th><th>Meilleur modèle</th><th>Critère</th><th>Score</th><th>Second</th></tr></thead>
+<tbody>
+<tr><td>Détection d’anomalies</td><td>One-Class SVM</td><td>F1</td><td>0,854</td><td>Isolation Forest (0,853)</td></tr>
+<tr><td>Diagnostic d’usure</td><td>Random Forest</td><td>F1 macro</td><td>0,671</td><td>SVM (0,601)</td></tr>
+<tr><td>Survie conditionnelle</td><td>Weibull AFT</td><td>IBS</td><td>0,177</td><td>Random Survival Forest (0,190)</td></tr>
+<tr><td>Pronostic RUL</td><td>XGBoost</td><td>RMSE</td><td>13,08</td><td>LSTM (15,34)</td></tr>
+<tr><td>Situations à risque</td><td>XGBoost</td><td>F1</td><td>0,863</td><td>Random Forest (0,845)</td></tr>
+<tr><td>RUL des roulements</td><td>Weibull MRL</td><td>MAE</td><td>1,474</td><td>XGBoost (1,598)</td></tr>
+</tbody></table></div>
+<p>Le critère de choix est fixé avant l’évaluation.</p>
+
+<p><b>Limites.</b> Les effectifs sont petits pour certaines tâches : 16 outils de fraisage, 4 fins de vie de batteries et 6 roulements d’apprentissage. Les écarts de quelques centièmes ne doivent donc pas être interprétés comme significatifs. L’historique de réparations est trop court pour calculer un MTTR fiable, et les cotations de criticité restent hypothétiques jusqu’au retour d’expérience de la mission. Les jeux utilisés sont des références de simulation ou de laboratoire : les performances mesurées décrivent la méthode sur ces jeux, et leur transfert à un rover réel reste à valider.</p>
+
+<p><b>Perspectives.</b> Plusieurs pistes sont identifiées : intégrer des données d’ingénierie martiennes archivées, par exemple celles de l’outil d’abrasion RAT publiées dans le Planetary Data System ; quantifier l’incertitude des pronostics ; évaluer des détecteurs temporels à seuil dynamique ; modéliser les défaillances de mode commun ; et boucler les décisions validées par les opérateurs vers le réentraînement des modèles.</p>
+
+<div class="callout key"><b>À retenir</b><p>Le projet a produit une chaîne complète, de la détection à la prévision de durée de vie restante, évaluée selon un protocole sans fuite d’information. Les résultats les plus solides concernent le pronostic par XGBoost, la détection par One-Class SVM et l’estimation de survie par Weibull AFT. Leur portée dépend toutefois des jeux de référence utilisés, et la validation sur données de mission constitue l’étape suivante.</p></div>
+</div><div role="tabpanel"><figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Rover martien : comparaison des trois détecteurs</p><div class="chart-wrap"><canvas data-chart="c7-detecteurs" role="img" aria-label="Barres de précision, rappel et F1 pour trois détecteurs d’anomalies"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du tableau des détecteurs (C-MAPSS FD001). Le F1 est multiplié par 100 pour partager l’axe.</figcaption></figure>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Rover martien : erreur de prédiction de la RUL</p><div class="chart-wrap"><canvas data-chart="c7-rul" role="img" aria-label="Barres de RMSE pour XGBoost, LSTM et un prédicteur constant"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>XGBoost (13,08 cycles) et LSTM (15,34) battent nettement le prédicteur constant (42,0).</figcaption></figure>
+<h3>Maintenance prédictive intelligente des batteries lithium-ion : application aux données NASA BatteryAgingARC</h3>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_02.png" alt="Illustration des batteries lithium-ion"></div><figcaption>Illustration des batteries lithium-ion. Source, licence et URL d’origine à renseigner dans l’annexe D.</figcaption></figure>
+
+<p><b>Problématique.</b> Les batteries lithium-ion subissent un vieillissement progressif qui réduit leur capacité disponible. Dans une application industrielle, cette évolution peut entraîner une perte d’autonomie et des interruptions de service. La maintenance prédictive vise à anticiper le franchissement d’un seuil de dégradation afin de préparer une intervention adaptée. L’étude s’appuie sur une chaîne PHM développée sous MATLAB et cherche à répondre à une question : comment transformer des mesures de vieillissement en informations utiles pour décider du moment d’une intervention, tout en limitant le risque de surestimer la durée de vie restante <a href="#ref-8">[8]</a> ?</p>
+
+<p><b>Objectifs.</b></p>
+<ul>
+<li>Évaluer l’état de santé des cellules.</li>
+<li>Identifier les variations atypiques.</li>
+<li>Comparer trois modèles de pronostic.</li>
+<li>Analyser la fiabilité et hiérarchiser les risques par AMDEC.</li>
+</ul>
+<p>La cellule B0018 est retenue pour approfondir la décision de maintenance, car elle atteint le seuil de fin de vie (EOL) le plus tôt.</p>
+
+<p><b>Données.</b> Les données NASA <a href="#ref-31">[31]</a> comprennent des séquences de charge, de décharge et, selon les cellules, d’impédance. L’analyse exploite 636 décharges et les caractéristiques de capacité, de tension, de courant, de température et de durée <a href="#ref-32">[32]</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cellule</th><th>Décharges</th><th>C initiale (Ah)</th><th>C finale (Ah)</th><th>EOL (cycle)</th></tr></thead>
+<tbody>
+<tr><td>B0005</td><td>168</td><td>1,8565</td><td>1,3251</td><td>125</td></tr>
+<tr><td>B0006</td><td>168</td><td>2,0353</td><td>1,1857</td><td>109</td></tr>
+<tr><td>B0007</td><td>168</td><td>1,8911</td><td>1,4325</td><td>Non observé</td></tr>
+<tr><td>B0018</td><td>132</td><td>1,8550</td><td>1,3411</td><td>97</td></tr>
+</tbody></table></div>
+<p>Les protocoles ne sont pas nécessairement identiques d’une cellule à l’autre. Les résultats sont donc interprétés comme une démonstration expérimentale hors ligne, et non comme une validation sur une flotte industrielle.</p>
+
+<p><b>Diagnostic de l’état de santé.</b> Le SOH (<i>State of Health</i>) est calculé à partir de la capacité mesurée C(k) et de la capacité nominale de 2 Ah : <b>SOH(k) = 100 × C(k) / 2</b>. Le seuil EOL correspond au premier cycle pour lequel la capacité est strictement inférieure à 1,4 Ah, soit un SOH inférieur à 70 %. C’est un seuil conventionnel de dégradation, et non une panne physique instantanée.</p>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_03.png" alt="Évolution du SOH des quatre cellules et alertes candidates"></div><figcaption><span class="cap-label">Figure 1</span>Évolution du SOH et alertes candidates <a href="#ref-32">[32]</a>.</figcaption></figure>
+
+<p>Le SOH diminue au fil des décharges. B0007 reste au-dessus du seuil jusqu’à la fin des observations, contrairement aux trois autres cellules.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cellule</th><th>SOH final</th><th>Candidats d’anomalies</th></tr></thead>
+<tbody>
+<tr><td>B0005</td><td>66,26 %</td><td>12 / 168</td></tr>
+<tr><td>B0006</td><td>59,29 %</td><td>14 / 168</td></tr>
+<tr><td>B0007</td><td>71,63 %</td><td>79 / 168</td></tr>
+<tr><td>B0018</td><td>67,06 %</td><td>6 / 132</td></tr>
+</tbody></table></div>
+<p>Les 79 alertes de B0007 nécessitent une vérification : une faible dispersion MAD peut rendre le détecteur trop sensible. Les alertes ne constituent pas des pannes confirmées.</p>
+
+<p><b>Pronostic de la durée de vie résiduelle.</b> La cible RUL(k) = k<sub>EOL</sub> − k représente le nombre de décharges restantes avant le premier franchissement du seuil. Les 331 observations étiquetées proviennent des trois cellules dont l’EOL est observé ; B0007 est exclue de cette cible exacte. La validation LOBO (<i>leave-one-battery-out</i>) entraîne les modèles sur deux cellules et les teste sur la troisième.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Modèle</th><th>MAE (cycles)</th><th>RMSE (cycles)</th><th>R² moyen</th></tr></thead>
+<tbody>
+<tr><td>Linéaire</td><td>9,6804</td><td>12,228</td><td>0,84609</td></tr>
+<tr><td>Random Forest</td><td>8,9496</td><td>11,861</td><td>0,84590</td></tr>
+<tr><td>Boosting</td><td>8,6601</td><td>10,267</td><td>0,89071</td></tr>
+</tbody></table></div>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_04.png" alt="Comparaison des RUL réels et prédits par les trois modèles"></div><figcaption><span class="cap-label">Figure 2</span>Comparaison des RUL réels et prédits <a href="#ref-32">[32]</a>.</figcaption></figure>
+
+<p>Le Boosting réduit la MAE moyenne d’environ 10,5 % par rapport au modèle linéaire. Les écarts entre les courbes varient toutefois selon la cellule et la phase de vieillissement.</p>
+
+<p><b>Étude approfondie : la batterie B0018.</b> B0018 atteint le seuil EOL au cycle 97. Sa capacité passe de 1,8550 à 1,3411 Ah, soit une perte relative de 27,70 %. Six variations atypiques sont détectées sur 132 décharges. Pour les 33 observations tardives, avant ou au seuil EOL, le risque de surestimation de plus de dix cycles est comparé entre les trois modèles.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Modèle</th><th>MAE tardive</th><th>Surestimations</th><th>Taux</th></tr></thead>
+<tbody>
+<tr><td>Linéaire</td><td>6,217</td><td>5 / 33</td><td>15,15 %</td></tr>
+<tr><td>Random Forest</td><td>20,545</td><td>33 / 33</td><td>100 %</td></tr>
+<tr><td>Boosting</td><td>13,470</td><td>21 / 33</td><td>63,64 %</td></tr>
+</tbody></table></div>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_05.png" alt="Risque de surestimation de la RUL en fin de vie pour la cellule B0018"></div><figcaption><span class="cap-label">Figure 3</span>Risque de surestimation en fin de vie <a href="#ref-32">[32]</a>.</figcaption></figure>
+
+<p>La régression linéaire est moins exposée à la surestimation sur B0018. Ce résultat rétrospectif justifie de considérer le risque en complément de la MAE, sans établir une règle universelle de sélection du modèle. Par exemple, au cycle 90, la RUL réelle de B0018 est de 7 cycles : une prédiction supérieure à 17 cycles serait une surestimation de plus de dix cycles. Cet exemple illustre le risque ; aucune prédiction individuelle au cycle 90 n’est affirmée ici.</p>
+
+<p><b>Fiabilité et analyse FMDS.</b> L’estimateur de Kaplan–Meier <a href="#ref-29">[29]</a> prend en compte les événements EOL aux cycles 97, 109 et 125, ainsi que la censure à droite de B0007 au cycle 168. La médiane estimée est de 109 cycles, et la moyenne descriptive des trois EOL observés est de 110,33 cycles.</p>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_06.png" alt="Courbe de survie de Kaplan-Meier des quatre cellules"></div><figcaption><span class="cap-label">Figure 4</span>Courbe de survie Kaplan–Meier <a href="#ref-32">[32]</a>.</figcaption></figure>
+
+<p>La survie estimée passe de 100 % à 75 %, puis à 50 % et 25 %. La censure indique que la fin de vie de B0007 n’a pas été observée.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Dimension FMDS</th><th>Interprétation dans cette étude</th></tr></thead>
+<tbody>
+<tr><td>Fiabilité</td><td>Survie expérimentale jusqu’au seuil EOL.</td></tr>
+<tr><td>Maintenabilité</td><td>Non quantifiable sans données de réparation.</td></tr>
+<tr><td>Disponibilité</td><td>Non quantifiable sans durées de fonctionnement et d’arrêt.</td></tr>
+<tr><td>Sécurité</td><td>Analyse qualitative des risques électriques et thermiques.</td></tr>
+</tbody></table></div>
+<p>L’effectif de quatre cellules ne permet pas une extrapolation industrielle fiable.</p>
+
+<p><b>AMDEC et hiérarchisation des risques.</b> La criticité est calculée par C = G × O × D, où G représente la gravité, O l’occurrence et D la difficulté de détection. Les notes sont indicatives et issues du rapport de projet <a href="#ref-32">[32]</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode de défaillance</th><th>G</th><th>O</th><th>D</th><th>C</th><th>Cumul (%)</th></tr></thead>
+<tbody>
+<tr><td>Résistance interne élevée</td><td>7</td><td>5</td><td>6</td><td>210</td><td>24,71</td></tr>
+<tr><td>Perte de capacité</td><td>7</td><td>8</td><td>3</td><td>168</td><td>44,47</td></tr>
+<tr><td>Échauffement anormal</td><td>9</td><td>4</td><td>4</td><td>144</td><td>61,41</td></tr>
+<tr><td>Tension instable</td><td>6</td><td>5</td><td>4</td><td>120</td><td>75,53</td></tr>
+<tr><td>Atteinte EOL</td><td>8</td><td>7</td><td>2</td><td>112</td><td>88,71</td></tr>
+<tr><td>Courant inhabituel</td><td>6</td><td>4</td><td>4</td><td>96</td><td>100,00</td></tr>
+</tbody></table></div>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_07.png" alt="Diagramme de Pareto des indices de criticité AMDEC"></div><figcaption><span class="cap-label">Figure 5</span>Diagramme de Pareto recalculé à partir des scores AMDEC du rapport.</figcaption></figure>
+
+<p>Les quatre premiers modes représentent 75,53 % de la criticité totale, et les cinq premiers dépassent 80 % (88,71 %). La résistance interne, la capacité et la température constituent les trois premières priorités ; la gravité thermique doit en outre être considérée indépendamment du classement.</p>
+
+<p><b>Proposition de stratégie de maintenance.</b> La stratégie suivante est proposée à titre de scénario d’application. Les seuils intermédiaires ne sont pas validés par les essais et doivent être adaptés aux exigences du système réel.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>SOH</th><th>État</th><th>Action proposée</th></tr></thead>
+<tbody>
+<tr><td>≥ 90 %</td><td>Normal</td><td>Surveillance périodique</td></tr>
+<tr><td>80 à &lt; 90 %</td><td>Vigilance</td><td>Renforcer le suivi</td></tr>
+<tr><td>70 à &lt; 80 %</td><td>Dégradé</td><td>Préparer une intervention et analyser la RUL</td></tr>
+<tr><td>&lt; 70 %</td><td>Critique</td><td>Évaluer le retrait ou le remplacement</td></tr>
+</tbody></table></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Risque</th><th>Action proposée</th></tr></thead>
+<tbody>
+<tr><td>Résistance interne</td><td>Mesurer l’impédance et suivre son évolution.</td></tr>
+<tr><td>Perte de capacité</td><td>Suivre le SOH et planifier les interventions.</td></tr>
+<tr><td>Échauffement</td><td>Vérifier les conditions thermiques et les protections.</td></tr>
+<tr><td>Tension ou courant atypique</td><td>Inspecter les signaux et les conditions de charge.</td></tr>
+</tbody></table></div>
+<p>Une alerte thermique ou électrique doit être examinée indépendamment du SOH. Une décision fondée sur la RUL nécessite également une estimation de son incertitude. Pour B0018, la cellule entre dans la catégorie critique au franchissement du seuil, au cycle 97. Avant ce seuil, une intervention pourrait être préparée à partir du SOH et d’un pronostic prudent. Les résultats tardifs favorables au modèle linéaire sur cette cellule motivent une étude complémentaire des bornes de prédiction. Aucun gain économique ni délai d’intervention réel ne peut être quantifié avec les données disponibles.</p>
+
+<p><b>Tableau de bord et validation.</b> Le tableau de bord MATLAB regroupe les courbes de SOH, les alertes candidates, les prédictions de RUL, le risque de surestimation et la survie expérimentale. Il facilite la consultation des résultats hors ligne.</p>
+
+<figure><div class="frame"><img src="assets/img/E_C_3/image_08.png" alt="Interface MATLAB du tableau de bord PHM des batteries"></div><figcaption><span class="cap-label">Figure 6</span>Interface MATLAB PHM <a href="#ref-32">[32]</a>.</figcaption></figure>
+
+<p>L’audit qualité du projet rapporte huit contrôles réussis et aucun échec : absence de capacités invalides et de doublons batterie-cycle, cohérence des RUL, 993 prédictions attendues et obtenues, prédictions non négatives, codage et couverture des alertes, cohérence de l’EOL. Ces contrôles ne suffisent pas à démontrer la validité physique des alertes ni la généralisation des modèles.</p>
+
+<div class="callout key"><b>À retenir</b><p>Cette étude montre comment une chaîne PHM transforme des données de vieillissement en indicateurs de diagnostic et de pronostic. Le Boosting présente les meilleures métriques moyennes, tandis que la régression linéaire limite davantage les surestimations tardives sur B0018. L’AMDEC et la fiabilité complètent cette comparaison pour orienter les priorités de maintenance.</p></div>
+
+<p><b>Limites et perspectives.</b> Quatre cellules seulement, dont une sans EOL observé, ne permettent pas de généraliser, et les protocoles ne sont pas strictement identiques entre cellules. Les notes AMDEC et les seuils de la stratégie sont indicatifs. Les prochaines étapes concernent la validation sur davantage de cellules, la calibration des incertitudes et l’intégration de mesures d’impédance.</p>
+
+<p class="meta"><small>Étude réalisée par Wiem Gaaloul et Ons Laataoui, encadrée par le Dr Faycel Ben Hmida, Université Polytechnique de Sousse, année universitaire 2025-2026.</small></p>
+</div><div role="tabpanel"><figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Batteries : capacité initiale et finale par cellule</p><div class="chart-wrap"><canvas data-chart="c7-capacite" role="img" aria-label="Barres de capacité initiale et finale pour quatre cellules"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Capacités du tableau des cellules B0005, B0006, B0007 et B0018.</figcaption></figure>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Batteries : Pareto des modes de défaillance (AMDEC)</p><div class="chart-wrap"><canvas data-chart="c7-pareto-bat" role="img" aria-label="Pareto des criticités des modes de défaillance de batteries"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Criticités du tableau AMDEC : trois modes cumulent 61,41 % de la criticité totale.</figcaption></figure>
+<figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Batteries : risque de surestimation de la RUL</p><div class="chart-wrap"><canvas data-chart="c7-surestimation" role="img" aria-label="Barres du taux de surestimation par modèle"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Le modèle linéaire surestime 5 fois sur 33 ; le Random Forest, 33 fois sur 33 ; le Boosting, 21 fois sur 33.</figcaption></figure>
+<h3>Prédiction de la durée de vie résiduelle de moteurs d’avion par réseau de neurones convolutif profond (DCNN)</h3>
+
+<figure><div class="frame"><img src="assets/img/turbofan_engine_EC_3.png" alt="Moteur d’avion turbofan"></div><figcaption>Moteur d’avion turbofan. Source, licence et URL d’origine à renseigner dans l’annexe D.</figcaption></figure>
+
+<p><b>Résumé.</b> Cette étude conçoit, entraîne et évalue un réseau de neurones convolutif 1D (DCNN) qui estime la durée de vie résiduelle (RUL) d’un turboréacteur à partir de séries temporelles de capteurs. Le modèle exploite 14 capteurs du sous-ensemble FD001 de C-MAPSS, des fenêtres glissantes de 40 cycles et une cible de RUL linéaire par morceaux plafonnée à 125 cycles. Sur le moteur de test n° 21 (155 fenêtres), il atteint une RMSE de <b>12,40 cycles</b>. L’étude discute aussi les limites de l’implémentation et propose des pistes d’amélioration.</p>
+
+<p><b>Problématique.</b> La maintenance prédictive planifie les interventions d’après l’état réel d’un équipement, et non selon un calendrier fixe (préventif) ou après la panne (correctif). Pour un turboréacteur, une panne en service est critique pour la sécurité et très coûteuse, alors qu’un remplacement trop précoce gaspille de la durée de vie utile. La RUL, nombre de cycles de fonctionnement restant avant le seuil de défaillance, permet de choisir le bon moment pour intervenir. Cette démarche correspond à l’étape de pronostic du cycle PHM (surveillance, diagnostic, pronostic, aide à la décision) présenté en section 5 <a href="#ref-8">[8]</a>.</p>
+<p>La question posée est la suivante : comment estimer la RUL d’un moteur à partir d’une fenêtre récente de mesures multivariées, avec un modèle de deep learning simple, compact et reproductible, sans recourir à l’ensemble des capteurs disponibles ?</p>
+
+<p><b>Objectifs.</b></p>
+<ul>
+<li>Construire un pipeline complet : nettoyage, normalisation, fenêtrage, étiquetage, entraînement et évaluation.</li>
+<li>Concevoir un DCNN léger, d’environ 72 700 paramètres, capable de régresser la RUL.</li>
+<li>Utiliser uniquement les capteurs informatifs, pour se rapprocher d’un scénario industriel où toutes les mesures ne sont pas disponibles.</li>
+<li>Évaluer le modèle sur un moteur de test indépendant et analyser ses points forts et ses limites.</li>
+</ul>
+
+<p><b>Données.</b> Les données proviennent du dépôt de pronostic de la NASA (C-MAPSS, <i>Commercial Modular Aero-Propulsion System Simulation</i>) <a href="#ref-19">[19]</a>. Le sous-ensemble FD001 simule 100 moteurs menés jusqu’à la défaillance, dans une seule condition de fonctionnement et avec un seul mode de défaillance. Le fichier d’entraînement a été nettoyé : les capteurs constants ou non informatifs sont retirés.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Élément</th><th>Détail</th></tr></thead>
+<tbody>
+<tr><td>Jeu d’entraînement (<code>Train_data.csv</code>)</td><td>20 631 lignes, 100 moteurs (id 1 à 100), jusqu’à 362 cycles par moteur</td></tr>
+<tr><td>Jeu de test (<code>Test_engine_21.csv</code>)</td><td>Moteur n° 21, 195 cycles</td></tr>
+<tr><td>Variables retenues</td><td>14 capteurs : sensor2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 17, 20 et 21</td></tr>
+<tr><td>Colonnes de contrôle</td><td>id (moteur), cycle, R_early (RUL cible)</td></tr>
+<tr><td>Cible</td><td>R_early : RUL linéaire par morceaux, plafonnée à 125, minimum 0</td></tr>
+</tbody></table></div>
+
+<p><b>RUL linéaire par morceaux (R_early).</b> En début de vie, un moteur fonctionne normalement et ses capteurs ne montrent aucune dégradation mesurable : lui attribuer une RUL qui décroît dès le premier cycle n’a pas de sens physique. On adopte donc une RUL constante de 125 cycles pendant la phase saine, puis décroissante linéairement jusqu’à 0 à partir de l’apparition de la dégradation. Cette approche, issue de la littérature <a href="#ref-17">[17]</a>, <a href="#ref-18">[18]</a>, stabilise l’apprentissage.</p>
+
+<p><b>Démarche.</b> Le pipeline suit sept étapes.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Étape</th><th>Opération</th><th>Détail</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Chargement</td><td>Lecture des fichiers CSV d’entraînement et de test (pandas)</td></tr>
+<tr><td>2</td><td>Normalisation</td><td>MinMaxScaler ajusté sur l’entraînement, appliqué au test</td></tr>
+<tr><td>3</td><td>Fenêtrage</td><td>Fenêtres glissantes de 40 cycles × 14 capteurs, par moteur</td></tr>
+<tr><td>4</td><td>Étiquetage</td><td>RUL R_early associée à chaque fenêtre</td></tr>
+<tr><td>5</td><td>Modèle</td><td>DCNN à 4 couches Conv1D, GlobalMaxPooling et couches denses</td></tr>
+<tr><td>6</td><td>Entraînement</td><td>RMSprop, perte de Huber, arrêt anticipé, sauvegarde du meilleur modèle</td></tr>
+<tr><td>7</td><td>Évaluation</td><td>Prédiction sur le moteur 21, RMSE et tracé RUL prédite contre RUL réelle</td></tr>
+</tbody></table></div>
+
+<p><i>Normalisation.</i> Les 14 capteurs ont des échelles très différentes, d’environ 8 pour sensor15 à environ 9 000 pour sensor9. Une normalisation min-max ramène chaque variable dans [0, 1]. Le scaler est ajusté uniquement sur l’entraînement, puis appliqué au test, afin d’éviter toute fuite d’information.</p>
+<p><i>Fenêtrage glissant.</i> Le réseau reçoit en entrée 40 cycles consécutifs de 14 capteurs, soit un tenseur de forme (40, 14). La fenêtre est construite séparément pour chaque moteur, pour ne jamais mélanger deux moteurs dans une même séquence.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Jeu</th><th>Forme des entrées</th><th>Forme des cibles</th></tr></thead>
+<tbody>
+<tr><td>Entraînement</td><td>(16 631, 40, 14)</td><td>(16 631, 1)</td></tr>
+<tr><td>Test (moteur 21)</td><td>(155, 40, 14)</td><td>(155, 1)</td></tr>
+</tbody></table></div>
+
+<p><b>Architecture du modèle.</b> Le DCNN est un réseau convolutif 1D : les convolutions parcourent l’axe temporel et extraient des motifs de dégradation locaux. Une couche GlobalMaxPooling1D résume ensuite la fenêtre en un vecteur de 32 caractéristiques, transmis à un petit perceptron de régression. Ce pooling global rend la partie dense indépendante de la longueur de fenêtre et limite fortement le nombre de paramètres <a href="#ref-17">[17]</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>N°</th><th>Couche</th><th>Paramètres de la couche</th><th>Sortie</th><th>Paramètres</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Conv1D</td><td>32 filtres, noyau 8, ReLU, padding same</td><td>(40, 32)</td><td>3 616</td></tr>
+<tr><td>2</td><td>Conv1D</td><td>64 filtres, noyau 8, ReLU, padding same</td><td>(40, 64)</td><td>16 448</td></tr>
+<tr><td>3</td><td>Conv1D</td><td>64 filtres, noyau 8, ReLU, padding same</td><td>(40, 64)</td><td>32 832</td></tr>
+<tr><td>4</td><td>Conv1D</td><td>32 filtres, noyau 8, ReLU, padding same</td><td>(40, 32)</td><td>16 416</td></tr>
+<tr><td>5</td><td>GlobalMaxPooling1D</td><td>—</td><td>(32)</td><td>0</td></tr>
+<tr><td>6</td><td>Dropout</td><td>taux 0,5</td><td>(32)</td><td>0</td></tr>
+<tr><td>7</td><td>Dense</td><td>100 neurones, activation linéaire</td><td>(100)</td><td>3 300</td></tr>
+<tr><td>8</td><td>Dropout</td><td>taux 0,2</td><td>(100)</td><td>0</td></tr>
+<tr><td>9</td><td>Dense (sortie)</td><td>1 neurone, linéaire</td><td>(1)</td><td>101</td></tr>
+<tr><td></td><td><b>Total</b></td><td></td><td></td><td><b>72 713</b></td></tr>
+</tbody></table></div>
+
+<p><b>Entraînement.</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Hyperparamètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Optimiseur</td><td>RMSprop, taux d’apprentissage 1·10⁻⁵</td></tr>
+<tr><td>Fonction de perte</td><td>Huber (robuste aux valeurs aberrantes)</td></tr>
+<tr><td>Métriques suivies</td><td>rmse et r2_keras (fonctions personnalisées)</td></tr>
+<tr><td>Taille de lot</td><td>200</td></tr>
+<tr><td>Époques maximales</td><td>500 (arrêt anticipé en pratique)</td></tr>
+<tr><td>Validation</td><td>validation_split = 0,2 (20 % des fenêtres)</td></tr>
+<tr><td>Arrêt anticipé</td><td>EarlyStopping, patience de 10 époques</td></tr>
+<tr><td>Sauvegarde</td><td>ModelCheckpoint (meilleur modèle uniquement), fichier <code>my_checkpoint.h5</code></td></tr>
+<tr><td>Graine aléatoire</td><td>np.random.seed(42)</td></tr>
+<tr><td>Matériel</td><td>GPU (Google Colab)</td></tr>
+</tbody></table></div>
+<p>L’entraînement s’est arrêté à l’époque 160, la dernière amélioration de la perte de validation datant de l’époque 150. Le modèle retenu est celui de l’époque 150. La perte part d’environ 76, car le réseau prédit d’abord des valeurs proches de 0 pour des cibles allant jusqu’à 125, puis décroît régulièrement. Le faible taux d’apprentissage explique la lenteur de la convergence.</p>
+
+<p><b>Résultats.</b></p>
+<p><i>Courbes d’apprentissage.</i> Les pertes d’entraînement et de validation décroissent de façon régulière et conjointe, sans signe de surapprentissage. La perte de validation est même légèrement inférieure à celle d’entraînement, ce qui s’explique par le dropout (0,5 puis 0,2), actif uniquement pendant l’entraînement.</p>
+
+<figure><div class="frame"><img src="assets/img/Courbes_d_apprentissage_EC_3.png" alt="Courbe de perte du DCNN pendant l’entraînement"></div><figcaption><span class="cap-label">Figure 1</span>Évolution de la perte (Huber) d’entraînement et de validation au fil des époques.</figcaption></figure>
+
+<p><i>Performances.</i></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Indicateur</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Perte de validation (Huber), meilleure époque (150)</td><td>17,16</td></tr>
+<tr><td>Erreur absolue moyenne en validation (métrique « rmse » Keras)</td><td>17,66</td></tr>
+<tr><td>R² en validation (époque 150)</td><td>0,479</td></tr>
+<tr><td>R² en entraînement (époque 160)</td><td>0,556</td></tr>
+<tr><td><b>RMSE sur le moteur de test n° 21 (155 fenêtres)</b></td><td><b>12,40 cycles</b></td></tr>
+</tbody></table></div>
+<p>La métrique « rmse » de Keras vaut ici l’erreur absolue moyenne (voir les limites ci-dessous) : elle n’est donc pas directement comparable à la RMSE finale de 12,40 cycles, calculée avec NumPy sur le moteur de test.</p>
+
+<p><i>Prédiction sur le moteur n° 21.</i> La figure 2 compare la RUL prédite à la RUL réelle. Trois comportements se dégagent :</p>
+<ul>
+<li><b>Phase saine (premières fenêtres) :</b> le modèle prédit environ 105 à 115 au lieu de 125. Il sous-estime légèrement le plafond, ce qui est attendu puisque les capteurs ne portent presque aucune information de dégradation à ce stade.</li>
+<li><b>Phase de dégradation :</b> la prédiction suit bien la pente descendante. Un pic de surestimation apparaît autour de la fenêtre 85 (prédiction proche de 100 pour une valeur réelle d’environ 70), probablement dû au bruit des capteurs sur cette fenêtre.</li>
+<li><b>Fin de vie :</b> la prédiction rejoint la courbe réelle et l’erreur devient faible, de quelques cycles. C’est le comportement le plus important pour la décision de maintenance.</li>
+</ul>
+
+<figure><div class="frame"><img src="assets/img/Prédiction_sur_le_moteur_EC_3.png" alt="RUL prédite et RUL réelle du moteur 21"></div><figcaption><span class="cap-label">Figure 2</span>RUL prédite et RUL réelle du moteur n° 21 (155 fenêtres).</figcaption></figure>
+
+<p><b>Lecture des résultats.</b> Le résultat est encourageant pour un modèle compact : 14 capteurs et environ 72 700 paramètres suffisent à suivre la dégradation. La précision est meilleure en fin de vie, quand la décision d’intervention se joue, que dans la phase saine, où les mesures apportent peu d’information. Le R² de 0,56 en entraînement et la perte encore en lente décroissance à l’arrêt indiquent toutefois un probable sous-apprentissage : le taux d’apprentissage de 1·10⁻⁵ est très prudent. La RMSE de 12,40 cycles porte sur un seul moteur ; elle ne se compare pas aux résultats d’autres études de ce portfolio, calculés sur d’autres protocoles (par exemple 100 unités de test pour XGBoost dans le cas 1).</p>
+
+<p><b>Analyse critique et limites.</b> L’examen du code et des sorties du notebook met en évidence plusieurs points qui nuancent les résultats.</p>
+<ol>
+<li><b>Évaluation sur un seul moteur.</b> La RMSE de 12,40 n’est pas représentative de la performance moyenne. Une évaluation sur tout le jeu de test FD001 (100 moteurs, dernière fenêtre de chacun) est nécessaire pour conclure.</li>
+<li><b>Métrique « rmse » égale à la MAE.</b> La fonction définie dans le notebook applique la racine carrée à une moyenne calculée avec <code>axis=-1</code> ; pour une sortie à un seul neurone, cela revient à la valeur absolue de l’erreur. Les valeurs d’entraînement et de validation sont donc des erreurs absolues moyennes.</li>
+<li><b>Écart avec la documentation.</b> Le fichier README indique un noyau de convolution de taille 3, alors que le code utilise un noyau de taille 8. Le README doit être corrigé.</li>
+<li><b>Découpage de validation.</b> <code>validation_split = 0,2</code> prend les 20 % derniers échantillons sans mélange, soit environ les 20 derniers moteurs. La validation porte donc sur des moteurs entiers jamais vus, ce qui est sain, mais dépend de l’ordre des moteurs dans le fichier.</li>
+<li><b>Alignement fenêtre-étiquette.</b> Avec <code>range(0, n − 40)</code> et des étiquettes prises à partir de l’indice 40, l’étiquette d’une fenêtre correspond au cycle qui la suit immédiatement, et la dernière fenêtre de chaque moteur n’est pas générée. Le décalage d’un cycle est négligeable ici, mais à documenter.</li>
+<li><b>Sous-apprentissage probable.</b> Le R² d’entraînement de 0,56 et la perte encore décroissante à l’arrêt montrent que le modèle n’a pas saturé.</li>
+<li><b>Reproductibilité.</b> Seule la graine NumPy est fixée : TensorFlow n’est pas initialisé avec <code>tf.random.set_seed</code>, et les résultats peuvent varier légèrement d’une exécution à l’autre. Le checkpoint au format <code>.h5</code> est considéré comme ancien par Keras, qui recommande le format <code>.keras</code>.</li>
+</ol>
+<p>S’ajoute une limite propre au jeu de données : C-MAPSS est simulé. De bons scores ne garantissent pas les mêmes performances sur de vrais moteurs, où le bruit et la variété des régimes de vol sont plus importants.</p>
+
+<p><b>Pistes d’amélioration.</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Axe</th><th>Proposition</th></tr></thead>
+<tbody>
+<tr><td>Évaluation</td><td>Évaluer sur les 100 moteurs de test FD001, avec la RMSE et le score asymétrique de la NASA, qui pénalise davantage les surestimations de RUL.</td></tr>
+<tr><td>Optimisation</td><td>Augmenter le taux d’apprentissage (de 1·10⁻⁴ à 1·10⁻³) avec un ordonnanceur (ReduceLROnPlateau) ; tester Adam.</td></tr>
+<tr><td>Architecture</td><td>Tester des noyaux plus petits (3 ou 5), la normalisation par lots, des convolutions dilatées ou causales (Ayodeji et al., 2021), ou un modèle hybride CNN-LSTM.</td></tr>
+<tr><td>Données</td><td>Étendre à FD002–FD004 (plusieurs conditions de fonctionnement) ; ajuster la taille de fenêtre et le seuil R_early.</td></tr>
+<tr><td>Lissage</td><td>Lisser les prédictions par moyenne mobile pour atténuer les pics de bruit, comme celui de la fenêtre 85.</td></tr>
+<tr><td>Validation</td><td>Validation croisée par groupes de moteurs (GroupKFold) pour mieux estimer la généralisation.</td></tr>
+<tr><td>Industrialisation</td><td>Exporter au format <code>.keras</code>, ajouter des intervalles d’incertitude et intégrer le modèle à une chaîne de supervision.</td></tr>
+</tbody></table></div>
+
+<div class="callout key"><b>À retenir</b><p>Un DCNN compact, avec 14 capteurs et environ 72 700 paramètres, suit la dégradation d’un turboréacteur et estime sa RUL avec une erreur de 12,40 cycles sur le moteur n° 21. Il est le plus fiable en fin de vie, phase déterminante pour la décision de maintenance, et moins précis en début de vie. Ces résultats restent à confirmer sur l’ensemble du jeu de test.</p></div>
+
+<div class="callout key"><b>Apport pour le portfolio</b><p>Ce cas illustre l’approche de pronostic fondée sur les données (section 5) et l’usage de Python et TensorFlow en maintenance prédictive (section 4). Il montre le gain d’une maintenance conditionnelle : décider d’une intervention d’après l’état réel du moteur plutôt que d’après un calendrier. Il rappelle aussi qu’une métrique mal définie ou une évaluation sur un seul moteur peut fausser la lecture des performances.</p></div>
+
+<p><b>Conclusion.</b> Cette étude montre qu’un réseau convolutif léger peut estimer la RUL d’un turboréacteur à partir d’un nombre réduit de capteurs. Plusieurs améliorations simples (réglage de l’optimisation, correction de la métrique, validation plus robuste) devraient permettre de gagner en précision. Ce travail constitue une base reproductible pour une démarche de maintenance prédictive.</p>
+
+<p class="meta"><small>Étude réalisée par Hamdi Jdid, École Privée Polytechnique de Sousse (EPS), Génie Électrique et Automatique, novembre 2026.</small></p>
+</div>
+<div role="tabpanel"><figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Moteurs d’avion : paramètres par couche du réseau</p><div class="chart-wrap"><canvas data-chart="c7-couches" role="img" aria-label="Barres du nombre de paramètres par couche"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Paramètres du tableau d’architecture : le réseau compte 72 713 paramètres, dont près de la moitié dans la troisième couche convolutive.</figcaption></figure>
+<h3>Détection non supervisée d’anomalies acoustiques sur des machines industrielles</h3>
+
+<figure><div class="frame"><img src="assets/img/pump_EC_4.png" alt="Pompe industrielle"></div><figcaption>Pompe industrielle, l’un des trois types de machines étudiés (ventilateur, pompe, vanne). Source, licence et URL d’origine à renseigner dans l’annexe D.</figcaption></figure>
+
+<p><b>Problématique.</b> En exploitation, les pannes sont rares et rarement étiquetées. On dispose de nombreuses heures de fonctionnement normal et de très peu d’exemples de défauts. L’étude propose de détecter qu’une machine (ventilateur, pompe ou vanne) fonctionne anormalement à partir de son seul son, sans aucun exemple de panne à l’entraînement. Le microphone est un capteur peu coûteux et non intrusif.</p>
+
+<p><b>Données.</b> L’étude utilise le jeu de données DCASE 2020 Tâche 2 : 3 types d’équipement, 4 machines par type, avec des enregistrements de 10 s dans lesquels le bruit d’usine a la même puissance que la machine (0 dB).</p>
+
+<p><b>Démarche.</b></p>
+<ol>
+<li><b>Prétraitement du signal.</b> Chaque enregistrement est converti en spectrogramme log-mel de 128 bandes, découpé en patchs d’environ 1 s, puis normalisé.</li>
+<li><b>Comparaison de trois détecteurs</b>, entraînés uniquement sur des sons normaux :
+<ul>
+<li>un autoencodeur dense, noté par l’erreur de reconstruction ;</li>
+<li>un autoencodeur variationnel à transformeur, noté par la divergence KL ou l’erreur de reconstruction ;</li>
+<li>un plongement acoustique de 128 dimensions appris par ArcFace (tâche d’identification de la machine), noté par la distance de Mahalanobis.</li>
+</ul></li>
+<li><b>Seuil d’alerte.</b> Le seuil est calibré au 95ᵉ percentile des scores normaux. Un démonstrateur interactif sur la vanne affiche le verdict, le score et le percentile.</li>
+</ol>
+
+<p><b>Résultats.</b> Les valeurs ci-dessous sont des AUC moyennes sur 3 graines (0,5 correspond au hasard).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Machine</th><th>Autoencodeur dense</th><th>Plongement ArcFace (score poolé)</th></tr></thead>
+<tbody>
+<tr><td>Vanne</td><td>0,632</td><td>0,947</td></tr>
+<tr><td>Ventilateur</td><td>0,501</td><td>0,730</td></tr>
+<tr><td>Pompe</td><td>0,671</td><td>0,738</td></tr>
+</tbody></table></div>
+<p>Sur la vanne, le plongement atteint 0,947 sans connaître l’identité de la machine à l’inférence.</p>
+
+<figure><div class="frame"><img src="assets/img/v4.3_summary_EC_4.png" alt="Synthèse des résultats de détection d’anomalies acoustiques"></div><figcaption><span class="cap-label">Figure 1</span>Synthèse des résultats de la détection d’anomalies acoustiques.</figcaption></figure>
+
+<figure><div class="frame"><img src="assets/img/v4.3_roc_EC_4.png" alt="Courbes ROC de la détection d’anomalies acoustiques"></div><figcaption><span class="cap-label">Figure 2</span>Courbes ROC de la détection d’anomalies acoustiques.</figcaption></figure>
+
+<figure><div class="frame"><img src="assets/img/v5_comparison_roc_EC_4.png" alt="Courbes ROC comparées des détecteurs"></div><figcaption><span class="cap-label">Figure 3</span>Courbes ROC comparées des détecteurs.</figcaption></figure>
+
+<figure><div class="frame"><img src="assets/img/gradio_demo_EC_4.gif" alt="Démonstrateur interactif sur la vanne : verdict, score et percentile"></div><figcaption><span class="cap-label">Figure 4</span>Démonstrateur interactif : verdict, score et percentile.</figcaption></figure>
+
+<div class="callout key"><b>À retenir</b><p>Les modèles de reconstruction échouent lorsque les défauts sont subtils ou que le bruit domine (AUC de 0,501 sur le ventilateur). Apprendre à reconnaître chaque machine, puis mesurer l’écart d’un nouveau son à la distribution des sons normaux, donne un détecteur nettement plus discriminant.</p></div>
+
+<p><b>Limites.</b> Les résultats restent à confirmer sur des enregistrements réels, avec un seuil recalibré pour chaque installation.</p>
+</div></div>
+        <figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Anomalies acoustiques : autoencodeur et plongement ArcFace</p><div class="chart-wrap"><canvas data-chart="c7-acoustique" role="img" aria-label="Barres comparant deux détecteurs pour trois machines"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du tableau de synthèse : le plongement ArcFace dépasse l’autoencodeur sur les trois machines, surtout pour la vanne.</figcaption></figure>
+<figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-7.jpg"><source src="assets/video/section-7.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : un résultat clé pour chacune des quatre études de cas.</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>Python : pandas, scikit-learn, XGBoost</b></td><td>Bibliothèques</td><td>Préparation des données, modèles classiques de détection, de diagnostic et de pronostic.</td></tr><tr><td><b>TensorFlow / Keras, Google Colab</b></td><td>Apprentissage profond</td><td>Entraînement de réseaux convolutifs et récurrents sur GPU.</td></tr><tr><td><b>MATLAB</b></td><td>Logiciel</td><td>Interfaces et analyses de pronostic, comme dans l’étude sur les batteries.</td></tr><tr><td><b>Isolation Forest, One-Class SVM, autoencodeurs</b></td><td>Méthodes non supervisées</td><td>Détection d’anomalies quand les données de défaut sont rares.</td></tr><tr><td><b>Analyse de survie (Kaplan–Meier, Weibull)</b></td><td>Méthodes statistiques</td><td>Courbes de survie et estimation de la durée de vie restante.</td></tr><tr><td><b>Gradio</b></td><td>Outil de démonstration</td><td>Interface interactive pour présenter un détecteur à des utilisateurs non spécialistes.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Ces ressources relient les études de cas à des pratiques industrielles documentées.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ch.mathworks.com/videos/series/predictive-maintenance-tech-talk-series.html" target="_blank" rel="noopener" style="--h:250"><span class="res-org">MathWorks</span><span class="res-title">Série Predictive Maintenance : de la donnée à la décision</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Exemples de workflow complet appliqué à des machines industrielles.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.fluke.com/en-gb/learn/blog/maintenance-monitoring/what-is-preventive-maintenance-definition-examples-best-practices" target="_blank" rel="noopener" style="--h:153"><span class="res-org">Fluke</span><span class="res-title">Maintenance préventive : exemples par secteur</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Cas concrets dans plusieurs industries.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.mathworks.com/discovery/predictive-maintenance.html" target="_blank" rel="noopener" style="--h:200"><span class="res-org">MathWorks</span><span class="res-title">Predictive Maintenance : cas d’usage</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Applications aux turbines, pompes et moteurs, avec jumeaux numériques.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>R. K. Mobley, <i>An Introduction to Predictive Maintenance</i>, Butterworth-Heinemann, 2002.</li><li>A. K. S. Jardine, A. H. C. Tsang, <i>Maintenance, Replacement, and Reliability</i>, CRC Press, 2013.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour les études de cas (batteries, moteurs, systèmes mécaniques), ces formations détaillent la gestion des batteries lithium-ion et les outils de pronostic. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.coursera.org/learn/battery-management-systems" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Introduction to Battery-Management Systems</span><span class="course-org">University of Colorado Boulder · Coursera</span><span class="course-desc">Fonctionnement des cellules lithium-ion, exigences d’un système de gestion de batterie, fabrication des cellules et modes de défaillance.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.coursera.org/specializations/algorithms-for-battery-management-systems" target="_blank" rel="noopener"><span class="course-badge cert">Spécialisation</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Algorithms for Battery Management Systems</span><span class="course-org">University of Colorado Boulder · Coursera</span><span class="course-desc">Cinq cours : modèles de cellule, estimation de l’état de charge (SOC) et de l’état de santé (SOH), équilibrage des cellules.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.mathworks.com/products/predictive-maintenance.html" target="_blank" rel="noopener"><span class="course-badge mw">MathWorks</span><span class="course-title">Predictive Maintenance Toolbox</span><span class="course-org">MathWorks</span><span class="course-desc">Exemples de référence pour machines tournantes et batteries : défauts de roulements, de pompes, de moteurs, anomalies de cellules lithium-ion et durée de vie restante.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="corpus"><h2 id="corpus">Pour approfondir</h2><p>Documents du corpus de l’équipe, utiles pour aller plus loin :</p><ul><li>N.-H. Kim, D. An et J.-H. Choi (2017)</li><li><i>Data-Driven Remaining Useful Life Prognosis Techniques</i>, Springer</li><li><i>Residual Life Prediction and Optimal Maintenance Decision for a Piece of Equipment</i>, Springer (2021)</li></ul></section><section class="refs" aria-labelledby="refs-t"><h2 id="refs-t">Références</h2><ol><li id="ref-8"><span class="ref-n">[8]</span>N.-H. Kim, D. An et J.-H. Choi, <i>Prognostics and Health Management of Engineering Systems : An Introduction</i>. Cham, Suisse : Springer, 2017.</li>
+<li id="ref-17"><span class="ref-n">[17]</span>X. Li <i>et al.</i>, « Remaining useful life estimation in prognostics using deep convolution neural networks », <i>Reliability Engineering and System Safety</i>, pp. 1-11, 2018.</li>
+<li id="ref-18"><span class="ref-n">[18]</span>O. Heimes, « Recurrent neural networks for remaining useful life estimation », <i>International Conference on Prognostics and Health Management</i>, pp. 1-6, 2008.</li>
+<li id="ref-19"><span class="ref-n">[19]</span>NASA, <i>Prognostics Center of Excellence : Prognostic Data Repository</i>, jeu de données C-MAPSS. <a href="https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/">ti.arc.nasa.gov</a></li>
+<li id="ref-26"><span class="ref-n">[26]</span>W. Weibull, « A statistical distribution function of wide applicability », <i>Journal of Applied Mechanics</i>, vol. 18, p. 293-297, 1951.</li>
+<li id="ref-29"><span class="ref-n">[29]</span>E. L. Kaplan et P. Meier, « Nonparametric estimation from incomplete observations », <i>Journal of the American Statistical Association</i>, vol. 53, n° 282, p. 457-481, 1958.</li>
+<li id="ref-30"><span class="ref-n">[30]</span>A. Saxena, K. Goebel, D. Simon et N. Eklund, « Damage propagation modeling for aircraft engine run-to-failure simulation », <i>Proc. Int. Conf. on Prognostics and Health Management (PHM)</i>, 2008, doi : 10.1109/PHM.2008.4711414.</li>
+<li id="ref-31"><span class="ref-n">[31]</span>B. Saha et K. Goebel, « Battery Data Set », NASA Prognostics Data Repository, NASA Ames Research Center, 2007.</li>
+<li id="ref-32"><span class="ref-n">[32]</span>O. Laataoui et W. Gaaloul, <i>Système intelligent de diagnostic, de pronostic et d’aide à la maintenance prédictive des batteries lithium-ion</i>, rapport de projet, Université Polytechnique de Sousse, 2025-2026. Source des résultats et des captures MATLAB.</li></ol></section>
+        <nav class="pager" aria-label="Navigation entre sections"><a class="prev" href="section-6-iso-50001.html"><small>Section précédente</small>← Management énergétique : norme ISO 50001</a><a class="next" href="section-8-conclusion.html"><small>Section suivante</small>Conclusion et perspectives futures →</a></nav>
+      </article></div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

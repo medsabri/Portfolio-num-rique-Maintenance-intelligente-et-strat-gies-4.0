@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 3 · Lean Maintenance | Portfolio maintenance intelligente</title>
+  <meta name="description" content="TPM, 5S, RCM et Lean Six Sigma : des démarches complémentaires pour réduire les pertes et fiabiliser les équipements.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/chart.umd.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- En-tête et menu de navigation (commun à toutes les pages) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Accueil du portfolio">
+        <img class="brand-logo" src="assets/img/logo-polytechnique-sousse.png" alt="Polytechnique Sousse – EUR-ACE" width="200" height="157">
+        <span>Maintenance intelligente<small>PORTFOLIO 2026-2027</small></span>
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#equipe">Équipe</a>
+        <div class="dropdown">
+          <button class="nav-btn" aria-expanded="false" aria-haspopup="true">Sections ▾</button>
+          <div class="dropdown-menu">
+            <a href="section-1-generalites.html"><b>1</b> Généralités sur la maintenance</a>
+            <a href="section-2-maintenance-4-0-gmao.html"><b>2</b> Maintenance 4.0 et GMAO 4.0</a>
+            <a href="section-3-lean-maintenance.html" aria-current="page"><b>3</b> Lean Maintenance</a>
+            <a href="section-4-maintenance-predictive.html"><b>4</b> Maintenance prédictive</a>
+            <a href="section-5-pronostic-phm.html"><b>5</b> Pronostic et PHM</a>
+            <a href="section-6-iso-50001.html"><b>6</b> Management énergétique ISO 50001</a>
+            <a href="section-7-etudes-de-cas.html"><b>7</b> Études de cas</a>
+            <a href="section-8-conclusion.html"><b>8</b> Conclusion et perspectives</a>
+            <a href="section-9-annexes.html"><b>9</b> Annexes</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="bgimg" style="--img:url(../img/h3.jpg)" aria-hidden="true"></div>
+      <div class="bgfade" aria-hidden="true"></div>
+      <div class="big-num" aria-hidden="true">3</div>
+      <div class="wrap">
+        <p class="eyebrow">Section 3 sur 9</p>
+        <h1>Lean Maintenance</h1>
+        <p class="summary">Optimisation de la maintenance industrielle par la maîtrise des pertes, de la fiabilité et de la variabilité.</p>
+        <div class="info-bloc">
+          <div><b>Responsable</b>Wiem Gaaloul</div>
+          <div><b>Contribution</b>Hamdi Jdid</div>
+          <div><b>Livrables</b>TPM, 5S, RCM, Lean Six Sigma et étude de cas</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap layout">
+      <aside class="toc" aria-label="Sommaire de la page"><h2>Sur cette page</h2><ol></ol></aside>
+      <article class="prose">
+
+        <h2 id="intro">Introduction</h2>
+        <p>La digitalisation de la maintenance ne garantit pas, à elle seule, une amélioration de la performance. Un équipement connecté peut continuer à subir des arrêts répétitifs si les interventions sont mal préparées, si les causes racines ne sont pas traitées ou si les standards ne sont pas respectés. Le Lean Maintenance associe l’organisation du travail, la prévention des défaillances et la résolution structurée des problèmes afin de garantir la fonction attendue des actifs au coût global maîtrisé.</p>
+        <p>Cette section examine les principes Lean, la TPM et les 5S, la RCM et le Lean Six Sigma. Une étude pédagogique sur une ligne de conditionnement permet ensuite de relier ces méthodes aux décisions opérationnelles et aux indicateurs de performance. Les données numériques de cette étude sont simulées et ne constituent pas des mesures d’une entreprise réelle.</p>
+        <figure>
+          <div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_02.png" alt="Boucle d'amélioration continue : Observer (terrain et GMAO), Prioriser (pertes et risques), Améliorer (actions ciblées), Standardiser (suivi des gains), puis retour à l'observation" loading="lazy"></div>
+          <figcaption><span class="cap-label">Figure 3.2</span>Boucle d’amélioration continue. La boucle relie les observations du terrain aux actions et à la mise à jour des standards.</figcaption>
+        </figure>
+
+        <h2 id="lean">3.1. Principes du Lean Maintenance</h2>
+        <h3>3.1.1. Création de valeur</h3>
+        <p>La valeur de la maintenance se mesure par sa contribution à la disponibilité, à la sécurité, à la qualité et à la durée de vie des actifs. Une intervention utile restaure ou préserve une fonction requise. Une attente de pièce ou une saisie redondante consomme des ressources sans améliorer cette fonction. Certaines activités sans valeur directe, telles que la consignation ou les contrôles réglementaires, restent indispensables et ne doivent jamais être supprimées au nom du Lean.</p>
+        <p>La démarche consiste à identifier les besoins de la production, cartographier le flux des interventions, réduire les ruptures de flux, déclencher les travaux selon les besoins et maintenir une recherche permanente de progrès. La cartographie des flux de valeur (VSM, <i>Value Stream Mapping</i>) distingue les temps de traitement des temps d’attente ; elle met notamment en évidence les interfaces entre production, magasin et maintenance.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_03.png" alt="Flux cible d'un ordre de travail" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.3</span>Flux cible d’un ordre de travail. La préparation de l’intervention limite les attentes et les déplacements inutiles.</figcaption></figure>
+
+        <h3>3.1.2. Les huit familles de gaspillage</h3>
+        <div class="table-wrap"><table><thead><tr><th>Gaspillage</th><th>Exemple en maintenance</th><th>Levier</th></tr></thead><tbody>
+          <tr><td>Attente</td><td>Pièce ou autorisation indisponible</td><td>Kitting, planification</td></tr>
+          <tr><td>Transport</td><td>Allers-retours au magasin</td><td>Stock de proximité</td></tr>
+          <tr><td>Mouvements</td><td>Recherche des outils</td><td>5S</td></tr>
+          <tr><td>Stocks</td><td>Pièces obsolètes</td><td>ABC et criticité</td></tr>
+          <tr><td>Surproduction</td><td>Rapports non utilisés</td><td>Standard de données</td></tr>
+          <tr><td>Surtraitement</td><td>Contrôles redondants</td><td>Revue RCM</td></tr>
+          <tr><td>Défauts</td><td>Réparation à reprendre</td><td>Analyse cause racine</td></tr>
+          <tr><td>Talents inutilisés</td><td>Suggestions non exploitées</td><td>Kaizen participatif</td></tr>
+        </tbody></table></div>
+        <p>La réduction des stocks doit tenir compte du délai fournisseur et des conséquences de rupture. Un stock de sécurité pour une pièce critique peut être nécessaire même si sa rotation est faible.</p>
+
+        <h3>3.1.3. Standardisation et management visuel</h3>
+        <p>Le standard opérationnel définit la meilleure pratique connue à un instant donné : responsabilité, séquence, outillage, conditions de sécurité, critères d’acceptation et preuve de réalisation. Il est révisé à la suite d’un retour d’expérience documenté. La gestion visuelle rend immédiatement détectable un écart entre la situation réelle et le standard.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_04.png" alt="Visuel de maintenance" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.4</span>Visuel de maintenance. Le support numérique facilite la consultation des consignes et des historiques.</figcaption></figure>
+        <h3>Exemple de standard de contrôle quotidien</h3>
+        <div class="table-wrap"><table><thead><tr><th>Point</th><th>Critère / méthode</th><th>Réaction</th></tr></thead><tbody>
+          <tr><td>Protecteurs</td><td>Présents, intacts</td><td>Arrêt sécurisé si anomalie</td></tr>
+          <tr><td>Convoyeur</td><td>Bruit, suivi de bande</td><td>Alerte et diagnostic</td></tr>
+          <tr><td>Capteur optique</td><td>Propreté, état du signal</td><td>Nettoyage autorisé ou OT</td></tr>
+          <tr><td>Motoréducteur</td><td>Fuite, température selon seuil validé</td><td>OT et contrôle spécialisé</td></tr>
+        </tbody></table></div>
+        <p>Un tableau SQCDP (sécurité, qualité, coût, délai, personnel) animé lors d’une réunion courte permet de suivre les écarts, les responsables et les échéances. Les anomalies ouvertes doivent être rattachées à un ordre de travail dans la GMAO. La clôture n’est autorisée qu’après vérification de l’efficacité de la correction.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_05.png" alt="Traitement visuel des anomalies" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.5</span>Traitement visuel des anomalies. Chaque écart doit conduire à une action attribuée puis vérifiée.</figcaption></figure>
+
+        <h2 id="tpm">3.2. Total Productive Maintenance (TPM)</h2>
+        <p>La TPM mobilise les fonctions production, maintenance, qualité et ingénierie autour de la performance des équipements. Elle vise à réduire les pertes chroniques et sporadiques, en conciliant disponibilité, qualité et sécurité. Elle ne signifie pas que les opérateurs remplacent les techniciens spécialisés.</p>
+        <h3>3.2.1. Les huit piliers</h3>
+        <div class="table-wrap"><table><thead><tr><th>Pilier</th><th>Application concrète</th></tr></thead><tbody>
+          <tr><td>Amélioration ciblée</td><td>Résolution des pertes dominantes en groupe</td></tr>
+          <tr><td>Maintenance autonome</td><td>Inspection, nettoyage et signalement par opérateurs formés</td></tr>
+          <tr><td>Maintenance planifiée</td><td>Organisation des tâches selon fiabilité et historique</td></tr>
+          <tr><td>Maintenance qualité</td><td>Maîtrise des paramètres liés aux défauts produit</td></tr>
+          <tr><td>Formation</td><td>Matrice de compétences et habilitations</td></tr>
+          <tr><td>Gestion précoce</td><td>Maintenabilité dès la conception et réception</td></tr>
+          <tr><td>Sécurité, santé, environnement</td><td>Prévention des risques et maîtrise des énergies</td></tr>
+          <tr><td>TPM administrative</td><td>Fiabilisation des achats, documents et planification</td></tr>
+        </tbody></table></div>
+        <p>Le déploiement débute sur un équipement pilote. Une mesure initiale des pertes permet de choisir les actions et d’éviter de disperser les ressources. Les résultats sont ensuite comparés à une période de référence comparable avant extension au reste de l’atelier.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_06.png" alt="Déploiement progressif de la TPM" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.6</span>Déploiement progressif de la TPM. Le pilote permet de mesurer les pertes avant de généraliser les actions TPM.</figcaption></figure>
+
+        <h3>3.2.2. Maintenance autonome et méthode 5S</h3>
+        <p>La maintenance autonome repose sur la connaissance quotidienne de la machine par ses utilisateurs. Les opérateurs identifient les conditions anormales, réalisent les tâches simples autorisées et transmettent les anomalies. Les interventions électriques, les réglages dangereux et les démontages sont réservés aux personnels habilités conformément aux procédures de consignation.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_07.png" alt="Cycle de maintenance autonome" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.7</span>Cycle de maintenance autonome. L’inspection quotidienne favorise la détection précoce des anomalies.</figcaption></figure>
+        <h3>Les cinq étapes de la méthode 5S</h3>
+        <div class="table-wrap"><table><thead><tr><th>Étape</th><th>Application atelier</th><th>Indicateur</th></tr></thead><tbody>
+          <tr><td>Seiri — Trier</td><td>Éliminer les objets inutiles</td><td>Objets détectés</td></tr>
+          <tr><td>Seiton — Ranger</td><td>Emplacements identifiés</td><td>Temps de recherche</td></tr>
+          <tr><td>Seiso — Nettoyer</td><td>Nettoyage et inspection</td><td>Anomalies repérées</td></tr>
+          <tr><td>Seiketsu — Standardiser</td><td>Photos de référence, check-list</td><td>Conformité audit</td></tr>
+          <tr><td>Shitsuke — Maintenir</td><td>Audits et formation</td><td>Score dans le temps</td></tr>
+        </tbody></table></div>
+        <p>Un tableau d’outils avec silhouettes, un code couleur par zone et un emplacement matérialisé pour les pièces en attente facilitent le contrôle visuel. Une cotation de 0 à 4 par étape donne un score sur 20 ; l’audit doit déclencher une action et non se limiter à une note.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_08.png" alt="Exemple schématique de rangement 5S" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.8</span>Exemple schématique de rangement 5S. Le rangement identifié réduit le temps de recherche et rend les manques visibles.</figcaption></figure>
+
+        <h3>3.2.3. Mesure de la performance : TRS</h3>
+        <p>Le taux de rendement synthétique (TRS) rapporte le temps utile équivalent au temps requis de production. Il se décompose en disponibilité D, performance P et qualité Q. Il faut définir explicitement le périmètre, les temps exclus, le cycle idéal et le traitement des micro-arrêts pour garantir la comparabilité.</p>
+        <div class="formula">D = temps de fonctionnement / temps requis<br>P = (nombre total de pièces × temps de cycle idéal) / temps de fonctionnement<br>Q = nombre de pièces conformes / nombre total de pièces<br><strong>TRS = D × P × Q</strong></div>
+        <div class="table-wrap"><table><thead><tr><th>Famille de pertes TPM</th><th>Composante</th></tr></thead><tbody>
+          <tr><td>Pannes et réglages</td><td>Disponibilité</td></tr><tr><td>Micro-arrêts et ralentissements</td><td>Performance</td></tr><tr><td>Rebuts en régime et au démarrage</td><td>Qualité</td></tr>
+        </tbody></table></div>
+        <p>Une amélioration de disponibilité peut être annulée par une baisse de qualité ou de cadence. Le TRS doit donc être décomposé avant tout diagnostic. Un taux supérieur à 100 % sur une composante signale généralement une incohérence de référence ou de comptage.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_09.png" alt="Décomposition illustrative des temps conduisant au TRS" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.9</span>Décomposition illustrative des temps conduisant au TRS. Dans cet exemple, D = 75 %, P = 90 %, Q = 95 % et TRS = 64,125 %. Le temps utile équivalent de 307,8 minutes est inférieur au temps de fonctionnement car les pertes de cadence et de qualité sont intégrées.</figcaption></figure>
+
+        <h2 id="rcm">3.3. Reliability-Centered Maintenance (RCM)</h2>
+        <p>La RCM part des fonctions attendues dans un contexte d’exploitation donné. Elle recherche les défaillances fonctionnelles, leurs modes, leurs effets et leurs conséquences avant de sélectionner une politique de maintenance. Le maintien de la fonction et la maîtrise du risque priment sur le remplacement systématique de tous les composants.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_10.png" alt="Visuel de surveillance industrielle" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.10</span>Visuel de surveillance industrielle. La surveillance de l’état des équipements contribue au choix des tâches de maintenance.</figcaption></figure>
+        <h3>3.3.1. Analyse fonctionnelle</h3>
+        <p>Pour un convoyeur, la fonction principale est de transporter les produits à la cadence requise. Les fonctions secondaires incluent la protection des personnes, la détection de présence et la préservation de l’intégrité du produit. Une fonction doit être associée à un niveau de performance mesurable.</p>
+        <div class="table-wrap"><table><thead><tr><th>Fonction</th><th>Défaillance fonctionnelle</th><th>Mode possible</th></tr></thead><tbody>
+          <tr><td>Transporter à cadence nominale</td><td>Débit insuffisant</td><td>Patinage de bande</td></tr>
+          <tr><td>Détecter la présence</td><td>Absence de signal</td><td>Encrassement optique</td></tr>
+          <tr><td>Arrêter en sécurité</td><td>Arrêt non garanti</td><td>Défaillance de chaîne de sécurité</td></tr>
+        </tbody></table></div>
+        <p>Un mode de défaillance décrit le mécanisme ou événement à l’origine de la perte de fonction. Il se distingue de l’effet observé et de la conséquence finale pour l’exploitation, la sécurité ou l’environnement.</p>
+        <h3>3.3.2. AMDEC et logique de décision RCM</h3>
+        <p>L’analyse des modes de défaillance, de leurs effets et de leur criticité (AMDEC) structure la recherche des risques. Une notation pédagogique de 1 à 5 est retenue pour la gravité G, la fréquence F et la difficulté de détection D (5 = difficilement détectable). La criticité C = G × F × D facilite la hiérarchisation, sans remplacer l’évaluation des risques de sécurité.</p>
+        <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Effet</th><th>G</th><th>F</th><th>D</th><th>C</th></tr></thead><tbody>
+          <tr><td>Roulement usé</td><td>Arrêt moteur</td><td>4</td><td>4</td><td>3</td><td>48</td></tr>
+          <tr><td>Capteur sale</td><td>Arrêts répétés</td><td>3</td><td>5</td><td>2</td><td>30</td></tr>
+          <tr><td>Bande détendue</td><td>Glissement</td><td>3</td><td>3</td><td>3</td><td>27</td></tr>
+          <tr><td>Protection défaillante</td><td>Risque personne</td><td>5</td><td>1</td><td>4</td><td>20</td></tr>
+        </tbody></table></div>
+        <p>La protection défaillante exige un traitement prioritaire malgré un score inférieur : la sécurité ne se décide pas par le seul produit GFD. Les cotations doivent être argumentées par les historiques, les constats et les moyens de détection disponibles.</p>
+        <h3>Sélection des tâches</h3>
+        <div class="table-wrap"><table><thead><tr><th>Situation</th><th>Politique envisageable</th></tr></thead><tbody>
+          <tr><td>Dégradation observable avant panne</td><td>Surveillance conditionnelle si délai P–F suffisant</td></tr>
+          <tr><td>Usure liée à l’âge avec tâche efficace</td><td>Remplacement ou restauration programmée</td></tr>
+          <tr><td>Fonction de protection cachée</td><td>Essai périodique de détection de panne</td></tr>
+          <tr><td>Conséquence faible et acceptable</td><td>Correctif planifié après défaillance</td></tr>
+          <tr><td>Risque non maîtrisable par maintenance</td><td>Modification de conception ou exploitation</td></tr>
+        </tbody></table></div>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_11.png" alt="Logique simplifiée de choix RCM" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.11</span>Logique simplifiée de choix RCM. La nature des conséquences et la détectabilité orientent le choix de la tâche.</figcaption></figure>
+        <p>L’intervalle P–F correspond au délai entre le moment où une dégradation devient détectable et la perte de fonction. La fréquence de surveillance doit laisser un délai suffisant pour diagnostiquer, préparer et intervenir.</p>
+
+        <h2 id="lss">3.4. Lean Six Sigma</h2>
+        <p>Le Lean cible les pertes de flux et Six Sigma la variabilité des résultats. Leur association permet de traiter simultanément les délais d’intervention et les défauts récurrents. DMAIC (Définir, Mesurer, Analyser, Améliorer, Contrôler) constitue une démarche de résolution de problèmes appliquée à un processus existant.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_12.png" alt="Les cinq phases DMAIC" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.12</span>Les cinq phases DMAIC. Les cinq phases structurent la résolution du problème, de sa définition au contrôle des gains.</figcaption></figure>
+        <div class="table-wrap"><table><thead><tr><th>Phase</th><th>Outils</th><th>Livrable</th></tr></thead><tbody>
+          <tr><td>Définir</td><td>SIPOC, voix du client</td><td>Charte projet et objectif</td></tr>
+          <tr><td>Mesurer</td><td>Plan de collecte, MSA</td><td>Référence fiable</td></tr>
+          <tr><td>Analyser</td><td>Pareto, Ishikawa, 5 pourquoi</td><td>Causes vérifiées</td></tr>
+          <tr><td>Améliorer</td><td>Essais, AMDEC, 5S</td><td>Solution validée</td></tr>
+          <tr><td>Contrôler</td><td>SPC, audit, GMAO</td><td>Plan de surveillance</td></tr>
+        </tbody></table></div>
+        <h3>Outils statistiques et validation</h3>
+        <p>Un Pareto ordonne les catégories selon leur contribution à une perte mesurée. Un Ishikawa formule des hypothèses de causes par familles : machine, méthode, matière, main-d’œuvre, milieu et mesure. Les cinq pourquoi permettent d’approfondir une hypothèse, mais une cause racine doit être validée expérimentalement ou par des preuves terrain.</p>
+        <p>Le système de mesure doit être suffisamment répétable et reproductible. Une carte de contrôle distingue les variations communes des causes spéciales ; ses limites sont calculées à partir du procédé et ne doivent pas être confondues avec les tolérances imposées par le client.</p>
+
+        <h3>3.4.1. Capabilité du procédé : Cp et Cpk</h3>
+        <p>La capabilité compare la dispersion d’un procédé stable aux limites de spécification. Cp caractérise le potentiel lié à la dispersion ; Cpk tient également compte du décentrage. Les formules usuelles supposent une distribution approximativement normale et une estimation appropriée de la variation intra-sous-groupe.</p>
+        <div class="formula">Cp = (LSS − LSI) / (6σ)<br>Cpk = min[(LSS − μ)/(3σ) ; (μ − LSI)/(3σ)]</div>
+        <p>Exemple : diamètre nominal de 20 mm, tolérance ±0,10 mm. Avant correction, μ = 20,04 mm et σ = 0,035 mm. Après correction, μ = 20,01 mm et σ = 0,020 mm. Les paramètres sont supposés pour illustrer les calculs, sans échantillon réel.</p>
+        <div class="table-wrap"><table><thead><tr><th>Indice</th><th>Avant</th><th>Après</th></tr></thead><tbody><tr><td>Cp</td><td>0,95</td><td>1,67</td></tr><tr><td>Cpk</td><td>0,57</td><td>1,50</td></tr></tbody></table></div>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_13.png" alt="Distributions théoriques avant et après recentrage et réduction de dispersion" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.13</span>Distributions théoriques avant et après recentrage et réduction de dispersion. Le recentrage et la réduction de dispersion limitent le risque de dépasser les tolérances.</figcaption></figure>
+        <p>Le Cpk progresse plus fortement que Cp car le procédé est également recentré. Un seuil de 1,33 est fréquemment utilisé comme objectif contractuel, mais il dépend des exigences du produit. Une étude de capabilité machine au sens strict peut employer Cm et Cmk sur un essai court et contrôlé ; il ne faut pas confondre ces indices avec la capabilité du procédé en exploitation.</p>
+
+        <figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Capabilité du procédé : Cp et Cpk</p><div class="chart-wrap"><canvas data-chart="c3-cp" role="img" aria-label="Barres de Cp et Cpk avant et après recentrage"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Cp : 0,95 → 1,67 ; Cpk : 0,57 → 1,50 après recentrage et réduction de la dispersion.</figcaption></figure>
+<h2 id="articulation">3.5. Articulation des méthodes</h2>
+        <p>Les quatre approches sont complémentaires, non interchangeables. Les 5S créent les conditions d’un travail reproductible ; la TPM implique les équipes et réduit les pertes d’équipement ; la RCM justifie les tâches en fonction du risque ; DMAIC fournit la méthode de validation des améliorations.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_14.png" alt="Articulation fonctionnelle des méthodes Lean Maintenance" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.14</span>Articulation fonctionnelle des méthodes Lean Maintenance. Les 5S stabilisent le poste, la TPM réduit les pertes, la RCM maîtrise les risques et DMAIC valide les progrès.</figcaption></figure>
+        <div class="table-wrap"><table><thead><tr><th>Question technique</th><th>Méthode privilégiée</th><th>Indicateur</th></tr></thead><tbody>
+          <tr><td>Pourquoi le technicien perd-il du temps ?</td><td>5S et VSM</td><td>Temps de préparation</td></tr>
+          <tr><td>Pourquoi la machine s’arrête-t-elle ?</td><td>TPM</td><td>TRS, MTBF</td></tr>
+          <tr><td>Quelle tâche faut-il planifier ?</td><td>RCM et AMDEC</td><td>Risque résiduel</td></tr>
+          <tr><td>L’amélioration est-elle démontrée ?</td><td>DMAIC et SPC</td><td>Cpk, dispersion, TRS</td></tr>
+        </tbody></table></div>
+        <h3>Intégration avec la maintenance 4.0</h3>
+        <p>La GMAO centralise les historiques, les fiches de contrôle et les actions. Les capteurs connectés enrichissent la détection de dégradation, tandis que les tableaux de bord rendent visibles les écarts. Le Lean évite de collecter des données sans usage opérationnel : chaque mesure doit être reliée à une décision, un seuil validé et un responsable.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_15.png" alt="Boucle numérique de pilotage de la maintenance" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.15</span>Boucle numérique de pilotage de la maintenance. La GMAO assure la traçabilité entre la mesure, la décision et le retour d’expérience.</figcaption></figure>
+
+        <h2 id="cas">3.6. Étude de cas : ligne de conditionnement</h2>
+        <div class="callout example"><b>Cas pédagogique simulé</b><p>Une ligne comprend un convoyeur motorisé, une détection optique et une station de conditionnement. Les équipes observent des arrêts récurrents, des pertes de cadence et des défauts. L’objectif est de dépasser 80 % de TRS à temps requis constant sans dégrader la sécurité ni la qualité. Les chiffres présentés ci-dessous sont simulés.</p></div>
+        <h3>3.6.1. Définir et mesurer</h3>
+        <p>Sur un poste de référence de 480 minutes, 120 minutes d’arrêts sont comptabilisées. Chaque événement est affecté à une seule cause principale afin d’éviter le double comptage. Le cycle idéal est de 0,1 minute par pièce. Les données de référence et de scénario amélioré sont présentées sur des postes de même durée.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_16.png" alt="Pareto des durées d'arrêt simulées" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.16</span>Pareto des durées d’arrêt simulées ; seuil indicatif de 80 %. Les trois causes dominantes cumulent 80 % des arrêts simulés.</figcaption></figure>
+        <div class="table-wrap"><table><thead><tr><th>Cause</th><th>Minutes</th><th>Part cumulée</th></tr></thead><tbody>
+          <tr><td>Roulement</td><td>48</td><td>40 %</td></tr><tr><td>Capteur</td><td>30</td><td>65 %</td></tr><tr><td>Bande</td><td>18</td><td>80 %</td></tr><tr><td>Réglage</td><td>12</td><td>90 %</td></tr><tr><td>Pièces</td><td>8</td><td>97 %</td></tr><tr><td>Autres</td><td>4</td><td>100 %</td></tr>
+        </tbody></table></div>
+        <p>Les trois premières causes totalisent 96 minutes, soit 80 % des pertes de disponibilité. Elles constituent le périmètre initial d’amélioration. Le seuil de 80 % n’est pas une loi universelle ; les risques de sécurité restent traités indépendamment.</p>
+        <figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Pareto des durées d’arrêt de la ligne simulée</p><div class="chart-wrap"><canvas data-chart="c3-pareto" role="img" aria-label="Diagramme de Pareto des causes d’arrêt avec courbe cumulée et seuil de 80 pour cent"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du tableau « Cause, minutes, part cumulée » : trois causes (roulement, capteur, bande) concentrent 80 % des minutes d’arrêt.</figcaption></figure>
+<h3>3.6.2. Analyser et améliorer</h3>
+        <p>Les arrêts du roulement peuvent être liés à la lubrification, au désalignement ou à une contamination. Les défauts optiques peuvent être associés à des dépôts, à un mauvais alignement ou à des connexions instables. Le patinage de bande peut provenir d’une tension inadéquate ou d’une usure. Ces causes sont des hypothèses à vérifier, non des constats réels.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_17.png" alt="Ishikawa des hypothèses de causes à valider" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.17</span>Ishikawa des hypothèses de causes à valider. Le diagramme organise les hypothèses à vérifier avant de retenir une cause racine.</figcaption></figure>
+        <div class="table-wrap"><table><thead><tr><th>Action</th><th>Responsable</th><th>Preuve attendue</th></tr></thead><tbody>
+          <tr><td>Contrôle vibration et alignement</td><td>Maintenance</td><td>Diagnostic et mesure répétée</td></tr>
+          <tr><td>Nettoyage optique standardisé</td><td>Production formée</td><td>Check-list et taux d’arrêts</td></tr>
+          <tr><td>Contrôle tension de bande</td><td>Maintenance</td><td>Valeur selon constructeur</td></tr>
+          <tr><td>Préparation des pièces et outils</td><td>Magasin / méthodes</td><td>Temps de préparation</td></tr>
+          <tr><td>Essais de sécurité</td><td>Personnel habilité</td><td>Procès-verbal de validation</td></tr>
+        </tbody></table></div>
+        <p>Les gammes de maintenance doivent préciser les conditions de mesure, les valeurs de référence, les outils, les critères de réaction et la traçabilité. Toute modification est testée sur un périmètre pilote avant généralisation.</p>
+        <h3>3.6.3. Résultats et contrôle des gains</h3>
+        <div class="table-wrap"><table><thead><tr><th>Paramètre</th><th>Avant</th><th>Après (scénario)</th></tr></thead><tbody>
+          <tr><td>Temps requis (min)</td><td>480</td><td>480</td></tr>
+          <tr><td>Arrêts (min)</td><td>120</td><td>50</td></tr>
+          <tr><td>Fonctionnement (min)</td><td>360</td><td>430</td></tr>
+          <tr><td>Pièces totales</td><td>3240</td><td>4140</td></tr>
+          <tr><td>Pièces conformes</td><td>3078</td><td>4022</td></tr>
+          <tr><td>Disponibilité</td><td>75,00 %</td><td>89,58 %</td></tr>
+          <tr><td>Performance</td><td>90,00 %</td><td>96,28 %</td></tr>
+          <tr><td>Qualité</td><td>95,00 %</td><td>97,15 %</td></tr>
+          <tr><td><strong>TRS</strong></td><td><strong>64,13 %</strong></td><td><strong>83,79 %</strong></td></tr>
+        </tbody></table></div>
+        <p>Le gain atteint 19,67 points de TRS (calcul sur valeurs non arrondies). Les arrêts diminuent de 70 minutes, soit 58,33 %. Le nombre de pièces conformes progresse de 944 par poste, soit 30,67 %. Ces résultats décrivent un scénario et non une preuve de performance industrielle mesurée.</p>
+        <figure><div class="frame"><img src="assets/img/Lean_Maintenance_images_PNG/image_18.png" alt="Comparaison des indicateurs avant et après simulation" loading="lazy"></div><figcaption><span class="cap-label">Figure 3.18</span>Comparaison des indicateurs avant et après (simulation). Le scénario amélioré illustre une progression simultanée des trois composantes du TRS.</figcaption></figure>
+        <figure class="chart-fig"><div class="frame chart-box"><p class="chart-title">Disponibilité, performance, qualité et TRS : avant et après</p><div class="chart-wrap"><canvas data-chart="c3-trs" role="img" aria-label="Barres comparant les indicateurs avant et après amélioration"></canvas></div></div><figcaption><span class="cap-label">Graphique</span>Valeurs du tableau « Avant / Après (scénario) » : le TRS passe de 64,13 % à 83,79 % (simulation).</figcaption></figure>
+<h3>Plan de contrôle</h3>
+        <p>Le suivi quotidien porte sur les arrêts et le TRS ; une revue hebdomadaire compare les causes dominantes ; un audit mensuel vérifie les standards 5S et TPM. En cas de dérive, l’équipe vérifie la mesure, recherche la cause et ouvre une action corrective. La validation réelle nécessiterait plusieurs semaines de données comparables, une analyse de la variabilité et une vérification des conditions d’exploitation.</p>
+
+        <h2 id="eco">3.7. Évaluation économique et limites</h2>
+        <p>La performance technique doit être rapprochée du coût global. À titre illustratif, si chaque pièce conforme supplémentaire apporte une marge contributive de 0,15 DT et si la demande absorbe effectivement les volumes, le gain brut potentiel est de 944 × 0,15 = 141,60 DT par poste. Pour 22 postes mensuels, il atteint 3 115,20 DT. Avec un investissement initial supposé de 4 500 DT et un coût récurrent de 350 DT par mois, le retour simple serait de 1,63 mois. Ce calcul ne tient pas compte des taxes, de l’actualisation ni des contraintes commerciales.</p>
+
+        <h2 id="video">3.8. Ressources vidéo complémentaires</h2>
+<div class="video-grid">
+<figure class="media-video"><div class="frame"><div class="yt-facade" data-yt="fOI3-OcnNCI" data-title="LeanVlog : What is Total Productive Maintenance, 8 Pillars of TPM, 6 Big Losses"><img src="https://i.ytimg.com/vi/fOI3-OcnNCI/hqdefault.jpg" alt="" loading="lazy"><button type="button" class="yt-play">▶ Lire la vidéo</button><a class="yt-open" href="https://www.youtube.com/watch?v=fOI3-OcnNCI" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a></div></div><figcaption><span class="cap-label">Vidéo</span>LeanVlog, « What is Total Productive Maintenance | 8 Pillars of TPM | 6 Big Losses » (6 septembre 2022). Piliers de la TPM, pertes de production et maintenance autonome.</figcaption></figure>
+<figure class="media-video"><div class="frame"><div class="yt-facade" data-yt="QvspEbkTuAM" data-title="Six Sigma Global Institute : What is DMAIC? Lean Six Sigma Framework Explained"><img src="https://i.ytimg.com/vi/QvspEbkTuAM/hqdefault.jpg" alt="" loading="lazy"><button type="button" class="yt-play">▶ Lire la vidéo</button><a class="yt-open" href="https://www.youtube.com/watch?v=QvspEbkTuAM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a></div></div><figcaption><span class="cap-label">Vidéo</span>Six Sigma Global Institute, « What is DMAIC? Lean Six Sigma Framework Explained » (5 décembre 2022). Démarche DMAIC et résolution structurée des problèmes.</figcaption></figure>
+</div>
+<p>Les deux vidéos sont en anglais. Un clic lance la lecture dans la page lorsque le site est hébergé (http ou https) ; ouvert en simple fichier, le bouton ouvre YouTube dans un nouvel onglet.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Le Lean Maintenance constitue un cadre d’amélioration continue qui relie la recherche de valeur à la maîtrise des risques techniques. Les 5S et la TPM renforcent la stabilité quotidienne, la RCM permet de justifier les tâches de maintenance et DMAIC structure la démonstration des progrès. Leur intégration dans une GMAO permet de capitaliser les données et les décisions. L’étude simulée illustre le potentiel de cette articulation, tout en soulignant la nécessité de mesurer les performances réelles et de vérifier la pérennité des gains.</p>
+
+        <figure class="media-video" id="video-section"><div class="frame"><video controls preload="metadata" playsinline poster="assets/video/section-3.jpg"><source src="assets/video/section-3.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video></div><figcaption><span class="cap-label">Vidéo</span>Vidéo de synthèse : Pareto des arrêts, phases DMAIC et gains avant/après de la ligne de conditionnement (simulation).</figcaption></figure>
+
+<h2 id="outils-industrie">Outils et méthodes utilisés dans l’industrie</h2>
+<p>Cette liste relie les notions de la section aux normes, méthodes et outils que l’on rencontre en entreprise.</p>
+<div class="table-wrap"><table><thead><tr><th>Outil ou méthode</th><th>Type</th><th>Usage dans l’industrie</th></tr></thead><tbody><tr><td><b>5S, management visuel</b></td><td>Méthodes</td><td>Stabilisation du poste, standards de contrôle quotidien, réduction du temps de recherche.</td></tr><tr><td><b>VSM (cartographie de la chaîne de valeur)</b></td><td>Méthode</td><td>Repérage des attentes et des gaspillages dans le flux d’un ordre de travail.</td></tr><tr><td><b>SMED</b></td><td>Méthode</td><td>Réduction des temps de changement de série et de réglage.</td></tr><tr><td><b>TPM et maintenance autonome</b></td><td>Méthode</td><td>Implication des opérateurs, suivi des pertes et du TRS.</td></tr><tr><td><b>RCM et AMDEC</b></td><td>Méthodes</td><td>Choix des tâches de maintenance selon les conséquences des défaillances.</td></tr><tr><td><b>DMAIC / Lean Six Sigma</b></td><td>Méthode</td><td>Résolution structurée des problèmes, de la définition au plan de contrôle.</td></tr><tr><td><b>Minitab, JMP, cartes de contrôle (SPC)</b></td><td>Logiciels et outils statistiques</td><td>Calcul de Cp et Cpk, suivi des dérives et validation des gains.</td></tr></tbody></table></div>
+<p><small>Liste non exhaustive, donnée à titre d’exemples d’usage industriel, sans classement ni recommandation commerciale. Les noms de produits, versions et conditions évoluent : à vérifier auprès des éditeurs et des organismes de normalisation.</small></p>
+
+<h2 id="comprendre">Pour mieux comprendre : vidéos, documentation et livres</h2>
+<p>Pour approfondir le TPM, la RCM et le DMAIC, au-delà des deux vidéos de la section 3.8.</p>
+<h3>Vidéos explicatives</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-vid" href="https://ecampusontario.pressbooks.pub/opsmgmt/?p=1906" target="_blank" rel="noopener" style="--h:237"><span class="res-org">Manuel libre eCampusOntario</span><span class="res-title">Choisir la bonne stratégie selon la criticité (RCM)</span><span class="res-btn">▶ Lire la vidéo</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Vidéo</span>Chapitre qui relie l’AMDEC à la décision entre réactif, préventif et prédictif.</figcaption></figure></div>
+<h3>Documentation de sites professionnels</h3>
+<div class="video-grid"><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.twi-global.com/technical-knowledge/faqs/what-is-the-difference-between-corrective-preventive-and-predictive-maintenance" target="_blank" rel="noopener" style="--h:195"><span class="res-org">TWI</span><span class="res-title">Préventive vs corrective : coûts et choix</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Critères de décision et effet sur la durée de vie des actifs.</figcaption></figure><figure class="media-video res-fig"><div class="frame"><a class="res-poster res-doc" href="https://www.fluke.com/en-gb/learn/blog/maintenance-monitoring/what-is-preventive-maintenance-definition-examples-best-practices" target="_blank" rel="noopener" style="--h:153"><span class="res-org">Fluke</span><span class="res-title">Maintenance préventive : bonnes pratiques</span><span class="res-btn">📄 Consulter la documentation</span><span class="yt-open">Ouvrir le site ↗</span></a></div><figcaption><span class="cap-label">Documentation</span>Réduction des arrêts et des interventions correctives par la planification.</figcaption></figure></div>
+<h3>Livres et normes de référence</h3>
+<ul class="book-list"><li>J. Levitt, <i>Lean Maintenance</i>, Industrial Press, 2008.</li><li>S. Nakajima, <i>Introduction to TPM: Total Productive Maintenance</i>, Productivity Press, 1988.</li><li>J. Moubray, <i>Reliability-centred Maintenance</i>, Industrial Press, 1997.</li></ul>
+<p><small>Les vidéos s’ouvrent sur le site de l’éditeur. Les liens, offres et éditions peuvent évoluer : à vérifier sur chaque site.</small></p>
+
+<h2 id="cours">Cours et formations recommandés</h2>
+<p>Pour pratiquer le Lean et le Six Sigma, ces cours certifiants et ces vidéos YouTube présentent le TPM, le DMAIC et la réduction des pertes. Les offres, tarifs et certificats peuvent changer : il faut vérifier les conditions sur le site de chaque organisme avant de s’inscrire.</p>
+<div class="course-grid">
+<a class="course-card" href="https://www.coursera.org/learn/packt-lean-six-sigma-yellow-belt-ymwv6" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Lean Six Sigma – Yellow Belt</span><span class="course-org">Packt · Coursera</span><span class="course-desc">Cours débutant : processus DMAIC, réduction des gaspillages, analyse de données ; prépare à la certification Yellow Belt.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.coursera.org/learn/six-sigma-principles" target="_blank" rel="noopener"><span class="course-badge cert">Certificat</span><span class="course-marks"><img class="course-seal" src="assets/img/logos/certifie.png" alt="Certifié" title="Formation certifiante" loading="lazy"><img class="course-logo course-logo-coursera" src="assets/img/logos/coursera.png" alt="Coursera" loading="lazy"></span><span class="course-title">Six Sigma Principles</span><span class="course-org">Coursera</span><span class="course-desc">Principes, rôles et responsabilités du Six Sigma et du Lean ; premier cours de la spécialisation Six Sigma Yellow Belt.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.youtube.com/watch?v=fOI3-OcnNCI" target="_blank" rel="noopener"><span class="course-badge yt">YouTube</span><span class="course-marks"><img class="course-logo course-logo-youtube" src="assets/img/logos/youtube.png" alt="YouTube" loading="lazy"></span><span class="course-title">What is Total Productive Maintenance | 8 Pillars of TPM | 6 Big Losses</span><span class="course-org">LeanVlog · YouTube</span><span class="course-desc">Vidéo en anglais sur le TPM, ses huit piliers et les six grandes pertes.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+<a class="course-card" href="https://www.youtube.com/watch?v=QvspEbkTuAM" target="_blank" rel="noopener"><span class="course-badge yt">YouTube</span><span class="course-marks"><img class="course-logo course-logo-youtube" src="assets/img/logos/youtube.png" alt="YouTube" loading="lazy"></span><span class="course-title">What is DMAIC? Lean Six Sigma Framework Explained</span><span class="course-org">Six Sigma Global Institute · YouTube</span><span class="course-desc">Vidéo en anglais qui explique la démarche DMAIC du Lean Six Sigma.</span><span class="course-go">Accéder à la ressource ↗</span></a>
+</div>
+
+<section class="corpus">
+          <h2 id="corpus">Pour approfondir</h2>
+          <p>Ressources mentionnées dans le document de référence :</p>
+          <ul>
+            <li>J. Levitt, <i>Lean Maintenance</i>, Industrial Press, 2008.</li>
+            <li>NIST, <i>Lean, ISO, and Six Sigma</i>.</li>
+            <li>AFNOR, NF E 60-182, indicateurs de performance des équipements : TRS, TRG et TRE.</li>
+            <li>J. Moubray, <i>Reliability-Centred Maintenance</i>.</li>
+            <li>N. Regan, <i>The RCM Solution</i>, Industrial Press, 2012.</li>
+            <li>A. Tarantino, <i>Smart Manufacturing: The Lean Six Sigma Way</i>, Wiley, 2022.</li>
+            <li>NIST/SEMATECH, <i>Engineering Statistics Handbook</i>, § 6.1.6, Process Capability.</li>
+          </ul>
+        </section>
+        <section class="refs" aria-labelledby="refs-t">
+          <h2 id="refs-t">Références bibliographiques</h2>
+          <ol>
+            <li>[1] J. Levitt, <i>Lean Maintenance</i>. Industrial Press, 2008.</li>
+            <li>[2] NIST, <i>Lean, ISO, and Six Sigma</i>. <a href="https://www.nist.gov/baldrige/lean-iso-and-six-sigma" target="_blank" rel="noopener">nist.gov</a>.</li>
+            <li>[3] AFNOR, NF E 60-182, <i>Indicateurs de performance des équipements : TRS, TRG et TRE</i>.</li>
+            <li>[4] J. Moubray, <i>Reliability-Centred Maintenance</i>. Butterworth-Heinemann, 1999.</li>
+            <li>[5] N. Regan, <i>The RCM Solution</i>. Industrial Press, 2012.</li>
+            <li>[6] A. Tarantino, <i>Smart Manufacturing: The Lean Six Sigma Way</i>. Wiley, 2022.</li>
+            <li>[7] NIST/SEMATECH, <i>Engineering Statistics Handbook</i>, § 6.1.6, Process Capability. <a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" target="_blank" rel="noopener">it l.nist.gov</a>.</li>
+          </ol>
+          <p><small>Crédits : les schémas et graphiques sont des réalisations originales. Les trois visuels industriels sont extraits du portfolio fourni ; leur provenance initiale et leurs droits de diffusion restent à vérifier. Les références imprimées reprennent le corpus du projet et n’ont pas été consultées intégralement.</small></p>
+        </section>
+
+        <nav class="pager" aria-label="Navigation entre sections">
+          <a class="prev" href="section-2-maintenance-4-0-gmao.html"><small>Section précédente</small>← Maintenance 4.0 et GMAO 4.0</a>
+          <a class="next" href="section-4-maintenance-predictive.html"><small>Section suivante</small>Maintenance prédictive →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <!-- Pied de page (commun à toutes les pages) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Portfolio numérique</h2>
+          <p>Maintenance intelligente et stratégies 4.0<br>Année universitaire 2026-2027</p>
+          <p>Encadrant : M. Faycel Ben Hmida</p>
+        </div>
+        <div>
+          <h2>Équipe</h2>
+          <ul>
+            <li>Mohamed Sabri Ben Slimene</li><li>Wassim Farhat</li><li>Ons Laataoui</li><li>Wiem Gaaloul</li>
+            <li>Saif Eddine Youssef</li><li>Hamdi Jdid</li><li>Aziz Mansour</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="section-1-generalites.html">1. Généralités</a></li>
+            <li><a href="section-2-maintenance-4-0-gmao.html">2. Maintenance 4.0 et GMAO</a></li>
+            <li><a href="section-3-lean-maintenance.html">3. Lean Maintenance</a></li>
+            <li><a href="section-4-maintenance-predictive.html">4. Maintenance prédictive</a></li>
+            <li><a href="section-5-pronostic-phm.html">5. Pronostic et PHM</a></li>
+            <li><a href="section-6-iso-50001.html">6. ISO 50001</a></li>
+            <li><a href="section-7-etudes-de-cas.html">7. Études de cas</a></li>
+            <li><a href="section-8-conclusion.html">8. Conclusion</a></li>
+            <li><a href="section-9-annexes.html">9. Annexes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026-2027 · Portfolio réalisé à des fins pédagogiques</span><span><a href="#contenu">Retour en haut ↑</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>
